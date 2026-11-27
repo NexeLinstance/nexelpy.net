@@ -1,0 +1,38 @@
+.desktop-sidebar {
+    display: flex;
+}
+
+.mobile-sidebar-wrapper {
+    display: none;
+}
+
+.search-dialog-container {
+    width: 70vw;
+    height: 70vh;
+}
+
+@media (min-width: 992px) {
+    .search-dialog-container {
+        width: 50vw;
+        height: 50vh;
+    }
+}
+
+@media (max-width: 1000px) {
+    .desktop-sidebar {
+        display: none;
+    }
+
+    .mobile-sidebar-wrapper {
+        display: flex;
+    }
+
+    .sideBar-menu-popover {
+        width: 70vw;
+        height: 70vh;
+        background-color: #daeeff;
+        padding: 2rem;
+        border-radius: 1rem;
+        border: 1px solid black;
+    }
+}
