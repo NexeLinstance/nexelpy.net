@@ -25,7 +25,7 @@ def search_docs(query: str):
             results.append([page["title"], page["url"]])
             
     return results
-
+ 
 # with Nextyle(__file__) as y:
 #     pass
 

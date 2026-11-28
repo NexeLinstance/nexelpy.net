@@ -29,35 +29,63 @@ async def NavBar():
                 with x.div(Class="d-none d-md-block"):
                     with x.ul(Class="nav-menu-list align-items-center"):
                         with x.li(): x.a("Home", Class="nav-link", href="/")
-                        with x.li(): x.a("Store", Class="nav-link", href="/store")
                         with x.li(): x.a("Docs", Class="nav-link", href="/docs")
-                        with x.li(): x.a("Hostine", Class="nav-link", href="/hosting")
-                        with x.li(): x.a("Project", Class="nav-link", href="/Project")
+                        with x.li(): x.a("Marketplace", Class="nav-link", href="/marketplace")
+                        with x.li(): x.a("Cloud", Class="nav-link", href="/cloud")
+                        with x.li(): x.a("Workspace", Class="nav-link", href="/workspace")
 
                 with x.div(Class="nav-right-section" ,style="position: relative; display: inline-flex;"):
-                    with x.select(id="language-selector-desktop", Class="form-select form-select-sm", change=[
-                        ["getValue", "#language-selector-desktop", "language"],
-                        ["setCookie", "language", "{language}", {"path": "/", "maxAge": 31536000}],
-                        ["getCookie", "language", "lang"],
-                        ["if", "{ lang == 'fa' }", ["redirect", "{ window.location.href }/fa"]],
-                        ["else", ["redirect", "{ replace(window.location.href, '/fa', '') }"]],
-                    ]):
-                        cookie_lang = await x.REQUEST.cookies("language")
-                        x.option("English", value="en", props="selected" if cookie_lang != "fa" else "")
-                        x.option("Persian", value="fa", props="selected" if cookie_lang == "fa" else "")
+                    # with x.select(id="language-selector-desktop", Class="form-select form-select-sm", change=[
+                    #     ["getValue", "#language-selector-desktop", "language"],
+                    #     ["setCookie", "language", "{language}", {"path": "/", "maxAge": 31536000}],
+                    #     ["getCookie", "language", "lang"],
+                    #     ["if", "{ lang == 'fa' }", ["redirect", "{ window.location.href }/fa"]],
+                    #     ["else", ["redirect", "{ replace(window.location.href, '/fa', '') }"]],
+                    # ]):
+                    #     cookie_lang = await x.REQUEST.cookies("language")
+                    #     x.option("English", value="en", props="selected" if cookie_lang != "fa" else "")
+                    #     x.option("Persian", value="fa", props="selected" if cookie_lang == "fa" else "")
                         
                     x.img(src="/static/user-2.png", Class="rounded-circle border", style="cursor: pointer; width:50px; object-fit: cover;",
                         click=["showDialog", ["#user-dialog", "end-top", 0, 5, True], ["this", "center-bottom"], 0, 1000])
                     BadgeNumber = 15
-                    x.span(BadgeNumber,Class=f"position-absolute top-25 start-100 translate-middle px-2 bg-danger border border-light rounded-circle {"py-1" if BadgeNumber>=10 else ""}")
+                    x.span(BadgeNumber,Class=f"position-absolute top-25 start-100 translate-middle text-light bg-danger text-center rounded-circle",style="width:1.5rem;height:1.5rem;")
 
     with x.dialog(id="user-dialog"):
-        with x.div(Class="bg-white p-3 rounded shadow", style="width: 200px;"):
-            with x.div(Class="d-flex"):
-                x.p("User menu")
-                x.button("✕", Class="btn btn-sm btn-outline-danger", click=["hideDialog", "#navbar-hamburger", 500])
-            x.hr()
-            x.button("Close", Class="btn btn-sm btn-secondary w-100", click=["hideDialog", "#user-dialog", 500])
+        with x.div(Class="bg-light p-3 rounded shadow border", style="width: 300px;"):
+            with x.div(Class="d-flex flex-row my-1 justify-content-between rounded align-items-center bg-dark text-light"):
+                x.p("User menu",Class="m-1")
+                x.button("✕", Class="btn btn-sm text-light ", click=["hideDialog", "#user-dialog", 500])
+
+            with x.div(Class="btn d-flex justify-content-between btn-light" ):
+                x.p(f"profile",Class="m-0")
+                x.span("mahziar",Class=f" text-secondary rounded-circle")
+            x.hr(Class="m-1")
+            with x.div(Class="btn d-flex justify-content-between btn-light" ,mouseenter=["hideDialog","#lang-select-menu"]):
+                x.p(f"What's new",Class="m-0" )
+                x.span(BadgeNumber,Class=f"bg-danger text-light rounded-circle",style="width:1.5rem;height:1.5rem;")
+            x.hr(Class="m-1")
+            with x.div(Class="btn d-flex justify-content-between btn-light" ,mouseenter=["hideDialog","#lang-select-menu"]):
+                x.p(f"What's next",Class="m-0" )
+                # x.span(BadgeNumber,Class=f"bg-danger text-light rounded-circle",style="width:1.5rem;height:1.5rem;")
+            x.hr(Class="m-1")
+            with x.div(Class="btn d-flex justify-content-between btn-light",
+                       mouseenter=["showDialog",["#lang-select-menu","start-top",20,0,True],["#language-menu","end-top"],0,0]):
+                x.p(f"language",Class="m-0")
+                x.span("english >",Class=f" text-secondary rounded-circle" ,id="language-menu")
+            with x.dialog(id="lang-select-menu"):
+                with x.div(Class="bg-white p-1 rounded shadow border", style="width: 100px;"):
+                    x.p(f"English",Class="m-0 btn btn-light p-1 d-block")
+                    x.hr(Class="m-1")
+                    x.p(f"Persian",Class="m-0 btn p-1 btn-light d-block")
+            x.hr(Class="m-1")
+            with x.div(Class="btn d-flex justify-content-between btn-light" ,mouseenter=["hideDialog","#lang-select-menu"]):
+                x.p(f"setting",Class="m-0")
+            registerInfo={"login":"/Login","logout":"/logout","signup":"/signup"}
+            x.hr(Class="m-1")
+            x.a("Login",href=registerInfo["login"],Class="btn btn-primary w-100")
+               
+
 
     with x.dialog(id="navbar-hamburger"): 
         with x.div(Class="mobile-menu-dialog"):
