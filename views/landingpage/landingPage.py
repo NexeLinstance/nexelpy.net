@@ -1,11 +1,11 @@
 from nexelpy import Route,View
-from ..public_plugin.libs_import import libs_importers
-from ..public_plugin.navbar import NavBar
+# from ..public_plugin.libs_import import libs_importers
+from ..public_plugins.navbar.navbar import NavBar
 
 @Route("/")
 async def landing():
     x = View(__file__)
-    libs_importers(x)
+    # libs_importers(x)
     x.importPlugin(await NavBar())
 #hero                
     with x.div(Class="container py-5 my-5"):
