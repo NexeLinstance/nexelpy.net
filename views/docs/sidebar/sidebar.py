@@ -18,8 +18,8 @@ async def sideBar():
             category_title = list(section.keys())[0]
             items_dict = list(section.values())[0]
             
-            with x.details(Class="mb-2"):
-                with x.summary(Class="fw-bold text-dark cursor-pointer py-1",accordion="sileBar", click=["toggleCollapse", "this", 0, 1000]):
+            with x.details(Class="mb-2 "):
+                with x.summary(Class="fw-bold text-secondary cursor-pointer py-1  px-0", click=["toggleCollapse", "this", 0, 1000]):
                     x.span(category_title)
                 
                 with x.ul(Class="list-unstyled ps-3 mt-1"):
@@ -33,8 +33,8 @@ async def sideBar():
                                     ["else", ["redirect", "{ href }"]],
                                 ])
 
-    with x.div(Class="desktop-sidebar flex-column p-3 bg-light rounded shadow-sm"):
-        x.input(Class="form-control form-control", placeholder="search",focusin=[["blur", "this"],["showModal", "#search-dialog",{},True,0,1000]])
+    with x.div(Class="desktop-sidebar flex-column p-3 "):
+        x.input(Class="form-control form-control mb-3", placeholder="search",focusin=[["blur", "this"],["showModal", "#search-dialog",{},True,0,1000]])
         render_sidebar_content()
 
     with x.div(Class="mobile-sidebar-wrapper align-items-center gap-2 mb-3"):
@@ -46,7 +46,7 @@ async def sideBar():
     with x.dialog(id="search-dialog",parent=x.bodyTag):
         with x.div( Class="p-3 bg-secondary rounded search-dialog-container"):
             with x.div(Class="pb-3", dir="rtl"):
-                x.button("✕", Class="btn btn-sm btn-outline-light", click=["hideModal", "#search-dialog",1000, 500])
+                x.button("✕", Class="btn btn-sm btn-outline-light", click=["hideModal", "#search-dialog",0, 500])
             x.input(Class="form-control form-control", placeholder="search",props="autofocus",
                 keyup=[ ["debounce", 1000],["getValue","this","ss"],["ajax","/docs/search","GET",{"search":"{ss}"}],
                 ["ajaxSuccess", [["setHtmlTrust","#search-content","{response.view}"]]] ])

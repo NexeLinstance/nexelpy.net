@@ -45,6 +45,11 @@ pre {
     width: 20px;
 }
 
+.docs-scroll-column {
+    height: calc(100vh - 150px);
+    overflow-y: auto;
+}
+
 @media (min-width: 992px) {
     .sidebar-column {
         width: 25%;

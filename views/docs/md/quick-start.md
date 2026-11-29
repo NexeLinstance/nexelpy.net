@@ -1,33 +1,23 @@
 # Quick Start
-
-<div class="copy-to-clipboard" >
-<img src="/static/icon/copy-white.png" data-src-copy="/static/icon/copy-white.png" data-src-copied="/static/icon/check-white.png" 
-click='[ ["copyClipboard", "#pip-install"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],
-["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]'>
-terminal </div>
-</div>
-<pre dir="ltr">
-<code id="pip-install" class="language-nexelpy">pip install nexelpy
-</code>
-</pre>
+:::nexelcode{id="pip-install" title="terminal"}
+pip install nexelpy
+:::nexelcodeend
 <br>
 
-### Creating the Main File
-<div class="copy-to-clipboard" >
-<img src="/static/icon/copy-white.png" data-src-copy="/static/icon/copy-white.png" data-src-copied="/static/icon/check-white.png" 
-click='[ ["copyClipboard", "#create-main-file"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],
-["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]'>
-main.py </div>
-<pre dir="ltr">
-<code id="create-main-file" class="language-nexelpy">
+
+
+
+###### Creating the Main File
+:::nexelcode{id="create-main-file" title="main.py"}
+
 from nexelpy import Nexelpy
 
 app = Nexelpy(__file__)
 
 if __name__ == "__main__":
     app.run()
-</code>
-</pre>
+
+:::nexelcodeend
 
 <li>
  The magic method <code>__file__</code> is a mandatory argument in almost all NexelPy classes. It is used for precise path routing and relative addressing.
@@ -37,14 +27,9 @@ Name your main project file <code>main</code> and the created instance <code>app
 </li>
 <br>
 
-### Creating Routes and Views in the Main Module
-<div class="copy-to-clipboard" >
-<img src="/static/icon/copy-white.png" data-src-copy="/static/icon/copy-white.png" data-src-copied="/static/icon/check-white.png" 
-click='[ ["copyClipboard", "#root-view"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],
-["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]'>
-main.py </div>
-<pre dir="ltr">
-<code id="root-view" class="language-nexelpy">
+###### Creating Routes and Views in the Main Module
+:::nexelcode{id="root-view" title="main.py"}
+
 from nexelpy import Nexelpy, View
 
 app = Nexelpy(__file__)
@@ -57,8 +42,8 @@ async def home():
 
 if __name__ == "__main__":
     app.run()
-</code >
-</pre>
+:::nexelcodeend
+
 <li> NexelPy exclusively supports <code>async</code> mode; do not use standard (synchronous) functions for defining routes, otherwise, it will raise an error and halt the application.</li>
 <li>Create an instance of the <code>View</code> class. Through the <code>x</code> object, you will have access to all HTML tags and other utilities for building your view.</li>
 <li>Finally, return the <code dir="ltr">Response()</code> method. This method takes no arguments. 
@@ -69,6 +54,7 @@ if __name__ == "__main__":
     <li>Omitting <code dir="ltr">__file__</code> in the <code>View</code> class input</li>
     </ul>
 </li>
+<br>
 
 ### Running the Project
 
@@ -79,6 +65,7 @@ if __name__ == "__main__":
 Your view will be locally accessible at:
 `http://127.0.0.1:8000`
 
+<br>
 ### Auto Reload
 
 The reloader continuously watches **Python** files after the project starts. Saving any changes to **Python** code will automatically restart the project so that new updates apply instantly.

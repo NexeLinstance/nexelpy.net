@@ -1,0 +1,129 @@
+.nx-footer {
+    background-color: #0E2E69;
+    color: #eaf2ed;
+}
+
+.nx-footer-inner {
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+.nx-footer-feature {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 42px 0;
+    border-bottom: 1px solid #456056;
+}
+
+.nx-footer-feature h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 8px;
+}
+
+.nx-footer-feature p {
+    color: #bbd0c3;
+    margin: 0;
+    line-height: 1.7;
+}
+
+.nx-footer-cta {
+    display: inline-block;
+    background-color: #d1ed83;
+    color: #172d27;
+    padding: 11px 20px;
+    border-radius: 6px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nx-footer-cta:hover {
+    background-color: #e2f5ac;
+    color: #172d27;
+}
+
+.nx-footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 44px 0;
+}
+
+.nx-footer-brand {
+    font-size: 26px;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0 0 12px;
+}
+
+.nx-footer-brand span {
+    color: #d1ed83;
+}
+
+.nx-footer-description {
+    color: #bbd0c3;
+    line-height: 1.8;
+    margin: 0;
+    max-width: 280px;
+}
+
+.nx-footer-heading {
+    font-size: 14px;
+    font-weight: 700;
+    color: #d1ed83;
+    margin: 4px 0 17px;
+}
+
+.nx-footer-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.nx-footer-link {
+    color: #d7e5db;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nx-footer-link:hover {
+    color: #d1ed83;
+    text-decoration: underline;
+}
+
+.nx-footer-bottom {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 18px 0 24px;
+    border-top: 1px solid #456056;
+    color: #a9c0b1;
+    font-size: 12px;
+}
+
+@media (min-width: 768px) {
+    .nx-footer-feature {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .nx-footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .nx-footer-bottom {
+        flex-direction: row;
+    }
+}
+
+@media (min-width: 992px) {
+    .nx-footer-grid {
+        grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr));
+    }
+}

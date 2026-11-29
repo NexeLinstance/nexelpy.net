@@ -17,12 +17,13 @@ async def NavBar():
     x = Plugin(__file__)
     x.link(parent=x.headTag, rel="stylesheet", href=y.href)
     
-    with x.div(Class="container-fluid border py-2", id="navbar-container"):
+    with x.div(Class="container-fluid  py-2 shadow-sm", id="navbar-container"):
         with x.div(Class="container"):
             with x.div(Class="custom-navbar"):
                 
                 with x.div(Class="logo-wrapper"):
-                    x.img(src="/static/nexelpy-logo-text.png", Class="nav-logo")
+                    with x.a(href="/"):
+                        x.img(src="/static/nexelpy-logo-text.png", Class="nav-logo")
                     x.button("☰", Class="d-md-none btn btn-outline-secondary hamburger-btn",
                              click=["showDialog", ["#navbar-hamburger", "center-top", 0, 0, True], ["#navbar-container", "center-bottom"], 0, 800])
 
@@ -67,17 +68,24 @@ async def NavBar():
             x.hr(Class="m-1")
             with x.div(Class="btn d-flex justify-content-between btn-light" ,mouseenter=["hideDialog","#lang-select-menu"]):
                 x.p(f"What's next",Class="m-0" )
-                # x.span(BadgeNumber,Class=f"bg-danger text-light rounded-circle",style="width:1.5rem;height:1.5rem;")
             x.hr(Class="m-1")
             with x.div(Class="btn d-flex justify-content-between btn-light",
                        mouseenter=["showDialog",["#lang-select-menu","start-top",20,0,True],["#language-menu","end-top"],0,0]):
                 x.p(f"language",Class="m-0")
                 x.span("english >",Class=f" text-secondary rounded-circle" ,id="language-menu")
             with x.dialog(id="lang-select-menu"):
+                cookie_lang = await x.REQUEST.cookies("language")
+
                 with x.div(Class="bg-white p-1 rounded shadow border", style="width: 100px;"):
-                    x.p(f"English",Class="m-0 btn btn-light p-1 d-block")
+                    x.p(f"English"if cookie_lang=="fa" else "English ✤",Class="m-0 btn btn-light p-1 d-block",click=[
+                        ["setCookie", "language", "en", {"path": "/", "maxAge": 31536000}],
+                        ["redirect", "{ replace(window.location.href, '/fa', '') }"],
+                    ])
                     x.hr(Class="m-1")
-                    x.p(f"Persian",Class="m-0 btn p-1 btn-light d-block")
+                    x.p(f"Persian ✤"if cookie_lang=="fa" else "Persian",Class="m-0 btn p-1 btn-light d-block",click=[
+                            ["setCookie", "language", "fa", {"path": "/", "maxAge": 31536000}],
+                            ["redirect", "{ window.location.href }/fa"],
+                        ])
             x.hr(Class="m-1")
             with x.div(Class="btn d-flex justify-content-between btn-light" ,mouseenter=["hideDialog","#lang-select-menu"]):
                 x.p(f"setting",Class="m-0")

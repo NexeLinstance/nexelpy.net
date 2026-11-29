@@ -1,11 +1,12 @@
 from nexelpy import Route,View
-# from ..public_plugin.libs_import import libs_importers
+from ..docs.plugins.libs_import import libs_importers
 from ..public_plugins.navbar.navbar import NavBar
+from ..public_plugins.footer.footer import footer_site
 
 @Route("/")
 async def landing():
     x = View(__file__)
-    # libs_importers(x)
+    libs_importers(x)
     x.importPlugin(await NavBar())
 #hero                
     with x.div(Class="container py-5 my-5"):
@@ -26,29 +27,29 @@ async def landing():
 #6 icons
         with x.div(Class="container py-3 border rounded shadow-sm my-5"):
             with x.div(Class="row justify-content-center"):
-                with x.div(Class="col-md text-center rounded    border-end"):
-                    x.img(src="/static/contacts.png",style="height: 70px;")
-                    x.h5("Auto Register")
+                with x.div(Class="col-md text-center rounded border-end"):
+                    x.img(src="/static/edit/View.png" ,Class="btn",style="height: 60px;")
+             
 
                 with x.div(Class="col-md text-center rounded   border-start border-end"):
-                    x.img(src="/static/control-panel.png",style="height: 70px;")
-                    x.h5("View")
+                    x.img(src="/static/edit/Plugin.png",Class="btn",style="height: 60px;")
+                  
     
                 with x.div(Class="col-md text-center rounded   border-start border-end"):
-                    x.img(src="/static/plugin.png" ,style="height: 70px;")
-                    x.h5("Plugins")
+                    x.img(src="/static/edit/Vapi.png",Class="btn",style="height: 60px;")
+              
 
                 with x.div(Class="col-md text-center rounded   border-start border-end"):
-                    x.img(src="/static/visual-effects.png" ,style="height: 70px;")
-                    x.h5("Nextyle")
+                    x.img(src="/static/edit/Nextyle.png",Class="btn",style="height: 60px;")
+              
             
                 with x.div(Class="col-md text-center rounded   border-start border-end"):
-                        x.img(src="/static/form.png" ,style="height: 70px;")
-                        x.h5("Nexcript")
+                        x.img(src="/static/edit/Nexcript.png",Class="btn",style="height: 60px;")
+                
                 
                 with x.div(Class="col-md text-center rounded  border-start "):
-                        x.img(src="/static/qe.png" ,style="height: 70px")
-                        x.h5("QuickEvent")
+                        x.img(src="/static/edit/QE.png",Class="btn",style="height: 60px;")
+                    
 
 # The Familiar Story  
         with x.div(Class="row justify-content-stat"): 
@@ -73,19 +74,6 @@ async def home():
 if __name__ == "__main__":
     app.run()
 """)
-
-    with x.dialog(id="user-dialog"):
-        with x.div(Class="modal-dialog bg-light p-3 rounded", style="width: 300px;"):
-            with x.div(Class="modal-content"):
-                with x.div(Class="modal-header"):
-                    x.h5("User Profile", Class="modal-title")
-                    x.button("", Class="btn-close", type="button",click=["hideDialog", "#user-dialog"])
-                with x.div(Class="modal-body"):
-                    x.p("User profile content goes here.")
-                with x.div(Class="modal-footer"):
-                    x.button("Close", Class="btn btn-secondary", type="button", data__bs__dismiss="modal")
-                    x.button("Save changes", Class="btn btn-primary", type="button")
-
-
+    x.importPlugin(await footer_site())
 
     return x.RESPONSE()

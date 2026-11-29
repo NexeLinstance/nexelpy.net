@@ -1,4 +1,4 @@
-import os
+from nexelpy import Pathing,Run
 import json
 from pathlib import Path
 from bs4 import BeautifulSoup
@@ -78,3 +78,7 @@ class SearchIndexGenerator:
             f.write(py_content)
 
         return py_output_path
+
+@Run("before")
+def generate_search_index_file():
+    SearchIndexGenerator(Pathing(__file__,".../md")).generate()
