@@ -1,13 +1,18 @@
 # Quick Start
+
+
+<section>
+## how to install
 :::nexelcode{id="pip-install" title="terminal"}
 pip install nexelpy
 :::nexelcodeend
+<section>
 <br>
 
 
 
-
-###### Creating the Main File
+:::section{}
+## Creating the Main File
 :::nexelcode{id="create-main-file" title="main.py"}
 
 from nexelpy import Nexelpy
@@ -16,15 +21,14 @@ app = Nexelpy(__file__)
 
 if __name__ == "__main__":
     app.run()
-
 :::nexelcodeend
 
-<li>
- The magic method <code>__file__</code> is a mandatory argument in almost all NexelPy classes. It is used for precise path routing and relative addressing.
-</li>
-<li>
-Name your main project file <code>main</code> and the created instance <code>app</code>; the Uvicorn server relies on these exact names to run the project.
-</li>
+
++ The magic method <code>__file__</code> is a mandatory argument in almost all NexelPy classes. It is used for precise path routing and relative addressing.
+
++ Name your main project file <code>main</code> and the created instance <code>app</code>; the Uvicorn server relies on these exact names to run the project.
+
+:::sectionend
 <br>
 
 ###### Creating Routes and Views in the Main Module

@@ -1,38 +1,41 @@
-.desktop-sidebar {
+[data-scoping="jfqcd"] .s-desktop {
+    display: none;
+    flex-direction: column;
+}
+
+[data-scoping="jfqcd"] .s-mobile {
     display: flex;
 }
 
-.mobile-sidebar-wrapper {
-    display: none;
+[data-scoping="jfqcd"] .s-menu {
+    width: 70vw;
+    max-width: 360px;
+    height: 70vh;
+    background-color: #daeeff;
+    padding: 2rem;
+    border-radius: 1rem;
+    border: 1px solid black;
 }
 
-.search-dialog-container {
+[data-scoping="jfqcd"] .s-search {
     width: 70vw;
     height: 70vh;
+    overflow-y: auto;
 }
 
 @media (min-width: 992px) {
-    .search-dialog-container {
-        width: 50vw;
-        height: 50vh;
+    [data-scoping="jfqcd"] .s-desktop {
+        display: flex;
+        height: calc(100vh - 150px);
+        overflow-y: auto;
     }
-}
 
-@media (max-width: 1000px) {
-    .desktop-sidebar {
+    [data-scoping="jfqcd"] .s-mobile {
         display: none;
     }
 
-    .mobile-sidebar-wrapper {
-        display: flex;
-    }
-
-    .sideBar-menu-popover {
-        width: 70vw;
-        height: 70vh;
-        background-color: #daeeff;
-        padding: 2rem;
-        border-radius: 1rem;
-        border: 1px solid black;
+    [data-scoping="jfqcd"] .s-search {
+        width: 50vw;
+        height: 50vh;
     }
 }

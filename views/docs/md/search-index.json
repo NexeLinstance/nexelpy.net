@@ -24,12 +24,9 @@
     "url": "/views/docs/quick-start",
     "content": {
       "h1": "Quick Start",
-      "h3": "Running the Project Auto Reload",
       "h5": "Common Mistakes:",
-      "h6": "Creating the Main File Creating Routes and Views in the Main Module",
-      "li": "The magic method__file__is a mandatory argument in almost all NexelPy classes. It is used for precise path routing and relative addressing. Name your main project filemainand the created instanceapp; the Uvicorn server relies on these exact names to run the project. NexelPy exclusively supportsasyncmode; do not use standard (synchronous) functions for defining routes, otherwise, it will raise an error and halt the application. Create an instance of theViewclass. Through thexobject, you will have access to all HTML tags and other utilities for building your view. Finally, return theResponse()method. This method takes no arguments.Common Mistakes:Forgetting toreturn x.Response()at the end of the viewReturningreturn xinstead of theResponse()methodOmitting__file__in theViewclass input Forgetting toreturn x.Response()at the end of the view Returningreturn xinstead of theResponse()method Omitting__file__in theViewclass input Local Environment:Run the following command in your terminal:python main.py. You can also use the \"Run Python File\" button in VS Code or PyCharm. Technical Note:Therun()method is designed for development environments, providing features such as Auto-reload and Debug Mode. For Production environments (servers), use standard alternative deployment methods.",
-      "p": "Local Environment:Run the following command in your terminal:python main.py. You can also use the \"Run Python File\" button in VS Code or PyCharm. Technical Note:Therun()method is designed for development environments, providing features such as Auto-reload and Debug Mode. For Production environments (servers), use standard alternative deployment methods. Your view will be locally accessible at:http://127.0.0.1:8000 The reloader continuously watchesPythonfiles after the project starts. Saving any changes toPythoncode will automatically restart the project so that new updates apply instantly.",
-      "code": "pip install nexelpy from nexelpy import Nexelpy app = Nexelpy(__file__) if __name__ == \"__main__\": app.run() __file__ main app from nexelpy import Nexelpy, View app = Nexelpy(__file__) @app.route(\"/\") async def home(): x = View(__file__) x.h1(\"hello world from nexelpy\") return x.Response() if __name__ == \"__main__\": app.run() async View Response() return x.Response() return x python main.py run() http://127.0.0.1:8000"
+      "li": "NexelPy exclusively supportsasyncmode; do not use standard (synchronous) functions for defining routes, otherwise, it will raise an error and halt the application. Create an instance of theViewclass. Through thexobject, you will have access to all HTML tags and other utilities for building your view. Finally, return theResponse()method. This method takes no arguments.Common Mistakes:Forgetting toreturn x.Response()at the end of the viewReturningreturn xinstead of theResponse()methodOmitting__file__in theViewclass input Forgetting toreturn x.Response()at the end of the view Returningreturn xinstead of theResponse()method Omitting__file__in theViewclass input",
+      "code": "pip install nexelpy from nexelpy import Nexelpy app = Nexelpy(__file__) if __name__ == \"__main__\": app.run() __file__ main app from nexelpy import Nexelpy, View app = Nexelpy(__file__) @app.route(\"/\") async def home(): x = View(__file__) x.h1(\"hello world from nexelpy\") return x.Response() if __name__ == \"__main__\": app.run() async View Response() return x.Response() return x run()"
     }
   },
   {
@@ -45,10 +42,12 @@
     }
   },
   {
-    "title": "test",
+    "title": "به NexelPy خوش آمدید",
     "url": "/views/docs/test",
     "content": {
-      "code": "def hello_nexelpy(): print(\"NexelPy is working perfectly!\") hello_nexelpy()"
+      "h1": "به NexelPy خوش آمدید",
+      "p": "این یک متن تست است که داخل یک تگ سکشن با کلاس سفارشی قرار می‌گیرد. hello_nexelpy()",
+      "code": "<pre dir=\"ltr\"><code id=\"test-code\" class=\"language-python\">def hello_nexelpy(): print(\"NexelPy is working perfectly!\")"
     }
   }
 ]

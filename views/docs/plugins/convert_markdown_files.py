@@ -20,25 +20,24 @@ def process_nexelcode(content):
         code_id = params.get("id", "code")
         code_lang = params.get("class", "language-nexelpy")
         title = params.get("title", "nexelpy.py")
-        
-        return f'''<div class="nexel-code-block">
+        return f'''\n\n<div class="nexel-code-block">
         <div class="copy-to-clipboard">
         <img src="/static/icon/copy-white.png" data-src-copy="/static/icon/copy-white.png" data-src-copied="/static/icon/check-white.png" click='[["copyClipboard", "#{code_id}"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{{check}}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{{copy}}"]]'>
         {title} </div>
         <pre dir="ltr"><code id="{code_id}" class="{code_lang}">{match.group(2).strip()}</code></pre>
-        </div>'''
+        </div>
+
+'''
     return pattern.sub(replacer, content)
-
-
-
 
 def process_section(content):
     pattern = re.compile(r':::section\{(.*?)\}\n(.*?)\n:::sectionend', re.DOTALL)
     def replacer(match):
         params = parse_params(match.group(1))
-        attrs = " ".join([f'{k}="{v}"' for k, v in params.items()])
-        return f"<section {attrs}>\n{match.group(2)}\n</section>"
+        attrs = " ".join(f'{k}="{v}"' for k, v in params.items())
+        return f'<section markdown="block" {attrs}>\n\n{match.group(2).strip()}\n\n</section>'
     return pattern.sub(replacer, content)
+
 
 def Convert_markdown_files(pathing_obj, processors=None):
     if processors is None: processors = [process_nexelcode, process_section]
@@ -48,7 +47,7 @@ def Convert_markdown_files(pathing_obj, processors=None):
         content = md_file.read_text(encoding="utf-8")
         for proc in processors:
             content = proc(content)
-        html = markdown.markdown(content, extensions=['attr_list'])
+        html = markdown.markdown(content, extensions=["attr_list", "md_in_html"])
         md_file.with_suffix(".html").write_text(html, encoding="utf-8")
         logger.info("Processed: %s", md_file.name)
 
