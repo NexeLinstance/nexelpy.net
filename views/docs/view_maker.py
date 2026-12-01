@@ -51,4 +51,4 @@ def view_docs(html, title, prefix, route, description, canonical_url, lang="en")
                     with x.div(Class="card shadow-sm border-0 p-4 bg-white"):
                         x.div( text=html)
         x.importPlugin(await footer_site())
-        return x.RESPONSE()
+        return x.RESPONSE() 

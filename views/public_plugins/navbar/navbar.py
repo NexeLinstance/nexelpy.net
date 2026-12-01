@@ -11,13 +11,12 @@ with Nextyle(__file__) as y:
     y.select(".mobile-menu-list").display("flex").flex_direction("column").list_style_type("none").padding("0")
     y.select(".mobile-menu-dialog").width("90vw").border_radius("10px").padding("20px").background("#f8f9fa").border("1px solid #dee2e6").box_shadow("0 4px 12px rgba(0,0,0,0.15)")
 
-
-
+1
 async def NavBar():
     x = Plugin(__file__)
     x.link(parent=x.headTag, rel="stylesheet", href=y.href)
     
-    with x.div(Class="container-fluid  py-2 shadow-sm", id="navbar-container"):
+    with x.div(Class="container-fluid  py-2 shadow-sm ", id="navbar-container"):
         with x.div(Class="container"):
             with x.div(Class="custom-navbar"):
                 

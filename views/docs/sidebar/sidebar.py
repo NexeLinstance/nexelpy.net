@@ -17,22 +17,45 @@ async def sideBar():
         for section in list_sidebar:
             category_title = list(section.keys())[0]
             items_dict = list(section.values())[0]
-            
-            with x.details(Class="mb-2 "):
-                with x.summary(Class="fw-bold text-secondary cursor-pointer py-1  px-0", click=["toggleCollapse", "this", 0, 1000]):
+
+            summary_id=f"sidebar-{category_title.replace(" ","-")}"
+            with x.details(Class="mb-2" ):
+                with x.summary(id= summary_id,Class="fw-bold text-secondary cursor-pointer py-1  px-0", data__collapse__sidebar="false",
+                                                                    click=[
+                                                                    ["toggleCollapse", "this", 0, 1000],
+                                                                    ["getAttr", f"this", ["data-collapse-sidebar", "dc"]],
+                                                                    ["if", "{ dc == 'true' }", [
+                                                                        ["setAttr", f"this", "data-collapse-sidebar", "false"]
+                                                                    ]],
+                                                                    ["else", [
+                                                                        ["setAttr", f"this", "data-collapse-sidebar", "true"]
+                                                                    ]],
+                                                                    
+                                                                ] ):
                     x.span(category_title)
                 
                 with x.ul(Class="list-unstyled ps-3 mt-1"):
                     for sub_item in items_dict:
                         for title, href in sub_item.items():
                             with x.li(Class="mb-1"):
-                                x.button(title, Class="btn", data__href=f"/docs{href}", click=[
-                                    ["getCookie", "language", "lang"],
-                                    ["getAttr", "this", ["data-href", "href"]],
-                                    ["if", "{ lang == 'fa' }", ["redirect", "{ href } /fa"]],
-                                    ["else", ["redirect", "{ href }"]],
-                                ])
+                                x.button(title, Class="btn btn-light w-100 text-start", data__href=f"/docs{href}", 
+click=[
+  ["getAttr", "#main-div-sidebar-container", ["data-sidebar-collapse-state", "dscs"]],
+  ["for", "i", ["getElement", "[data-collapse-sidebar]"], [
+    ["if", "{i.dataset.sidebarCollapseState == 'true'}", ["{dscs += i.id}"]]
+  ]],
+  ["setAttr", "#main-div-sidebar-container", "data-sidebar-collapse-state", "{dscs}"]
+]
 
+                                    #------
+                                    # ["getCookie", "language", "lang"],
+                                    # ["getAttr", "this", ["data-href", "href"]],
+                                    # ["if", "{ lang == 'fa' }", ["redirect", "{ href } /fa"]], 
+                                    # ["else", ["redirect", "{ href }"]],
+                              
+# ["setAttr","#main-div-sidebar-container","data-sidebar-collapse-state","{i.id}"]
+                                )
+            
     with x.div(Class="desktop-sidebar flex-column p-3 "):
         x.input(Class="form-control form-control mb-3", placeholder="search",focusin=[["blur", "this"],["showModal", "#search-dialog",{},True,0,1000]])
         render_sidebar_content()
@@ -58,7 +81,7 @@ async def sideBar():
                 x.span("Navigation", Class="fw-bold text-dark")
                 x.button("✕", Class="btn btn-sm btn-outline-secondary", click=["hideDialog", "#sidebar-dialog", 0,500])
             
-            with x.div(Class="overflow-auto flex-grow-1"):
+            with x.div(Class="overflow-auto flex-grow-1",id="main-div-sidebar-container" ,data__sidebar__collapse__state=" "):
                 render_sidebar_content()
 
     return x.RESPONSE()

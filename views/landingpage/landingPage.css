@@ -1,0 +1,11 @@
+.bg-gradients {
+    background-color: white;
+    background-image: linear-gradient(180deg, #0197d4, #054491);
+    padding: 10rem 0;
+    border-bottom-right-radius: 1rem;
+    border-bottom-left-radius: 2rem;
+}
+
+.faq-body {
+    width: 98%;
+}

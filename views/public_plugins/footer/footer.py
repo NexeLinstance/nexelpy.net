@@ -2,7 +2,7 @@ from datetime import datetime
 from nexelpy import Plugin, Nextyle
 
 with Nextyle(__file__) as y:
-    y.select(".nx-footer").background_color("#0E2E69").color("#eaf2ed")
+    y.select(".nx-footer").background_color("white").background_image("linear-gradient(0deg, #0197d4, #054491)").color("#eaf2ed")
     y.select(".nx-footer-inner").width("min(1120px, calc(100% - 40px))").margin("0 auto")
     y.select(".nx-footer-feature").display("flex").flex_direction("column", md="row").align_items("flex-start", md="center").justify_content("space-between").gap("24px").padding("42px 0").border_bottom("1px solid #456056")
     y.select(".nx-footer-feature h2").font_size("24px").font_weight("700").margin("0 0 8px")
