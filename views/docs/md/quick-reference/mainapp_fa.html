@@ -1,0 +1,164 @@
+<h1>کلاس Nexelpy</h1>
+<section id="section-1">
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<img click='[["copyClipboard", "#code-1"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+        main.py </div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-1">from nexelpy import Nexelpy
+
+app = Nexelpy(__file__)
+
+if __name__ == "__main__" :  
+    app.run()</code></pre>
+</div>
+</section>
+<section id="section-2">
+<h3>Nexelpy()</h3>
+<h6>کلاس <code>Nexelpy</code> برای ساخت اپلیکیشن اصلی استفاده می‌شود.</h6>
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<img click='[["copyClipboard", "#code-2"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+        main.py </div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-2">app = Nexelpy(__file__,mountStatics,secretKey,ignore_watch_dirs)</code></pre>
+</div>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>type</th>
+<th>descript</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>__file__</code></td>
+<td>Special variable</td>
+<td>مسیر فایل فعلی را برای مسیریابی در اختیار برنامه قرار می‌دهد.</td>
+</tr>
+<tr>
+<td>mountStatics</td>
+<td>bool</td>
+<td>مشخص می‌کند فایل‌های استاتیک توسط Nexelpy سرو شوند یا نه.</td>
+</tr>
+<tr>
+<td>secretKey</td>
+<td>str</td>
+<td>کلید مخفی برنامه برای تولید رمز.</td>
+</tr>
+<tr>
+<td>ignore_watch_dirs</td>
+<td>list</td>
+<td>فهرست پوشه‌هایی که ریلودر نباید تغییرات آن‌ها را بررسی کند.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="section-3">
+<h2>توابع Nexelpy</h2>
+<hr/>
+<h3>app.run()</h3>
+<h6>فراخوانی <code>run()</code> باید داخل شرط <code>if __name__ == "__main__":</code> قرار بگیرد. این تابع برای اجرای محلی برنامه است و نباید برای اجرای برنامه در محیط پروداکشن استفاده شود.</h6>
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<img click='[["copyClipboard", "#code-3"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+        run() </div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-3">app.run(host,port)</code></pre>
+</div>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>type</th>
+<th>descript</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>host</td>
+<td>str</td>
+<td>آدرس میزبان؛ مقدار پیش‌فرض: <code>127.0.0.1</code>.</td>
+</tr>
+<tr>
+<td>port</td>
+<td>int</td>
+<td>شمارهٔ پورت؛ مقدار پیش‌فرض: <code>8000</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3>@app.route()</h3>
+<h6>با این دکوریتور می‌توانید در ماژول اصلی برنامه یک یا چند رووت تعریف کنید.</h6>
+<h6>این دکوریتور از طریق نمونهٔ <code>app</code> در ماژول اصلی در دسترس است. .</h6>
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<img click='[["copyClipboard", "#code-4"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+        route() </div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-4">@app.route(route,methods,prefix)</code></pre>
+</div>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>type</th>
+<th>descript</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>route</td>
+<td>str</td>
+<td>آدرس رووت.</td>
+</tr>
+<tr>
+<td>methods</td>
+<td>list</td>
+<td>متدهای مجاز، فقط <code>["GET", "POST"]</code>.</td>
+</tr>
+<tr>
+<td>prefix</td>
+<td>str</td>
+<td>پیشوند رووت.</td>
+</tr>
+</tbody>
+</table>
+<h3>app.add_manual_route()</h3>
+<h6>از این تابع برای ثبت دستی رووت استفاده می‌شود. اگر تابعی ناهمگام را در ماژول دیگری تعریف کرده‌اید، می‌توانید آن را با این متد ثبت کنید.</h6>
+<h6>روش‌ها اختصاصی ثبت رووت در بخش‌ بعدی توضیح داده می‌شود.</h6>
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<img click='[["copyClipboard", "#code-5"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+        app.add_manual_route() </div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-5">app.add_manual_route(route,methods,prefix,func)</code></pre>
+</div>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>type</th>
+<th>descript</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>route</td>
+<td>str</td>
+<td>آدرس رووت.</td>
+</tr>
+<tr>
+<td>methods</td>
+<td>list</td>
+<td>متدهای مجاز، مانند <code>["GET", "POST"]</code>.</td>
+</tr>
+<tr>
+<td>prefix</td>
+<td>str</td>
+<td>پیشوند رووت.</td>
+</tr>
+<tr>
+<td>func</td>
+<td>function</td>
+<td>تابع ناهمگامی که برای رووت ثبت می‌شود.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<p>`</p>

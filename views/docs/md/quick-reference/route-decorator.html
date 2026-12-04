@@ -1,0 +1,81 @@
+<h1>Route Decorator</h1>
+<section id="section-1">
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<img click='[["copyClipboard", "#code-1"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+        home.py </div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-1">from nexelpy import Route
+
+@Route("/")
+async def home():
+    pass</code></pre>
+</div>
+</section>
+<section id="section-2">
+<h3><code>@Route()</code></h3>
+<h6>Use this decorator to define routes in your project modules. When the application starts, NexelPy scans the project’s Python modules and automatically registers routes defined with <code>@Route</code>. The main application file is not scanned; use <code>@app.route()</code> to define routes in that file.</h6>
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<img click='[["copyClipboard", "#code-2"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+        @Route() </div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-2">@Route(route, methods, prefix)</code></pre>
+</div>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>route</code></td>
+<td><code>str</code></td>
+<td>The route path.</td>
+</tr>
+<tr>
+<td><code>methods</code></td>
+<td><code>list</code></td>
+<td>Allowed methods. Only <code>GET</code> and <code>POST</code> are supported.</td>
+</tr>
+<tr>
+<td><code>prefix</code></td>
+<td><code>str</code></td>
+<td>A prefix added to the route path.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Route function names do not need to be unique within a module or across the project.</li>
+<li>Functions defined with <code>@Route</code> must be asynchronous. Synchronous functions are not supported for route definitions.</li>
+</ul>
+</section>
+<section id="section-3">
+<h3>Prefix</h3>
+<p>Use <code>prefix</code> to group routes. For example, routes for the product section can use the <code>/product</code> prefix. NexelPy combines <code>prefix</code> and <code>route</code> to build the final path. This grouping also helps organize routes in the graphical interface.</p>
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<img click='[["copyClipboard", "#code-3"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+        product.py </div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-3">@Route(prefix="/product", route="") # example.com/product
+async def product_home():
+    pass
+
+@Route(prefix="/product", route="/") # example.com/product/
+async def product_root():
+    pass
+
+@Route(prefix="/product", route="/laptop") # example.com/product/laptop
+async def laptop():
+    pass
+
+@Route(prefix="", route="/") # example.com
+async def landing():
+    pass
+
+@Route(prefix="", route="/login") # example.com/login
+async def login():
+    pass</code></pre>
+</div>
+</section>

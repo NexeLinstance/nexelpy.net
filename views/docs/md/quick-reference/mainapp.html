@@ -1,0 +1,164 @@
+<h1>Nexelpy Class</h1>
+<section id="section-1">
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<img click='[["copyClipboard", "#code-1"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+        main.py </div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-1">from nexelpy import Nexelpy
+
+app = Nexelpy(__file__)
+
+if __name__ == "__main__" :  
+    app.run()</code></pre>
+</div>
+</section>
+<section id="section-2">
+<h3>Nexelpy()</h3>
+<h6>The <code>Nexelpy</code> class is used to create the main application.</h6>
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<img click='[["copyClipboard", "#code-2"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+        main.py </div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-2">app = Nexelpy(__file__,mountStatics,secretKey,ignore_watch_dirs)</code></pre>
+</div>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>__file__</code></td>
+<td>Special variable</td>
+<td>Provides the path to the current file for routing.</td>
+</tr>
+<tr>
+<td>mountStatics</td>
+<td>bool</td>
+<td>Determines whether Nexelpy serves static files.</td>
+</tr>
+<tr>
+<td>secretKey</td>
+<td>str</td>
+<td>The application's secret key for generating tokens.</td>
+</tr>
+<tr>
+<td>ignore_watch_dirs</td>
+<td>list</td>
+<td>Directories that the reloader should not watch for changes.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="section-3">
+<h2>Nexelpy Methods</h2>
+<hr/>
+<h3>app.run()</h3>
+<h6>Call <code>run()</code> inside an <code>if __name__ == "__main__":</code> block. This method is intended for local development and should not be used to run the application in production.</h6>
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<img click='[["copyClipboard", "#code-3"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+        run() </div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-3">app.run(host,port)</code></pre>
+</div>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>host</td>
+<td>str</td>
+<td>Host address; default: <code>127.0.0.1</code>.</td>
+</tr>
+<tr>
+<td>port</td>
+<td>int</td>
+<td>Port number; default: <code>8000</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3>@app.route()</h3>
+<h6>Use this decorator to define one or more routes in the main application module.</h6>
+<h6>It is available through the <code>app</code> instance in the main module.</h6>
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<img click='[["copyClipboard", "#code-4"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+        route() </div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-4">@app.route(route,methods,prefix)</code></pre>
+</div>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>route</td>
+<td>str</td>
+<td>Route path.</td>
+</tr>
+<tr>
+<td>methods</td>
+<td>list</td>
+<td>Allowed methods: <code>GET</code> and <code>POST</code> only.</td>
+</tr>
+<tr>
+<td>prefix</td>
+<td>str</td>
+<td>Route prefix.</td>
+</tr>
+</tbody>
+</table>
+<h3>app.add_manual_route()</h3>
+<h6>Use this method to register a route manually. If you have defined an async function in another module, you can register it with this method.</h6>
+<h6>Nexelpy-specific ways to register routes are explained in the next section.</h6>
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<img click='[["copyClipboard", "#code-5"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+        app.add_manual_route() </div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-5">app.add_manual_route(route,methods,prefix,func)</code></pre>
+</div>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>route</td>
+<td>str</td>
+<td>Route path.</td>
+</tr>
+<tr>
+<td>methods</td>
+<td>list</td>
+<td>Allowed methods, such as <code>["GET", "POST"]</code>.</td>
+</tr>
+<tr>
+<td>prefix</td>
+<td>str</td>
+<td>Route prefix.</td>
+</tr>
+<tr>
+<td>func</td>
+<td>function</td>
+<td>The async function to register for the route.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<p>`</p>

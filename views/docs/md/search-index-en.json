@@ -1,7 +1,7 @@
 [
   {
     "title": "Official NexelPy Documentation",
-    "url": "/docs/index/index",
+    "url": "/docs",
     "section_id": "section-1",
     "content": {
       "h1": [
@@ -24,7 +24,7 @@
   },
   {
     "title": "Official NexelPy Documentation",
-    "url": "/docs/index/index",
+    "url": "/docs",
     "section_id": "section-2",
     "content": {
       "h1": [
@@ -43,7 +43,7 @@
   },
   {
     "title": "Official NexelPy Documentation",
-    "url": "/docs/index/index",
+    "url": "/docs",
     "section_id": "section-3",
     "content": {
       "h1": [
@@ -73,7 +73,7 @@
   },
   {
     "title": "Official NexelPy Documentation",
-    "url": "/docs/index/index",
+    "url": "/docs",
     "section_id": "section-4",
     "content": {
       "h1": [
@@ -92,7 +92,7 @@
   },
   {
     "title": "Official NexelPy Documentation",
-    "url": "/docs/index/index",
+    "url": "/docs",
     "section_id": "section-5",
     "content": {
       "h1": [
@@ -116,16 +116,14 @@
     }
   },
   {
-    "title": "Quick Start",
-    "url": "/docs/index/quick-start",
+    "title": "Nexelpy Class",
+    "url": "/docs/quick-reference/main-app",
     "section_id": "section-1",
     "content": {
       "h1": [
-        "Quick Start"
+        "Nexelpy Class"
       ],
-      "h2": [
-        "Installation"
-      ],
+      "h2": [],
       "h3": [],
       "h4": [],
       "h5": [],
@@ -135,97 +133,113 @@
     }
   },
   {
-    "title": "Quick Start",
-    "url": "/docs/index/quick-start",
+    "title": "Nexelpy Class",
+    "url": "/docs/quick-reference/main-app",
     "section_id": "section-2",
     "content": {
       "h1": [
-        "Quick Start"
+        "Nexelpy Class"
       ],
-      "h2": [
-        "Creating the Main File"
+      "h2": [],
+      "h3": [
+        "Nexelpy()"
       ],
-      "h3": [],
       "h4": [],
       "h5": [],
-      "h6": [],
+      "h6": [
+        "The Nexelpy class is used to create the main application."
+      ],
       "p": [],
-      "li": [
-        "__file__ is a special Python variable that provides NexelPy with the path to the current file. NexelPy uses this path for accurate path resolution and relative addressing. It is required when initializing NexelPy classes.",
-        "Name your main project file main.py and your application instance app . This is the recommended NexelPy convention and keeps projects consistent. It also lets Uvicorn load your application using the main:app import path."
-      ]
+      "li": []
     }
   },
   {
-    "title": "Quick Start",
-    "url": "/docs/index/quick-start",
+    "title": "Nexelpy Class",
+    "url": "/docs/quick-reference/main-app",
     "section_id": "section-3",
     "content": {
       "h1": [
-        "Quick Start"
+        "Nexelpy Class"
       ],
       "h2": [
-        "Creating Routes and Views in the Main Module"
+        "Nexelpy Methods"
       ],
       "h3": [
-        "Common Mistakes"
+        "app.run()",
+        "@app.route()",
+        "app.add_manual_route()"
       ],
+      "h4": [],
+      "h5": [],
+      "h6": [
+        "Call run() inside an if __name__ == \"__main__\": block. This method is intended for local development and should not be used to run the application in production.",
+        "Use this decorator to define one or more routes in the main application module.",
+        "It is available through the app instance in the main module.",
+        "Use this method to register a route manually. If you have defined an async function in another module, you can register it with this method.",
+        "Nexelpy-specific ways to register routes are explained in the next section."
+      ],
+      "p": [],
+      "li": []
+    }
+  },
+  {
+    "title": "Route Decorator",
+    "url": "/docs/quick-reference/route-decorator",
+    "section_id": "section-1",
+    "content": {
+      "h1": [
+        "Route Decorator"
+      ],
+      "h2": [],
+      "h3": [],
       "h4": [],
       "h5": [],
       "h6": [],
       "p": [],
+      "li": []
+    }
+  },
+  {
+    "title": "Route Decorator",
+    "url": "/docs/quick-reference/route-decorator",
+    "section_id": "section-2",
+    "content": {
+      "h1": [
+        "Route Decorator"
+      ],
+      "h2": [],
+      "h3": [
+        "@Route()"
+      ],
+      "h4": [],
+      "h5": [],
+      "h6": [
+        "Use this decorator to define routes in your project modules. When the application starts, NexelPy scans the project’s Python modules and automatically registers routes defined with @Route . The main application file is not scanned; use @app.route() to define routes in that file."
+      ],
+      "p": [],
       "li": [
-        "Functions that NexelPy executes as part of your application—including route handlers and plugin functions—must be asynchronous. Define them with async def .",
-        "Create an instance of the View class. The x object gives you access to HTML elements and other tools for building your view.",
-        "At the end, return the view response by calling x.RESPONSE() . This method takes no arguments.",
-        "Forgetting to return x.RESPONSE() at the end of the function",
-        "Returning x instead of calling x.RESPONSE()",
-        "Omitting __file__ when creating a View instance"
+        "Route function names do not need to be unique within a module or across the project.",
+        "Functions defined with @Route must be asynchronous. Synchronous functions are not supported for route definitions."
       ]
     }
   },
   {
-    "title": "Quick Start",
-    "url": "/docs/index/quick-start",
-    "section_id": "section-4",
+    "title": "Route Decorator",
+    "url": "/docs/quick-reference/route-decorator",
+    "section_id": "section-3",
     "content": {
       "h1": [
-        "Quick Start"
+        "Route Decorator"
       ],
-      "h2": [
-        "Running the Project"
+      "h2": [],
+      "h3": [
+        "Prefix"
       ],
-      "h3": [],
       "h4": [],
       "h5": [],
       "h6": [],
       "p": [
-        "Your application will be available locally at:",
-        "http://127.0.0.1:8000"
-      ],
-      "li": [
-        "Local development: Run python main.py in your terminal. You can also use the “Run Python File” option in VS Code or PyCharm.",
-        "Technical note: The run() method is intended for development and provides features such as Auto Reload and Debug Mode. Do not use this method in production. Run the application directly with Uvicorn instead, for example: uvicorn main:app --host 0.0.0.0 --port 8000 ."
-      ]
-    }
-  },
-  {
-    "title": "Quick Start",
-    "url": "/docs/index/quick-start",
-    "section_id": "section-5",
-    "content": {
-      "h1": [
-        "Quick Start"
-      ],
-      "h2": [
-        "Auto Reload"
-      ],
-      "h3": [],
-      "h4": [],
-      "h5": [],
-      "h6": [],
-      "p": [
-        "After the project starts, the reloader watches Python files. When you save changes to a Python file, the project restarts automatically so the updates take effect."
+        "Use prefix to group routes. For example, routes for the product section can use the /product prefix. NexelPy combines prefix and route to build the final path. This grouping also helps organize routes in the graphical interface."
       ],
       "li": []
     }

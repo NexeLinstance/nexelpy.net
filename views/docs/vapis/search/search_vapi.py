@@ -6,22 +6,6 @@ import re
 
 PERSIAN_LETTERS = re.compile(r"[\u0621-\u063A\u0641-\u064A\u0671-\u06D3\u06FA-\u06FF]")
 
-def search_docs(query: str):
-    query = (query or "").strip().casefold()
-    if not query: return []
-    index = SEARCH_INDEX_FA if PERSIAN_LETTERS.search(query) else SEARCH_INDEX_EN
-    results = []
-    for page in index:
-        content = page.get("content") or {}
-        texts = {tag: [value] if isinstance(value, str) else value or [] for tag, value in content.items()}
-        searchable = [page.get("title", "")] + [text for values in texts.values() for text in values if isinstance(text, str)]
-        if not any(query in text.casefold() for text in searchable): continue
-        title = next((text for tag in ("h2", "h3", "h4", "h5", "h6") for text in texts.get(tag, []) if text), page.get("title", ""))
-        preview = " ".join(text for tag in ("p", "li") for text in texts.get(tag, []) if isinstance(text, str)).strip()
-        url = page.get("url", "")
-        if page.get("section_id"): url = f"{url}#{page['section_id']}"
-        results.append((title, url, preview))
-    return results
 
 def search_docs(query: str, language: str = "en"):
     query = (query or "").strip().casefold()

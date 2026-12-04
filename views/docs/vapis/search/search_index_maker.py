@@ -1,28 +1,21 @@
-from nexelpy import Pathing, Run
 import json
 from pathlib import Path
 from bs4 import BeautifulSoup
+from nexelpy import Pathing, Run
+from ...dict_of_route_info import routs
 
 
 class SearchIndexGenerator:
     TAGS = ("h1", "h2", "h3", "h4", "h5", "h6", "p", "li")
 
     def __init__(self, docs_path):
-        self.docs_dir = Path(getattr(docs_path, "path", docs_path))
+        self.docs_dir = Path(docs_path)
         self.index_data = {"en": [], "fa": []}
 
-    def parse_file(self, file_path: Path):
+    def parse_file(self, file_path: Path, language: str, page_url: str):
         soup = BeautifulSoup(file_path.read_text(encoding="utf-8"), "html.parser")
-        relative_path = file_path.relative_to(self.docs_dir).with_suffix("")
-        language = "fa" if relative_path.name.endswith("_fa") else "en"
-        page_name = relative_path.name[:-3] if language == "fa" else relative_path.name
-        route_parts = (*relative_path.parts[:-1], page_name)
-        route = "" if route_parts == ("index",) else "/".join(route_parts)
-        page_url = f"/docs/{route}".rstrip("/") if route else "/docs"
-        if language == "fa": page_url = f"{page_url}/fa"
         page_h1 = soup.find("h1")
         page_title = page_h1.get_text(" ", strip=True) if page_h1 else file_path.stem
-
         for section in soup.find_all("section"):
             section_id = section.get("id")
             if not section_id: continue
@@ -37,8 +30,13 @@ class SearchIndexGenerator:
 
     def generate(self):
         self.index_data = {"en": [], "fa": []}
-        for file_path in sorted(self.docs_dir.rglob("*.html")):
-            self.parse_file(file_path)
+        for item in routs:
+            route = item["route"]
+            file_base = Path(item["file_base"])
+            fa_file = file_base.with_name(f"{file_base.stem}_fa{file_base.suffix}")
+            page_url = f"/docs{route}"
+            for language, file_path, url in (("en", file_base, page_url), ("fa", fa_file, f"{page_url}/fa")):
+                if file_path.is_file(): self.parse_file(file_path, language, url)
         for language, records in self.index_data.items():
             json_path = self.docs_dir / f"search-index-{language}.json"
             json_path.write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8")

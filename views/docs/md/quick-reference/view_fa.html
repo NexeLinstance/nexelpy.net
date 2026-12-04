@@ -1,0 +1,83 @@
+<h1>View</h1>
+<section id="section-1">
+<h2>ساخت ویو</h2>
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<img click='[["copyClipboard", "#code-1"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+        home.py </div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-1">from nexelpy import Route,View
+@Route("/")
+async def home():
+    x = View(__file__)
+    #code...
+    return x.RESPONSE()</code></pre>
+</div>
+<ul>
+<li>از View یک اینستنس بسازید .</li>
+<li>متد ریسپانس رو ریترن کنید .</li>
+<li>دنیایی از ابزار های ساخت وب از طریق آبجکت x در دستان شماست .</li>
+</ul>
+</section>
+<section id="section-2">
+<h2>المنت ها</h2>
+<p>همه ی تگ های رسمی html از طریق نامشون در دسترس هستند.</p>
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<img click='[["copyClipboard", "#code-2"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+        home.py </div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-2">x.h1("this is title")
+x.p("this is paragraph")
+x.button("click me!")</code></pre>
+</div>
+<h2>ورودی های المنت ها</h2>
+<h6>ورودی های همه ی تگ ها یکسان هستند</h6>
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<img click='[["copyClipboard", "#code-3"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+        Elements </div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-3">x.p(text,parent,props,**attributes)</code></pre>
+</div>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>type</th>
+<th>descript</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>text</td>
+<td>str</td>
+<td>مقدار اینر تکست تگ</td>
+</tr>
+<tr>
+<td>parent</td>
+<td>View object</td>
+<td>یک آبجکت ساخته شده از یک المنت را به عنوان پرنت میپذیرد</td>
+</tr>
+<tr>
+<td>props</td>
+<td>str</td>
+<td>اتریبیوت های بدون ولیو در اچ تی ام ال مثل cheked active</td>
+</tr>
+<tr>
+<td>attributes</td>
+<td>keyword args</td>
+<td>هر اتریبیوت رسمی و غیر رسمی که در اچ تی ام ال وجود دارد را میتونید به صورا کلید ولیو به المنت اضافه کنید</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>پرنت در صورت None بودن به بادی اپند میشه</li>
+<li>کلاس یه کلمه رزو شده پاتون است برای نوشتن کلاس از Class با سی بزرگ استفاده کنید.</li>
+<li>برای نوشتن دش در کلید از __ دوتا آندر لاین استفاده کنید این در تمام نکل پای وجود داه نه فقط در ویو data__number=24 ,data__name="nexelpy"</li>
+<li>پراپز به صورت استرینگ ورودی را میگیرد میتونید چند پراپ همزمان با گذاشتن فاصله به تگ اضافه کنید</li>
+</ul>
+</section>
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<img click='[["copyClipboard", "#code-4"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+        example </div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-4">x.h1("this is title",id="title",Class="bg-red text-dark",style="width:300px;height:100px",data__number=24)</code></pre>
+</div>

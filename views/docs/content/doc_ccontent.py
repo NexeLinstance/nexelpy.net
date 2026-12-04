@@ -20,6 +20,12 @@ with Nextyle(__file__) as y:
             y.select("h6").font_size("1rem")
             y.select("section").padding("1rem").border_radius("0.8rem").margin_bottom("1rem").border("1px solid #ccc").background_color("#f9f9f9")
 
+            # table
+            y.select("table").width("100%").margin_bottom("1rem").border_collapse("collapse").border("1px solid #ccc").background_color("#fff").direction("ltr")
+            y.select("th").padding("0.7rem 0.9rem").border("1px solid #ccc").background_color("#f1f5f8").font_weight("bold").text_align("start")
+            y.select("td").padding("0.7rem 0.9rem").border("1px solid #ccc").vertical_align("top")
+            y.select("tbody tr:nth-child(even)").background_color("#f9f9f9")
+
 async def doc_content(html):
     x = Plugin(__file__)
     x.link(parent=x.headTag, rel="stylesheet", href="/static/lib/prism/prism-okaidia.min.css")

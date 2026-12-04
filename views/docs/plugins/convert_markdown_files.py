@@ -15,9 +15,19 @@ def parse_params(param_str):
 
 def process_nexelcode(content):
     pattern = re.compile(r':::nexelcode\{(.*?)\}\n(.*?)\n:::nexelcodeend', re.DOTALL)
+    matches = list(pattern.finditer(content))
+    used_ids = {params["id"] for match in matches if (params := parse_params(match.group(1))).get("id")}
+    counter = 1
+
     def replacer(match):
+        nonlocal counter
         params = parse_params(match.group(1))
-        code_id = params.get("id", "code")
+        code_id = params.get("id")
+        if not code_id:
+            while f"code-{counter}" in used_ids: counter += 1
+            code_id = f"code-{counter}"
+            used_ids.add(code_id)
+            counter += 1
         code_lang = params.get("class", "language-nexelpy")
         title = params.get("title", "nexelpy.py")
         return f'''\n\n<div class="nexel-code-block">
@@ -25,10 +35,10 @@ def process_nexelcode(content):
         <img src="/static/icon/copy-white.png" data-src-copy="/static/icon/copy-white.png" data-src-copied="/static/icon/check-white.png" click='[["copyClipboard", "#{code_id}"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{{check}}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{{copy}}"]]'>
         {title} </div>
         <pre dir="ltr"><code id="{code_id}" class="{code_lang}">{match.group(2).strip()}</code></pre>
-        </div>
+        </div>'''
 
-'''
     return pattern.sub(replacer, content)
+
 
 def process_section(content):
     pattern = re.compile(r':::section\{(.*?)\}\n(.*?)\n:::sectionend', re.DOTALL)
@@ -65,7 +75,7 @@ def Convert_markdown_files(pathing_obj, processors=None):
         content = md_file.read_text(encoding="utf-8")
         for proc in processors:
             content = proc(content)
-        html = markdown.markdown(content, extensions=["pymdownx.blocks.html"])
+        html = markdown.markdown(content, extensions=["pymdownx.blocks.html", "tables"])
         html = add_section_ids(html)
         md_file.with_suffix(".html").write_text(html, encoding="utf-8")
         logger.info("Processed: %s", md_file.name)

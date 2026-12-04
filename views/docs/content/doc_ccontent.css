@@ -80,3 +80,30 @@
     border: 1px solid #ccc;
     background-color: #f9f9f9;
 }
+
+[data-scoping="wuiys"] table {
+    width: 100%;
+    margin-bottom: 1rem;
+    border-collapse: collapse;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    direction: ltr;
+}
+
+[data-scoping="wuiys"] th {
+    padding: 0.7rem 0.9rem;
+    border: 1px solid #ccc;
+    background-color: #f1f5f8;
+    font-weight: bold;
+    text-align: start;
+}
+
+[data-scoping="wuiys"] td {
+    padding: 0.7rem 0.9rem;
+    border: 1px solid #ccc;
+    vertical-align: top;
+}
+
+[data-scoping="wuiys"] tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
