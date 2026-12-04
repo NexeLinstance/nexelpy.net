@@ -1,7 +1,123 @@
 [
   {
+    "title": "Official NexelPy Documentation",
+    "url": "/docs/index/index",
+    "section_id": "section-1",
+    "content": {
+      "h1": [
+        "Official NexelPy Documentation"
+      ],
+      "h2": [
+        "Quick Start",
+        "Installation"
+      ],
+      "h3": [],
+      "h4": [],
+      "h5": [],
+      "h6": [],
+      "p": [
+        "Welcome to the NexelPy documentation! Here you can learn how to build and run web applications with NexelPy and explore each class and tool in detail.",
+        "If you’re new to NexelPy, start with the Quick Reference section. There, you’ll learn how to set up a project and build your first application. You can also quickly look up method parameters and syntax, then copy and use code examples in your projects. For a deeper understanding of how each class and tool works, visit its dedicated section for more details and examples."
+      ],
+      "li": []
+    }
+  },
+  {
+    "title": "Official NexelPy Documentation",
+    "url": "/docs/index/index",
+    "section_id": "section-2",
+    "content": {
+      "h1": [
+        "Official NexelPy Documentation"
+      ],
+      "h2": [
+        "Core NexelPy Components"
+      ],
+      "h3": [],
+      "h4": [],
+      "h5": [],
+      "h6": [],
+      "p": [],
+      "li": []
+    }
+  },
+  {
+    "title": "Official NexelPy Documentation",
+    "url": "/docs/index/index",
+    "section_id": "section-3",
+    "content": {
+      "h1": [
+        "Official NexelPy Documentation"
+      ],
+      "h2": [
+        "Before You Begin"
+      ],
+      "h3": [],
+      "h4": [],
+      "h5": [],
+      "h6": [],
+      "p": [
+        "A basic understanding of web concepts can make the examples and explanations easier to follow, including:",
+        "If some of these concepts are new to you, don’t worry—you don’t need to know them all in advance. Familiarity with them can simply help you better understand the examples and how NexelPy’s features work. This documentation focuses on using NexelPy and its accompanying tools."
+      ],
+      "li": [
+        "HTTP and its methods",
+        "Routes",
+        "Requests and responses",
+        "APIs",
+        "HTML and CSS",
+        "Headers",
+        "Cookies and sessions"
+      ]
+    }
+  },
+  {
+    "title": "Official NexelPy Documentation",
+    "url": "/docs/index/index",
+    "section_id": "section-4",
+    "content": {
+      "h1": [
+        "Official NexelPy Documentation"
+      ],
+      "h2": [
+        "Creating a Route and View in the Main File"
+      ],
+      "h3": [],
+      "h4": [],
+      "h5": [],
+      "h6": [],
+      "p": [],
+      "li": []
+    }
+  },
+  {
+    "title": "Official NexelPy Documentation",
+    "url": "/docs/index/index",
+    "section_id": "section-5",
+    "content": {
+      "h1": [
+        "Official NexelPy Documentation"
+      ],
+      "h2": [
+        "Running the Project",
+        "Auto Reload"
+      ],
+      "h3": [],
+      "h4": [],
+      "h5": [],
+      "h6": [],
+      "p": [
+        "Local development: Run python main.py in your terminal. You can also use the “Run Python File” option in VS Code or PyCharm.",
+        "Your application will be available locally at:",
+        "http://127.0.0.1:8000",
+        "After the project starts, the reloader watches Python files. When you save changes to a Python file, the project restarts automatically so the updates take effect."
+      ],
+      "li": []
+    }
+  },
+  {
     "title": "Quick Start",
-    "url": "/docs/quick-start",
+    "url": "/docs/index/quick-start",
     "section_id": "section-1",
     "content": {
       "h1": [
@@ -20,7 +136,7 @@
   },
   {
     "title": "Quick Start",
-    "url": "/docs/quick-start",
+    "url": "/docs/index/quick-start",
     "section_id": "section-2",
     "content": {
       "h1": [
@@ -42,7 +158,7 @@
   },
   {
     "title": "Quick Start",
-    "url": "/docs/quick-start",
+    "url": "/docs/index/quick-start",
     "section_id": "section-3",
     "content": {
       "h1": [
@@ -70,7 +186,7 @@
   },
   {
     "title": "Quick Start",
-    "url": "/docs/quick-start",
+    "url": "/docs/index/quick-start",
     "section_id": "section-4",
     "content": {
       "h1": [
@@ -95,7 +211,7 @@
   },
   {
     "title": "Quick Start",
-    "url": "/docs/quick-start",
+    "url": "/docs/index/quick-start",
     "section_id": "section-5",
     "content": {
       "h1": [

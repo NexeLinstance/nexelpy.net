@@ -7,17 +7,17 @@ def render_sidebar_content(x):
         items_dict = list(section.values())[0]
         summary_id = f"sidebar-{category_title.replace(' ', '-')}"
         with x.details(Class="mb-2"):
-            with x.summary(id=summary_id, Class="fw-bold text-secondary cursor-pointer py-1 px-0", data__collapse__sidebar="false", click=[
-                ["toggleCollapse", "this", 0, 1000],
+            with x.summary(id=summary_id, Class="fw-bold text-light cursor-pointer py-1 px-2 rounded summary-collapse", data__collapse__sidebar="false", click=[
+                ["toggleCollapse", "this", 0, 600],
                 ["getAttr", "this", ["data-collapse-sidebar", "dc"]],
                 ["if", "{ dc == 'true' }", [["setAttr", "this", "data-collapse-sidebar", "false"]]],
                 ["else", [["setAttr", "this", "data-collapse-sidebar", "true"]]],
             ]):
                 x.span(category_title)
-            with x.ul(Class="list-unstyled ps-3 mt-1"):
+            with x.ul(Class="list-unstyled ps-3 bg-light mx-1"):
                 for sub_item in items_dict:
                     for title, href in sub_item.items():
-                        x.li(title,Class="li-hover py-2 px-4",data__href=f"/docs{href}", click=[
+                        x.li(title,Class="li-hover btn d-block text-start py-2 px-4",data__href=f"/docs{href}", click=[
                                     ["getCookie", "language", "lang"],
                                     ["getAttr", "this", ["data-href", "href"]],
                                     ["if", "{ lang == 'fa' }", ["redirect", "{ href }/fa"]],
@@ -39,6 +39,7 @@ with Nextyle(__file__) as y:
         y.select(".s-search").width("70vw", lg="50vw").height("70vh", lg="50vh").display("flex").flex_direction("column").overflow("hidden")
         y.select(".search-content").flex_grow(1).min_height(0).overflow_y("auto")
         y.select(".li-hover").hover().background_color("#0B1F2C").border_radius("0.7rem").color("white").display("block")
+        y.select(".summary-collapse").background_color("#005B97")
 
 
 

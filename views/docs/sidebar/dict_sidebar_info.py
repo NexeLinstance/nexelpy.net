@@ -1,22 +1,21 @@
 list_sidebar = [
     {
-        "Getting started": [
-            {"Quick Start": "/getting-started/quick-start"},
-            {"Main App": "/getting-started/main-app"},
-            {"Route Decorator": "/getting-started/route-decorator"},
-            {"View": "/getting-started/view"},
-            {"Plugin": "/getting-started/plugin"},
-            {"Vapi": "/getting-started/vapi"},
-            {"RestApi": "/getting-started/rest-api"},
-            {"REQUEST": "/getting-started/requedt"},
-            {"Statics": "/getting-started/statics"},
-            {"Path and url": "/getting-started/path-url"},
-            {"Run Decorator": "/getting-started/run-decorator"},
-            {"Middleware": "/getting-started/middleware"},
-            {"HTMLBuilder": "/getting-started/html-builder"},
-            {"Nextle": "/getting-started/nextyle"},
-            {"Nexcript": "/getting-started/nexcript"},
-            {"QuickEvent": "/getting-started/quick-event"},
+        "Quick Reference": [
+            {"Main App": "/quick-reference/main-app"},
+            {"Route Decorator": "/quick-reference/route-decorator"},
+            {"View": "/quick-reference/view"},
+            {"Plugin": "/quick-reference/plugin"},
+            {"Vapi": "/quick-reference/vapi"},
+            {"RestApi": "/quick-reference/rest-api"},
+            {"REQUEST": "/quick-reference/requedt"},
+            {"Statics": "/quick-reference/statics"},
+            {"Path and url": "/quick-reference/path-url"},
+            {"Run Decorator": "/quick-reference/run-decorator"},
+            {"Middleware": "/quick-reference/middleware"},
+            {"HTMLBuilder": "/quick-reference/html-builder"},
+            {"Nextle": "/quick-reference/nextyle"},
+            {"Nexcript": "/quick-reference/nexcript"},
+            {"QuickEvent": "/quick-reference/quick-event"},
         ]
     },
     {

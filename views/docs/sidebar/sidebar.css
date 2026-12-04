@@ -86,6 +86,10 @@
     display: block;
 }
 
+[data-scoping="jfqcd"] .summary-collapse {
+    background-color: #005B97;
+}
+
 @media (min-width: 992px) {
     [data-scoping="jfqcd"] .s-desktop {
         display: flex;
