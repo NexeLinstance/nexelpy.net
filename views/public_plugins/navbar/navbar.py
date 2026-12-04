@@ -4,7 +4,7 @@ from nexelpy import Plugin, Nextyle
 with Nextyle(__file__) as y:
     with y.scoping():
         y.select(".n-user-panel").width("300px")
-        y.select(".n-logo").width("220px", md="140px")
+        y.select(".n-logo").width("220px", md="140px").height("40px")
         y.select(".n-bar").display("flex").align_items("center").justify_content("space-between").height("60px")
         y.select(".n-menu-list").display("flex").align_items("center").list_style_type("none").gap("20px").margin("0").padding("0")
         y.select(".n-logo-wrapper").display("flex").align_items("center").gap("15px")
@@ -52,6 +52,7 @@ async def NavBar():
                         )
                         x.span(badge_number, Class="position-absolute top-25 start-100 translate-middle text-light bg-danger text-center rounded-circle n-badge")
 
+        cookie_lang = await x.REQUEST.cookies("language")
         with x.dialog(id="user-dialog"):
             with x.div(Class=f"bg-light p-3 rounded shadow border n-user-panel" ):
                 with x.div(Class="d-flex flex-row my-1 justify-content-between rounded align-items-center bg-dark text-light"):
@@ -59,7 +60,7 @@ async def NavBar():
                     x.button("✕", Class="btn btn-sm text-light", click=["hideDialog", "#user-dialog", 500])
 
                 with x.div(Class="btn d-flex justify-content-between btn-light"):
-                    x.p("profile", Class="m-0")
+                    x.p("profile", Class="m-0" )
                     x.span("mahziar", Class="text-secondary rounded-circle")
                 x.hr(Class="m-1")
                 with x.div(Class="btn d-flex justify-content-between btn-light", mouseenter=["hideDialog", "#lang-select-menu"]):
@@ -74,20 +75,7 @@ async def NavBar():
                     mouseenter=["showDialog", ["#lang-select-menu", "start-top", 20, 0, True], ["#language-menu", "end-top"], 0, 0],
                 ):
                     x.p("language", Class="m-0")
-                    x.span("english >", Class="text-secondary rounded-circle", id="language-menu")
-
-                with x.dialog(id="lang-select-menu"):
-                    cookie_lang = await x.REQUEST.cookies("language")
-                    with x.div(Class="bg-white p-1 rounded shadow border n-language-panel"):
-                        x.p("English" if cookie_lang == "fa" else "English ✤", Class="m-0 btn btn-light p-1 d-block", click=[
-                            ["setCookie", "language", "en", {"path": "/", "maxAge": 31536000}],
-                            ["redirect", "{ replace(window.location.href, '/fa', '') }"],
-                        ])
-                        x.hr(Class="m-1")
-                        x.p("Persian ✤" if cookie_lang == "fa" else "Persian", Class="m-0 btn p-1 btn-light d-block", click=[
-                            ["setCookie", "language", "fa", {"path": "/", "maxAge": 31536000}],
-                            ["redirect", "{ window.location.href }/fa"],
-                        ])
+                    x.span("English >" if cookie_lang == "en" else "Persian >", Class="text-secondary rounded-circle", id="language-menu")
 
                 x.hr(Class="m-1")
                 with x.div(Class="btn d-flex justify-content-between btn-light", mouseenter=["hideDialog", "#lang-select-menu"]):
@@ -95,6 +83,22 @@ async def NavBar():
                 register_info = {"login": "/Login", "logout": "/logout", "signup": "/signup"}
                 x.hr(Class="m-1")
                 x.a("Login", href=register_info["login"], Class="btn btn-primary w-100")
+
+        with x.dialog(id="lang-select-menu"):
+            with x.div(Class="bg-white p-1 rounded shadow border n-language-panel"):
+                x.p("English" if cookie_lang == "fa" else "English ✤", Class="m-0 btn btn-light p-1 d-block", click=[
+                    ["setCookie", "language", "en", {"path": "/", "maxAge": 31536000}],
+                    ["setText","#language-menu","English >"],
+                    ["redirect", "{ replace(window.location.href, '/fa', '') }"],
+                ])
+                x.hr(Class="m-1")
+                x.p("Persian ✤" if cookie_lang == "fa" else "Persian", Class="m-0 btn p-1 btn-light d-block", click=[
+                    ["setCookie", "language", "fa", {"path": "/", "maxAge": 31536000}],
+                    ["setText","#language-menu","Persian >"],
+                    ["if","{window.location.pathname == '/'}",["redirect", "{ window.location.href }fa"]],
+                    ["else",["redirect", "{ window.location.href }/fa"]]
+                    
+                ])
 
         with x.dialog(id="navbar-hamburger"):
             with x.div(Class="n-mobile-dialog"):

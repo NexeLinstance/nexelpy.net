@@ -1,16 +1,24 @@
 from nexelpy import Plugin, Nextyle
 
 with Nextyle(__file__) as y:
-        y.select("pre").margin("0 !important").border_top_left_radius("0 !important").border_top_right_radius("0 !important")
-        y.select(".token.nexelpy-class").color("#46be99 !important")
-        y.select(".token.nexelpy-method").color("#dfce5d !important")
-        y.select(".token.nexelpy-var").color("#9cdcfe !important")
-        y.select(".token.nexelpy-native-py").color("#c586c0 !important")
-        y.select(".token.string").color("#ce9172 !important")
-        y.select(".token.nexelpy-powerBlue").color("#569cd6 !important")
-        y.select(".copy-to-clipboard").background_color("rgb(44, 44, 44)").display("flex").flex_direction("row-reverse").align_items("center")\
-                        .justify_content("space-between").padding("10px").color("rgb(189, 189, 189)").border_top_left_radius("15px").border_top_right_radius("15px")
-        y.select(".copy-to-clipboard img").cursor("pointer").width("20px")
+        with y.scoping():
+            y.select("pre").margin("0 !important").border_top_left_radius("0 !important").border_top_right_radius("0 !important")
+            y.select(".token.nexelpy-class").color("#46be99 !important")
+            y.select(".token.nexelpy-method").color("#dfce5d !important")
+            y.select(".token.nexelpy-var").color("#9cdcfe !important")
+            y.select(".token.nexelpy-native-py").color("#c586c0 !important")
+            y.select(".token.string").color("#ce9172 !important")
+            y.select(".token.nexelpy-powerBlue").color("#569cd6 !important")
+            y.select(".copy-to-clipboard").background_color("rgb(44, 44, 44)").display("flex").flex_direction("row-reverse").align_items("center")\
+                            .justify_content("space-between").padding("10px").color("rgb(189, 189, 189)").border_top_left_radius("15px").border_top_right_radius("15px")
+            y.select(".copy-to-clipboard img").cursor("pointer").width("20px")
+            y.select("h1").font_size("2rem").font_weight("bold").margin_bottom("1rem")
+            y.select("h2").font_size("1.5rem").font_weight("bold").margin_bottom("0.5rem")
+            y.select("h3").font_size("1.3rem")
+            y.select("h4").font_size("1.1rem")
+            y.select("h5").font_size("1rem")
+            y.select("h6").font_size("1rem")
+            y.select("section").padding("1rem").border_radius("0.8rem").margin_bottom("1rem").border("1px solid #ccc").background_color("#f9f9f9")
 
 async def doc_content(html):
     x = Plugin(__file__)
@@ -19,6 +27,7 @@ async def doc_content(html):
     x.script(parent=x.headTag, props="defer", src="/static/lib/prism/prism-core.min.js")
     x.script(parent=x.headTag, props="defer", src="/static/lib/prism/prism-python.min.js")
     x.script(parent=x.headTag, props="defer", src="/static/lib/prism/Prism-costom.js")
-    with x.div(Class="card shadow-sm border-0 p-4 bg-white"):
-        x.div(text=html)
+    with x.scoping():
+        with x.div(Class="card shadow-sm border-0 p-4 bg-white"):
+            x.div(text=html)
     return x.RESPONSE()

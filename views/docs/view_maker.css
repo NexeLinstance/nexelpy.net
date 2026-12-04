@@ -1,5 +1,5 @@
 @media (min-width: 992px) {
-    [data-scoping="hz36m"] .docScroll {
+    .docScroll {
         height: calc(100vh);
         overflow-y: auto;
     }

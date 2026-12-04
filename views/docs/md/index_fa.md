@@ -1,51 +1,47 @@
 # مستندات رسمی NexelPy
 
-به مستندات NexelPy خوش آمدید. فریم‌ورکی برای توسعه وب با کارایی بالا، سینتکس مینیمال و معماری ماژولار.
+به مستندات NexelPy خوش آمدید!
+
+اینجا می‌توانید با ساخت و اجرای برنامه‌های وب با NexelPy آشنا شوید، مثال‌ها را در پروژه‌ی خودتان به کار ببرید و جزئیات هر کلاس و ابزار را جداگانه بررسی کنید.
 
 ---
 
-## 🚀 شروع سریع
-اگر اولین بار است که از NexelPy استفاده می‌کنید:
+## شروع سریع
 
-<div class="alert alert-primary d-flex align-items-center p-3 my-3" role="alert">
-  <div>
-    <i class="bi bi-rocket-takeoff-fill me-2"></i>
-    <a href="/docs/introduction" class="alert-link fw-bold text-decoration-none">مقدمه و شروع سریع</a> 
-    <span class="text-dark">- راهنمای نصب و اجرای اولین اپلیکیشن.</span>
-  </div>
-</div>
+اگر تازه با NexelPy آشنا شده‌اید، از بخش **Getting Started** شروع کنید. در آنجا با راه‌اندازی پروژه و ساخت اولین برنامه آشنا می‌شوید.
 
-## 🏗 مفاهیم کلیدی معماری
+برای توضیح مفصل‌تر، هر کلاس و ابزار بخش جداگانه‌ای دارد که می‌توانید جزئیات و مثال‌های مربوط به آن را بخوانید.
+
+---
+
+## اجزا و ابزارهای NexelPy
 
 <div class="list-group list-group-flush border rounded shadow-sm mb-4" dir="ltr">
-  <a href="/docs/core/main-app" class="list-group-item list-group-item-action py-2.5"><strong>Nexelpy</strong> </a>
-  <a href="/docs/routing" class="list-group-item list-group-item-action py-2.5"><strong>Routing</strong> <small class="text-muted">(with auto-register)</small></a>
-  <a href="/docs/views" class="list-group-item list-group-item-action py-2.5"><strong>View</strong> </a>
-  <a href="/docs/plugins" class="list-group-item list-group-item-action py-2.5"><strong>Plugin</strong></a>
-  <a href="/docs/vapi" class="list-group-item list-group-item-action py-2.5"><strong>Vapi</strong></a>
-  <a href="/docs/rest-api" class="list-group-item list-group-item-action py-2.5"><strong>RestApi</strong></a>
-  <a href="/docs/nextyle" class="list-group-item list-group-item-action py-2.5"><strong>Nextyle</strong></a>
-  <a href="/docs/nexcript" class="list-group-item list-group-item-action py-2.5"><strong>Nexcript</strong></a>
-  <a href="/docs/quick-event" class="list-group-item list-group-item-action py-2.5"><strong>QuickEvent</strong></a>
-  <div class="list-group-item py-2.5 text-secondary"><strong>Statics</strong> <small class="text-muted">(without mounting)</small></div>
-  <div class="list-group-item py-2.5 text-secondary"><strong>Relative URL</strong></div>
+  <a href="#" class="list-group-item list-group-item-action py-2.5"><strong>NexelPy</strong> <small class="text-muted">(main app)</small></a>
+  <a href="#" class="list-group-item list-group-item-action py-2.5"><strong>Routing</strong> <small class="text-muted">(with auto-registration)</small></a>
+  <a href="#" class="list-group-item list-group-item-action py-2.5"><strong>View</strong></a>
+  <a href="#" class="list-group-item list-group-item-action py-2.5"><strong>Plugin</strong></a>
+  <a href="#" class="list-group-item list-group-item-action py-2.5"><strong>Vapi</strong></a>
+  <a href="#" class="list-group-item list-group-item-action py-2.5"><strong>RestApi</strong></a>
+  <a href="#" class="list-group-item list-group-item-action py-2.5"><strong>Nextyle</strong></a>
+  <a href="#" class="list-group-item list-group-item-action py-2.5"><strong>Nexcript</strong></a>
+  <a href="#" class="list-group-item list-group-item-action py-2.5"><strong>QuickEvent</strong></a>
+  <a href="#" class="list-group-item list-group-item-action py-2.5"><strong>Statics</strong> <small class="text-muted">(without mounting)</small></a>
+  <a href="#" class="list-group-item list-group-item-action py-2.5"><strong>Pathing</strong> <small class="text-muted">(relative URLs and paths)</small></a>
 </div>
 
 ---
 
-<div class="row g-3 mt-4">
-  <div class="col-md-6">
-    <div class="p-3 border rounded bg-light h-100">
-      <h5 class="text-danger mb-2">🆘 نیاز به کمک دارید؟</h5>
-      <p class="text-muted small mb-2">اگر در حین کار با فریم‌ورک به مشکل خوردید، حتماً اطلاع دهید.</p>
-      <a href="https://github.com/nexelpy/nexelpy/issues" target="_blank" class="btn btn-sm btn-outline-danger">گزارش خطا در GitHub</a>
-    </div>
-  </div>
-  <div class="col-md-6">
-    <div class="p-3 border rounded bg-light h-100">
-      <h5 class="text-success mb-2">🫲 راهنمای مشارکت</h5>
-      <p class="text-muted small mb-2">دوست دارید در توسعه نکسیل‌پای سهیم باشید؟</p>
-      <a href="/docs/how-to-release-plugin" class="btn btn-sm btn-outline-success">نوشتن و انتشار پلاگین در NexelPy</a>
-    </div>
-  </div>
-</div>
+## قبل از شروع
+
+برای اینکه راحت‌تر با مثال‌ها و توضیحات همراه شوی، آشنایی مقدماتی با مفاهیم وب کمک می‌کند؛ از جمله:
+
+- HTTP و متدهای آن
+- Route
+- Request و Response
+- API
+- HTML و CSS
+- Header
+- Cookie و Session
+
+اگر بعضی از این مفاهیم برایت تازه‌اند، نگران نباش؛ لازم نیست همه را از قبل کامل بدانی. این آشنایی فقط کمک می‌کند مثال‌ها و کاربرد قابلیت‌های NexelPy را بهتر درک کنی. تمرکز این مستندات روی کار با NexelPy و ابزارهای همراه آن است.

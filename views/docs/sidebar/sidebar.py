@@ -17,8 +17,7 @@ def render_sidebar_content(x):
             with x.ul(Class="list-unstyled ps-3 mt-1"):
                 for sub_item in items_dict:
                     for title, href in sub_item.items():
-                        with x.li(Class="mb-1"):
-                                x.button(title, Class="btn", data__href=f"/docs{href}", click=[
+                        x.li(title,Class="li-hover py-2 px-4",data__href=f"/docs{href}", click=[
                                     ["getCookie", "language", "lang"],
                                     ["getAttr", "this", ["data-href", "href"]],
                                     ["if", "{ lang == 'fa' }", ["redirect", "{ href }/fa"]],
@@ -30,7 +29,18 @@ with Nextyle(__file__) as y:
         y.select(".s-desktop").display("none", lg="flex").flex_direction("column").height(lg="calc(100vh - 150px)").overflow_y(lg="auto")
         y.select(".s-mobile").display("flex", lg="none")
         y.select(".s-menu").width("70vw").max_width("360px").height("70vh").background_color("#daeeff").padding("2rem").border_radius("1rem").border("1px solid black")
-        y.select(".s-search").width("70vw", lg="50vw").height("70vh", lg="50vh").overflow_y("auto")
+        #---------search
+        y.select(".docs-result").display("block").padding("14px 16px").margin_bottom("8px").border("1px solid #dee6ec").border_inline_start("3px solid #0182D2").border_radius("6px").background_color("#fff").color("#26343c").text_decoration("none")
+        y.select(".docs-result").hover().background_color("#f2f6f8").border_color("#0182D2")
+        y.select(".docs-result").focus_visible().background_color("#f2f6f8").border_color("#0182D2")
+        y.select(".docs-result-title").display("block").font_size("0.95rem").font_weight("600").line_height("1.5").overflow_wrap("anywhere")
+        y.select(".docs-result-preview").display("block").margin_top("5px").max_height("6.2em").overflow("hidden").color("#586871").font_size("0.85rem").line_height("1.55").overflow_wrap("anywhere")
+        y.select(".docs-result-link").display("block").margin_top("8px").color("#0182D2").font_size("0.78rem")
+        y.select(".s-search").width("70vw", lg="50vw").height("70vh", lg="50vh").display("flex").flex_direction("column").overflow("hidden")
+        y.select(".search-content").flex_grow(1).min_height(0).overflow_y("auto")
+        y.select(".li-hover").hover().background_color("#0B1F2C").border_radius("0.7rem").color("white").display("block")
+
+
 
 async def sideBar():
     x = Plugin(__file__)
@@ -46,16 +56,16 @@ async def sideBar():
             x.input(Class="form-control", placeholder="search", focusin=[["blur", "this"], ["showModal", "#search-dialog", {}, True, 0, 1000]])
 
         with x.dialog(id="search-dialog"):
-            with x.div(Class="p-3 bg-secondary rounded s-search"):
+            with x.div(Class="p-3 bg-light rounded s-search"):
                 with x.div(Class="pb-3", dir="rtl"):
-                    x.button("✕", Class="btn btn-sm btn-outline-light", click=["hideModal", "#search-dialog", 0, 500])
+                    x.button("✕", Class="btn btn-sm btn-outline-secondary", click=["hideModal", "#search-dialog", 0, 500])
                 x.input(Class="form-control", placeholder="search", props="autofocus", keyup=[
                     ["debounce", 1000],
                     ["getValue", "this", "ss"],
                     ["ajax", "/docs/search", "GET", {"search": "{ss}"}],
                     ["ajaxSuccess", [["setHtmlTrust", "#search-content", "{response.view}"]]],
                 ])
-                x.div(id="search-content", Class="my-3")
+                x.div(id="search-content", Class="my-3 search-content")
 
         with x.dialog(id="sidebar-dialog"):
             with x.div(Class="bg-light d-flex flex-column s-menu"):

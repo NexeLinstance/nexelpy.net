@@ -38,16 +38,35 @@ def process_section(content):
         return f'<section markdown="block" {attrs}>\n\n{match.group(2).strip()}\n\n</section>'
     return pattern.sub(replacer, content)
 
+from bs4 import BeautifulSoup
+
+
+def add_section_ids(html):
+    soup = BeautifulSoup(html, "html.parser")
+    used_ids = {tag["id"] for tag in soup.find_all(id=True)}
+    counter = 1
+    for section in soup.find_all("section"):
+        if section.get("id"):
+            continue
+        while f"section-{counter}" in used_ids:
+            counter += 1
+        section_id = f"section-{counter}"
+        section["id"] = section_id
+        used_ids.add(section_id)
+        counter += 1
+    return str(soup)
+
 
 def Convert_markdown_files(pathing_obj, processors=None):
-    if processors is None: processors = [process_nexelcode, process_section]
+    if processors is None: processors = [process_nexelcode,add_section_ids]
     target_dir = Path(pathing_obj).resolve()
     md_files = list(target_dir.rglob("*.md"))
     for md_file in md_files:
         content = md_file.read_text(encoding="utf-8")
         for proc in processors:
             content = proc(content)
-        html = markdown.markdown(content, extensions=["attr_list", "md_in_html"])
+        html = markdown.markdown(content, extensions=["pymdownx.blocks.html"])
+        html = add_section_ids(html)
         md_file.with_suffix(".html").write_text(html, encoding="utf-8")
         logger.info("Processed: %s", md_file.name)
 
@@ -56,4 +75,4 @@ from nexelpy import Run,Pathing
 
 @Run("before")
 def make_markdown():
-    Convert_markdown_files(Pathing(__file__,"../md"),[process_nexelcode,process_section]) 
+    Convert_markdown_files(Pathing(__file__,"../md"),processors=[]) #[process_nexelcode,process_section]

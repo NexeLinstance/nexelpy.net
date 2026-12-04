@@ -1,20 +1,17 @@
 # Quick Start
 
+/// html | section
+## Installation
 
-<section>
-## how to install
 :::nexelcode{id="pip-install" title="terminal"}
 pip install nexelpy
 :::nexelcodeend
-<section>
-<br>
+///
 
-
-
-:::section{}
+/// html | section
 ## Creating the Main File
-:::nexelcode{id="create-main-file" title="main.py"}
 
+:::nexelcode{id="create-main-file" title="main.py"}
 from nexelpy import Nexelpy
 
 app = Nexelpy(__file__)
@@ -23,17 +20,14 @@ if __name__ == "__main__":
     app.run()
 :::nexelcodeend
 
+- `__file__` is a special Python variable that provides NexelPy with the path to the current file. NexelPy uses this path for accurate path resolution and relative addressing. It is required when initializing NexelPy classes.
+- Name your main project file `main.py` and your application instance `app`. This is the recommended NexelPy convention and keeps projects consistent. It also lets Uvicorn load your application using the `main:app` import path.
+///
 
-+ The magic method <code>__file__</code> is a mandatory argument in almost all NexelPy classes. It is used for precise path routing and relative addressing.
+/// html | section
+## Creating Routes and Views in the Main Module
 
-+ Name your main project file <code>main</code> and the created instance <code>app</code>; the Uvicorn server relies on these exact names to run the project.
-
-:::sectionend
-<br>
-
-###### Creating Routes and Views in the Main Module
 :::nexelcode{id="root-view" title="main.py"}
-
 from nexelpy import Nexelpy, View
 
 app = Nexelpy(__file__)
@@ -41,35 +35,37 @@ app = Nexelpy(__file__)
 @app.route("/")
 async def home():
     x = View(__file__)
-    x.h1("hello world from nexelpy")
-    return x.Response()
+    x.h1("Hello from NexelPy")
+    return x.RESPONSE()
 
 if __name__ == "__main__":
     app.run()
 :::nexelcodeend
 
-<li> NexelPy exclusively supports <code>async</code> mode; do not use standard (synchronous) functions for defining routes, otherwise, it will raise an error and halt the application.</li>
-<li>Create an instance of the <code>View</code> class. Through the <code>x</code> object, you will have access to all HTML tags and other utilities for building your view.</li>
-<li>Finally, return the <code dir="ltr">Response()</code> method. This method takes no arguments. 
-    <ul> 
-<h5>Common Mistakes:</h5>
-    <li>Forgetting to <code dir="ltr">return x.Response()</code> at the end of the view</li>
-    <li>Returning <code dir="ltr">return x</code> instead of the <code dir="ltr">Response()</code> method</li>
-    <li>Omitting <code dir="ltr">__file__</code> in the <code>View</code> class input</li>
-    </ul>
-</li>
-<br>
+- Functions that NexelPy executes as part of your application—including route handlers and plugin functions—must be asynchronous. Define them with `async def`.
+- Create an instance of the `View` class. The `x` object gives you access to HTML elements and other tools for building your view.
+- At the end, return the view response by calling `x.RESPONSE()`. This method takes no arguments.
 
-### Running the Project
+### Common Mistakes
 
-+ **Local Environment:** Run the following command in your terminal: `python main.py`. You can also use the "Run Python File" button in VS Code or PyCharm.
+- Forgetting to `return x.RESPONSE()` at the end of the function
+- Returning `x` instead of calling `x.RESPONSE()`
+- Omitting `__file__` when creating a `View` instance
+///
 
-+ **Technical Note:** The <code dir="ltr">run()</code> method is designed for development environments, providing features such as Auto-reload and Debug Mode. For Production environments (servers), use standard alternative deployment methods.
+/// html | section
+## Running the Project
 
-Your view will be locally accessible at:
+- **Local development:** Run `python main.py` in your terminal. You can also use the “Run Python File” option in VS Code or PyCharm.
+- **Technical note:** The `run()` method is intended for development and provides features such as Auto Reload and Debug Mode. Do not use this method in production. Run the application directly with Uvicorn instead, for example: `uvicorn main:app --host 0.0.0.0 --port 8000`.
+
+Your application will be available locally at:
+
 `http://127.0.0.1:8000`
+///
 
-<br>
-### Auto Reload
+/// html | section
+## Auto Reload
 
-The reloader continuously watches **Python** files after the project starts. Saving any changes to **Python** code will automatically restart the project so that new updates apply instantly.
+After the project starts, the reloader watches Python files. When you save changes to a Python file, the project restarts automatically so the updates take effect.
+///

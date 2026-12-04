@@ -1,0 +1,117 @@
+[
+  {
+    "title": "Quick Start",
+    "url": "/docs/quick-start",
+    "section_id": "section-1",
+    "content": {
+      "h1": [
+        "Quick Start"
+      ],
+      "h2": [
+        "Installation"
+      ],
+      "h3": [],
+      "h4": [],
+      "h5": [],
+      "h6": [],
+      "p": [],
+      "li": []
+    }
+  },
+  {
+    "title": "Quick Start",
+    "url": "/docs/quick-start",
+    "section_id": "section-2",
+    "content": {
+      "h1": [
+        "Quick Start"
+      ],
+      "h2": [
+        "Creating the Main File"
+      ],
+      "h3": [],
+      "h4": [],
+      "h5": [],
+      "h6": [],
+      "p": [],
+      "li": [
+        "__file__ is a special Python variable that provides NexelPy with the path to the current file. NexelPy uses this path for accurate path resolution and relative addressing. It is required when initializing NexelPy classes.",
+        "Name your main project file main.py and your application instance app . This is the recommended NexelPy convention and keeps projects consistent. It also lets Uvicorn load your application using the main:app import path."
+      ]
+    }
+  },
+  {
+    "title": "Quick Start",
+    "url": "/docs/quick-start",
+    "section_id": "section-3",
+    "content": {
+      "h1": [
+        "Quick Start"
+      ],
+      "h2": [
+        "Creating Routes and Views in the Main Module"
+      ],
+      "h3": [
+        "Common Mistakes"
+      ],
+      "h4": [],
+      "h5": [],
+      "h6": [],
+      "p": [],
+      "li": [
+        "Functions that NexelPy executes as part of your application—including route handlers and plugin functions—must be asynchronous. Define them with async def .",
+        "Create an instance of the View class. The x object gives you access to HTML elements and other tools for building your view.",
+        "At the end, return the view response by calling x.RESPONSE() . This method takes no arguments.",
+        "Forgetting to return x.RESPONSE() at the end of the function",
+        "Returning x instead of calling x.RESPONSE()",
+        "Omitting __file__ when creating a View instance"
+      ]
+    }
+  },
+  {
+    "title": "Quick Start",
+    "url": "/docs/quick-start",
+    "section_id": "section-4",
+    "content": {
+      "h1": [
+        "Quick Start"
+      ],
+      "h2": [
+        "Running the Project"
+      ],
+      "h3": [],
+      "h4": [],
+      "h5": [],
+      "h6": [],
+      "p": [
+        "Your application will be available locally at:",
+        "http://127.0.0.1:8000"
+      ],
+      "li": [
+        "Local development: Run python main.py in your terminal. You can also use the “Run Python File” option in VS Code or PyCharm.",
+        "Technical note: The run() method is intended for development and provides features such as Auto Reload and Debug Mode. Do not use this method in production. Run the application directly with Uvicorn instead, for example: uvicorn main:app --host 0.0.0.0 --port 8000 ."
+      ]
+    }
+  },
+  {
+    "title": "Quick Start",
+    "url": "/docs/quick-start",
+    "section_id": "section-5",
+    "content": {
+      "h1": [
+        "Quick Start"
+      ],
+      "h2": [
+        "Auto Reload"
+      ],
+      "h3": [],
+      "h4": [],
+      "h5": [],
+      "h6": [],
+      "p": [
+        "After the project starts, the reloader watches Python files. When you save changes to a Python file, the project restarts automatically so the updates take effect."
+      ],
+      "li": []
+    }
+  }
+]

@@ -1,18 +1,21 @@
 from nexelpy import Route,View,Nextyle
-from ..docs.plugins.libs_import import libs_importers
+from .libs_import import libs_importers
 from ..public_plugins.navbar.navbar import NavBar
 from ..public_plugins.footer.footer import footer_site
+from . import texts
 
 with Nextyle(__file__) as y:
     y.select(".bg-gradients").background_color("white").background_image("linear-gradient(180deg, #0197d4, #054491)")\
                                 .padding("10rem 0").border_bottom_right_radius("1rem").border_bottom_left_radius("2rem")
     
     y.select(".faq-body").width("98%")
+    y.select(".collapse-hide-btn").width("50px").height("50px").hover().filter("hue-rotate(200deg)")
 
 @Route("/")
 async def landing():
     x = View(__file__)
     x.link(parent=x.headTag,rel="stylesheet",href=y.href)
+    x.link(parent=x.headTag,rel="icon",href="/static//edit/nexelpy-logo-logo.png",type="image/png")
     libs_importers(x)
     x.importPlugin(await NavBar())
 #hero                
@@ -59,61 +62,92 @@ async def landing():
                     
 
 # The Familiar Story  
-        with x.div(Class="row border rounded shadow mb-3"): 
-            with x.div(Class="col-md-6 p-4"):
-                x.h2("The Familiar Story", Class=" my-4")
-                x.p("""You start a new web project. Juggling virtual environments, complex build tools, Webpack configs, and state synchronization across multiple languages drains your momentum.""")
-                x.b("NexelPy Breaks This Cycle.")
-                x.p(""" By unifying your interface, routing, styling, and database access into clean, async Python code, you ship real applications faster than ever.""")
-            with x.div(Class="col-md-6 p-4"):
-                
-                with x.pre(Class="bg-dark text-white rounded p-3"):
-                    x.code("""from nexelpy import NexelPy, View
+        with x.div(Class="row border rounded shadow mb-3"):
+            with x.div(Class="col"):
+                with x.div(Class="d-flex flex-column align-items-center justify-content-center p-4"):
+                    x.img(src=x.url("./static/hero-coding.webp"), Class="w-100")
+            with x.div(Class="col-md-6 d-flex"):
+                with x.div(Class="d-flex flex-column justify-content-center flex-grow-1 p-4"):
+                    x.h2(texts.h1, Class="my-4")
+                    x.p(texts.p1)
+                    x.p(texts.p2)
+                    x.b(texts.b1)
 
-app = NexelPy(__file__)
 
-@app.route("/")
-async def home():
-    x = View(__file__, title="NexelPy")
-    x.h1("Hello, NexelPy!")
-    return x.RESPONSE()
-
-if __name__ == "__main__":
-    app.run()
-""")
                     
 # FAQ
         with x.div(Class="p-1 mb-3"):
             with x.details(Class="mb-3"):
-                x.summary("Why trust nexelpy",Class="d-block text-white bg-dark p-3 rounded  marker-caret",click=["toggleCollapse", "this", 0, 700],accordion="FAQ")
+                x.summary(texts.h2,Class="d-block p-3 rounded border shadow marker-caret",click=["toggleCollapse", "this", 0, 700],accordion="FAQ",id="sum-1")
                 with x.div(Class="faq-body p-3 bg-light shadow border mx-auto"):
-                    x.p("""
-                    NexelPy is built on Starlette — one of the most mature and fastest ASGI frameworks for Python.
-
-                    Feature	Starlette (NexelPy)	Other Frameworks
-                    Async-native (ASGI)	✅	❌ (WSGI, limited async)
-                    WebSocket	✅ Native	⚠️ Requires separate channel
-                    HTTP/2	✅	⚠️
-                    Request speed	🥇 Fastest	🐢 Slower
-                    Overhead	Negligible	Medium to high
-                    Starlette outperforms most Python frameworks in benchmarks. NexelPy is built on this foundation and has no extra middleware in the kernel — so every request in NexelPy is as fast as a pure Starlette request.
-
-                    What We Don't Do (And Why It Matters)
-                    ❌ Regenerate CSS/JS on every request — NexelPy doesn't. Only on startup.
-                    ❌ Re-read AST on every request — NexelPy doesn't. Only in __init__.
-                    ❌ Use a slow template engine — NexelPy doesn't have one. It's a string builder.
-                    If Starlette is fast enough for you, NexelPy is too.
-                    """)
+                    x.h2(texts.h2)
+                    x.p(texts.p3 ,Class="my-0")
+                    x.p(texts.p4)
+                    x.h2(texts.h3)
+                    x.p(texts.p5 ,Class="my-0")
+                    x.p(texts.p6)
+                    x.h2(texts.h4)
+                    with x.ul():
+                        with x.li():
+                            x.b(texts.li1["b"])
+                            x.p(texts.li1["p"])
+                        with x.li():
+                            x.b(texts.li2["b"])
+                            x.p(texts.li2["p"])
+                        with x.li():
+                            x.b(texts.li3["b"])
+                            x.p(texts.li3["p"])
+                    x.h2(texts.h5)
+                    x.p(texts.p7)
+                    x.h2(texts.h6)
+                    x.p(texts.p8 ,Class="my-0")
+                    x.p(texts.p9)
+                    with x.div(Class="d-flex justify-content-end"):
+                        x.img(src="/static/icon/collapse_all.png",Class="collapse-hide-btn shadow btn border",click=["hideCollapse", "#sum-1", 0, 700])
 
             with x.details(Class="mb-3"):
-                x.summary("Contribution",Class="d-block text-white bg-dark p-3 rounded  marker-caret",click=["toggleCollapse", "this", 0, 700],accordion="FAQ")
+                x.summary(texts.summary1,Class="d-block p-3 rounded border shadow marker-caret",click=["toggleCollapse", "this", 0, 700],accordion="FAQ",id="sum-2")
                 with x.div(Class="faq-body p-3 bg-light shadow border mx-auto"):
-                    x.p("Writing a plugin? Have an idea? NexelPy was designed for plugin extensibility from the start, and we welcome contributions.Share your plugins with others. Your code can be a tiny card, a full page, or an entire website. It can be a security tool or an SEO helper.")
+                    x.h2(texts.h7)
+                    x.p(texts.p10 ,Class="my-0")
+                    x.p(texts.p11)
+                    x.h2(texts.h8)
+                    x.p(texts.p11_2)
+                    with x.ul():
+                        x.li(texts.li10)
+                        x.li(texts.li11)
+                        x.li(texts.li12)
+                        x.li(texts.li13)
+                        x.li(texts.li14)
+                        x.li(texts.li15)
+                        x.li(texts.li16)
+                    x.p(texts.p12)               
+                    x.h2(texts.h9)
+                    x.p(texts.p13 ,Class="my-0")
+                    x.p(texts.p14)
+                    x.h2(texts.h10)
+                    x.p(texts.p15 ,Class="my-0")
+                    x.p(texts.p16 ,Class="my-0")
+                    x.p(texts.p17)
+                    with x.div(Class="d-flex justify-content-end"):
+                        x.img(src="/static/icon/collapse_all.png",Class="collapse-hide-btn shadow btn border",click=["hideCollapse", "#sum-2", 0, 700])
 
             with x.details(Class="mb-3"):
-                x.summary("Need Help?",Class="d-block text-white bg-dark p-3 rounded  marker-caret",click=["toggleCollapse", "this", 0, 700],accordion="FAQ")
+                x.summary(texts.h11,Class="d-block p-3 rounded border shadow marker-caret",click=["toggleCollapse", "this", 0, 700],accordion="FAQ",id="sum-3")
                 with x.div(Class="faq-body p-3 bg-light shadow border mx-auto"):
-                    x.p("f you encounter any issues while working with the framework, please let us know.")
+                    x.p(texts.p18)
+                    x.a(texts.a1["text"],href=texts.a1["link"],Class="btn btn-dark ")
+                    x.a(texts.a2["text"],href=texts.a2["link"],Class="btn btn-dark mx-3",target="_blank")
+                    with x.div(Class="d-flex justify-content-end"):
+                        x.img(src="/static/icon/collapse_all.png",Class="collapse-hide-btn shadow btn border",click=["hideCollapse", "#sum-3", 0, 700])
+
+        with x.div(Class="row align-items-center border rounded shadow mb-3 p-4"):
+            with x.div(Class="col-md-9"):
+                with x.h3("Ready to build with ", Class="mb-2"):
+                    x.span("NexelPy?", Class="text-primary")
+                x.p("Explore the documentation and create your first project.", Class="mb-0")
+            with x.div(Class="col-md-3 d-flex  justify-content-end"):
+                x.a("Get Started →", Class="btn btn-primary btn", href="/docs", role="button")
 
     x.importPlugin(await footer_site())
 

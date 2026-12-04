@@ -6,7 +6,6 @@ from ..public_plugins.footer.footer import footer_site
 from .content.doc_ccontent import doc_content
 
 with Nextyle(__file__) as y:
-    with y.scoping():
         y.select(".docScroll").height(lg="calc(100vh)").overflow_y(lg="auto")
 
 
@@ -30,8 +29,8 @@ def view_docs(html, title, prefix, route, description, canonical_url, lang="en")
                 with x.div(Class="col-12 col-lg-3", id="sideBar-div"):
                     x.importPlugin(await sideBar())
                 #contents doc
-                with x.scoping(Class="col-12 col-lg", dir=text_dir):
-                    with x.div(Class=f"{x.scopingSelector} docScroll"):
+                with x.div(Class="col-12 col-lg", dir=text_dir):
+                    with x.div(Class="docScroll"):
                         x.importPlugin(await doc_content(html))
 
 

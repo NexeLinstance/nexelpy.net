@@ -1,84 +1,52 @@
-from nexelpy import Pathing,Run
+from nexelpy import Pathing, Run
 import json
 from pathlib import Path
 from bs4 import BeautifulSoup
 
+
 class SearchIndexGenerator:
+    TAGS = ("h1", "h2", "h3", "h4", "h5", "h6", "p", "li")
+
     def __init__(self, docs_path):
-        if hasattr(docs_path, 'path'):
-            self.docs_dir = Path(docs_path.path)
-        elif isinstance(docs_path, (str, Path)):
-            self.docs_dir = Path(docs_path)
-        else:
-            self.docs_dir = Path(str(docs_path))
-        self.index_data = []
+        self.docs_dir = Path(getattr(docs_path, "path", docs_path))
+        self.index_data = {"en": [], "fa": []}
 
     def parse_file(self, file_path: Path):
-        with open(file_path, 'r', encoding='utf-8') as f:
-            html_content = f.read()
+        soup = BeautifulSoup(file_path.read_text(encoding="utf-8"), "html.parser")
+        relative_path = file_path.relative_to(self.docs_dir).with_suffix("")
+        language = "fa" if relative_path.name.endswith("_fa") else "en"
+        page_name = relative_path.name[:-3] if language == "fa" else relative_path.name
+        route_parts = (*relative_path.parts[:-1], page_name)
+        route = "" if route_parts == ("index",) else "/".join(route_parts)
+        page_url = f"/docs/{route}".rstrip("/") if route else "/docs"
+        if language == "fa": page_url = f"{page_url}/fa"
+        page_h1 = soup.find("h1")
+        page_title = page_h1.get_text(" ", strip=True) if page_h1 else file_path.stem
 
-        soup = BeautifulSoup(html_content, 'html.parser')
-        
-        rel_path = file_path.relative_to(self.docs_dir)
-        path_str = rel_path.with_suffix('').as_posix()
-        
-        if path_str.endswith('_fa'):
-            base_name = path_str[:-3]
-            page_url = f"/views/docs/{base_name}/fa"
-        else:
-            page_url = f"/views/docs/{path_str}"
-        
-        h1_tags = soup.find_all('h1')
-        page_title = h1_tags[0].get_text(strip=True) if h1_tags else file_path.stem
-
-        content_dict = {}
-        
-        tags_to_check = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'li', 'p']
-        for tag_name in tags_to_check:
-            found_texts = []
-            for tag in soup.find_all(tag_name):
-                text = tag.get_text(strip=True)
-                if text and text not in found_texts:
-                    found_texts.append(text)
-            if found_texts:
-                content_dict[tag_name] = " ".join(found_texts)
-
-        codes = []
-        for tag in soup.find_all(['code', 'pre']):
-            raw_text = tag.get_text(strip=True)
-            if raw_text:
-                single_line_code = " ".join(raw_text.split())
-                if len(single_line_code) > 2 and single_line_code not in codes:
-                    codes.append(single_line_code)
-        
-        if codes:
-            content_dict['code'] = " ".join(codes)
-
-        page_data = {
-            "title": page_title,
-            "url": page_url,
-            "content": content_dict
-        }
-        
-        self.index_data.append(page_data)
+        for section in soup.find_all("section"):
+            section_id = section.get("id")
+            if not section_id: continue
+            content = {tag_name: [] for tag_name in self.TAGS}
+            if page_h1: content["h1"].append(page_title)
+            for tag in section.find_all(self.TAGS):
+                if tag.find_parent("section") is not section: continue
+                if tag.name == "p" and tag.find_parent("li") is not None: continue
+                text = tag.get_text(" ", strip=True)
+                if text: content[tag.name].append(text)
+            self.index_data[language].append({"title": page_title, "url": page_url, "section_id": section_id, "content": content})
 
     def generate(self):
-        for file_path in self.docs_dir.rglob('*.html'):
+        self.index_data = {"en": [], "fa": []}
+        for file_path in sorted(self.docs_dir.rglob("*.html")):
             self.parse_file(file_path)
+        for language, records in self.index_data.items():
+            json_path = self.docs_dir / f"search-index-{language}.json"
+            json_path.write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8")
+            py_path = self.docs_dir / f"search_data_{language}.py"
+            py_path.write_text(f"SEARCH_INDEX = {repr(records)}\n", encoding="utf-8")
+        return self.index_data
 
-
-        json_output_path = self.docs_dir / 'search-index.json'
-        with open(json_output_path, 'w', encoding='utf-8') as f:
-            json.dump(self.index_data, f, ensure_ascii=False, indent=2)
-
-  
-        py_output_path = self.docs_dir / 'search_data.py'
-        py_content = f"# Auto-generated search data list\n\nSEARCH_INDEX = {repr(self.index_data)}\n"
-        with open(py_output_path, 'w', encoding='utf-8') as f:
-            f.write(py_content)
-
-        return py_output_path
 
 @Run("before")
 def generate_search_index_file():
-    SearchIndexGenerator(Pathing(__file__,".../md")).generate()
+    SearchIndexGenerator(Pathing(__file__, ".../md")).generate()

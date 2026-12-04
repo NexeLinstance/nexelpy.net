@@ -1,46 +1,52 @@
 list_sidebar = [
     {
         "Getting started": [
-            {"Quick Start": "/quick-start"},
-            {"Installation": "/installation"},
+            {"Quick Start": "/getting-started/quick-start"},
+            {"Main App": "/getting-started/main-app"},
+            {"Route Decorator": "/getting-started/route-decorator"},
+            {"View": "/getting-started/view"},
+            {"Plugin": "/getting-started/plugin"},
+            {"Vapi": "/getting-started/vapi"},
+            {"RestApi": "/getting-started/rest-api"},
+            {"REQUEST": "/getting-started/requedt"},
+            {"Statics": "/getting-started/statics"},
+            {"Path and url": "/getting-started/path-url"},
+            {"Run Decorator": "/getting-started/run-decorator"},
+            {"Middleware": "/getting-started/middleware"},
+            {"HTMLBuilder": "/getting-started/html-builder"},
+            {"Nextle": "/getting-started/nextyle"},
+            {"Nexcript": "/getting-started/nexcript"},
+            {"QuickEvent": "/getting-started/quick-event"},
         ]
     },
     {
-        "Releasing Plugin1": [
-            {"Tutorial 1": "README.md"},
-            {"Tutorial 2": "tutorial-2.md"}, 
-        ]
+         "Main App": [
+             {"test": "/main-app/quick-start"},
+         ]
     },
+
+    {
+         "View": [
+             {"test": "/View/quick-start"},
+         ]
+    },
+
         {
-        "Releasing Plugin2": [
-            {"Tutorial 1": "README.md"},
-            {"Tutorial 2": "tutorial-2.md"}, 
-        ]
+         "Plugin": [
+             {"test": "/View/quick-start"},
+         ]
     },
+
         {
-        "Releasing Plugin3": [
-            {"Tutorial 1": "README.md"},
-            {"Tutorial 2": "tutorial-2.md"}, 
-        ]
+         "Vapi": [
+             {"test": "/View/quick-start"},
+         ]
     },
+
         {
-        "Releasing Plugin4": [
-            {"Tutorial 1": "README.md"},
-            {"Tutorial 2": "tutorial-2.md"}, 
-        ]
+         "RestApi": [
+             {"test": "/View/quick-start"},
+         ]
     },
-        {
-        "Releasing Plugin5": [
-            {"Tutorial 1": "README.md"},
-            {"Tutorial 2": "tutorial-2.md"}, 
-            {"Tutorial 1": "README.md"},
-                        {"Tutorial 2": "tutorial-2.md"}, 
-                        {"Tutorial 1": "README.md"},
-                                    {"Tutorial 2": "tutorial-2.md"}, 
-                                    {"Tutorial 1": "README.md"},
-                                                {"Tutorial 2": "tutorial-2.md"}, 
-                                                {"Tutorial 1": "README.md"},
-                                                            {"Tutorial 2": "tutorial-2.md"}, 
-        ]
-    },
+
 ]    

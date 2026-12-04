@@ -1,52 +1,33 @@
-
-
 # شروع سریع
 
-<div class="copy-to-clipboard" dir="ltr">
-<img src="/static/icon/copy-white.png" data-src-copy="/static/icon/copy-white.png" data-src-copied="/static/icon/check-white.png" 
-click='[ ["copyClipboard", "#pip-install"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],
-["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]'>
-terminal </div></div>
-<pre dir="ltr" >
-<code id="pip-install" class="language-nexelpy">pip install nexelpy
+/// html | section
+## نصب
 
-</code>
-</pre>
+:::nexelcode{id="pip-install" title="terminal"}
+pip install nexelpy
+:::nexelcodeend
+///
 
+/// html | section
+## ساخت فایل اصلی
 
-### ساخت فایل اصلی
-<div class="copy-to-clipboard" dir="ltr">
-<img src="/static/icon/copy-white.png" data-src-copy="/static/icon/copy-white.png" data-src-copied="/static/icon/check-white.png" 
-click='[ ["copyClipboard", "#create-main-file"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],
-["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]'>
-main.py </div>
-<pre dir="ltr">
-<code id="create-main-file" class="language-nexelpy">
+:::nexelcode{id="create-main-file" title="main.py"}
 from nexelpy import Nexelpy
 
 app = Nexelpy(__file__)
 
 if __name__ == "__main__":
     app.run()
-</code>
-</pre>
+:::nexelcodeend
 
-<li>
- متد جادویی <code>__file__</code> تقریباً در تمام کلاس‌های نکسل‌پای یک ورودی اجباری است. این ورودی برای مسیریابی دقیق و آدرس‌دهی نسبی استفاده می‌شود. 
-</li>
-<li>
-نام فایل اصلی پروژه را <code>main</code> و نام نمونه (Instance) ساخته‌شده را <code>app</code> بگذارید؛ ابزار Uvicorn در سرور با همین نام‌ها پروژه را اجرا (Run) می‌کند.
-</li>
-<br>
+- `__file__` یک متغیر ویژه‌ی Python است که مسیر فایل جاری را در اختیار NexelPy می‌گذارد. این مسیر برای تشخیص دقیق مسیرها و آدرس‌دهی نسبی استفاده می‌شود و ورودی لازم برای کلاس‌های NexelPy است.
+- نام فایل اصلی پروژه را `main.py` و نمونه‌ی برنامه را `app` بگذارید. این نام‌گذاری، قرارداد پیشنهادی NexelPy برای یکدست‌ماندن پروژه‌هاست و اجرای برنامه با Uvicorn را نیز ساده می‌کند.
+///
 
-### ساخت روت و ویو در ماژول main
-<div class="copy-to-clipboard" dir="ltr">
-<img src="/static/icon/copy-white.png" data-src-copy="/static/icon/copy-white.png" data-src-copied="/static/icon/check-white.png" 
-click='[ ["copyClipboard", "#root-view"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],
-["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]'>
-main.py </div>
-<pre dir="ltr">
-<code id="root-view" class="language-nexelpy">
+/// html | section
+## ساخت Route و View در فایل اصلی
+
+:::nexelcode{id="root-view" title="main.py"}
 from nexelpy import Nexelpy, View
 
 app = Nexelpy(__file__)
@@ -54,37 +35,37 @@ app = Nexelpy(__file__)
 @app.route("/")
 async def home():
     x = View(__file__)
-    x.h1("hello world from nexelpy")
-    return x.Response()
+    x.h1("سلام از NexelPy")
+    return x.RESPONSE()
 
 if __name__ == "__main__":
     app.run()
-</code>
-</pre>
-<li> نکسل‌پای صرفاً از حالت <code>async</code> پشتیبانی می‌کند؛ برای ساخت روت‌ها از توابع معمولی (غیرهمگام) استفاده نکنید، در غیر این صورت با خطا مواجه شده و پروژه متوقف می‌شود.</li>
-<li>از کلاس View یک نمونه بسازید. از طریق آبجکت <code>x</code> به تمامی تگ‌های HTML و سایر امکانات جهت ساخت ویو دسترسی خواهید داشت.</li>
-<li>در انتها متد <code dir="ltr">Response()</code> را ریترن کنید. این متد ورودی ندارد. 
-    <ul> 
-<h5>اشتباهات رایج :</h5>
-    <li>فراموش کردن <code dir="ltr">return x.Response()</code> در انتهای ویو</li>
-    <li>نوشتن <code dir="ltr">return x</code> به جای متد <code dir="ltr">Response()</code></li>
-    <li>فراموشی <code dir="ltr">__file__</code> در ورودی کلاس View</li>
-    </ul>
-</li>
+:::nexelcodeend
 
-### اجرای پروژه
+- توابعی که NexelPy در برنامه اجرا می‌کند—از جمله Route handlerها و توابع پلاگین—باید به‌صورت async تعریف شوند. از `async def` استفاده کنید.
+- یک نمونه از کلاس `View` بسازید. از طریق شیء `x` می‌توانید عناصر HTML و ابزارهای ساخت View را به کار ببرید.
+- در پایان، با فراخوانی `x.RESPONSE()` پاسخ View را برگردانید. این متد  آرگومانی نمی‌گیرد.
 
-+ **در محیط محلی (Local):** از دستور زیر در ترمینال استفاده کنید: `python main.py`. همچنین می‌توانید از دکمه Run Python File در VS Code یا PyCharm بهره ببرید.
+### خطاهای رایج
 
-+ **نکته فنی:** متد <code dir="ltr">run()</code> مخصوص محیط توسعه طراحی شده و قابلیت‌هایی نظیر Auto-reload و Debug Mode را ارائه می‌دهد. برای محیط‌های Production (سرور)، از روش‌های استاندارد جایگزین استفاده کنید.
+- فراموش‌کردن `return x.RESPONSE()` در پایان تابع
+- برگرداندن `x` به‌جای فراخوانی متد `x.RESPONSE()`
+- ندادن `__file__` هنگام ساخت نمونه‌ی `View`
+///
 
-ویو در لوکال با این آدرس در دسترس است:
+/// html | section
+## اجرای پروژه
+
+- **در محیط محلی: ** در ترمینال دستور `python main. py` را اجرا کنید. همچنین می‌توانید در VS Code یا PyCharm از گزینه‌ی اجرای فایل Python استفاده کنید.
+- **نکته‌ی فنی: ** متد `run () ` برای محیط توسعه طراحی شده و قابلیت‌هایی مانند Auto Reload و Debug Mode را فراهم می‌کند. برای محیط Production، این تابع اجرا نمیشه و یویکورن مستقیم اپ رو ران میکنه.
+
+برنامه به‌صورت محلی در این نشانی در دسترس خواهد بود:
+
 `http://127.0.0.1:8000`
+///
 
-### بارگذاری خودکار (Auto Reload)
+/// html | section
+## بارگذاری مجدد خودکار
 
-ریلودر پس از اجرای پروژه، فایل‌های **پایتون** را به‌صورت مداوم پایش (Watch) می‌کند. با ذخیره (Save) هرگونه تغییر در کدهای **پایتون**، پروژه به‌صورت خودکار بازنشانی (Restart) می‌شود تا تغییرات جدید بلافاصله اعمال گردند.
-
-----
-
-
+پس از اجرای پروژه، reloader فایل‌های Python را زیر نظر می‌گیرد. با ذخیره‌کردن تغییرات در یک فایل Python، برنامه به‌صورت خودکار دوباره راه‌اندازی می‌شود تا تغییرات اعمال شوند.
+///
