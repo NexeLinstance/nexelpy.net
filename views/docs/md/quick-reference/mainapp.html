@@ -2,8 +2,11 @@
 <section id="section-1">
 <div class="nexel-code-block">
 <div class="copy-to-clipboard">
+<span class="code-title">main.py</span>
+<div class="code-actions">
 <img click='[["copyClipboard", "#code-1"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
-        main.py </div>
+</div>
+</div>
 <pre dir="ltr"><code class="language-nexelpy" id="code-1">from nexelpy import Nexelpy
 
 app = Nexelpy(__file__)
@@ -17,8 +20,11 @@ if __name__ == "__main__" :
 <h6>The <code>Nexelpy</code> class is used to create the main application.</h6>
 <div class="nexel-code-block">
 <div class="copy-to-clipboard">
+<span class="code-title">main.py</span>
+<div class="code-actions">
 <img click='[["copyClipboard", "#code-2"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
-        main.py </div>
+</div>
+</div>
 <pre dir="ltr"><code class="language-nexelpy" id="code-2">app = Nexelpy(__file__,mountStatics,secretKey,ignore_watch_dirs)</code></pre>
 </div>
 <table>
@@ -53,15 +59,17 @@ if __name__ == "__main__" :
 </tbody>
 </table>
 </section>
-<section id="section-3">
 <h2>Nexelpy Methods</h2>
-<hr/>
+<section id="section-3">
 <h3>app.run()</h3>
 <h6>Call <code>run()</code> inside an <code>if __name__ == "__main__":</code> block. This method is intended for local development and should not be used to run the application in production.</h6>
 <div class="nexel-code-block">
 <div class="copy-to-clipboard">
+<span class="code-title">run()</span>
+<div class="code-actions">
 <img click='[["copyClipboard", "#code-3"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
-        run() </div>
+</div>
+</div>
 <pre dir="ltr"><code class="language-nexelpy" id="code-3">app.run(host,port)</code></pre>
 </div>
 <table>
@@ -90,8 +98,11 @@ if __name__ == "__main__" :
 <h6>It is available through the <code>app</code> instance in the main module.</h6>
 <div class="nexel-code-block">
 <div class="copy-to-clipboard">
+<span class="code-title">route()</span>
+<div class="code-actions">
 <img click='[["copyClipboard", "#code-4"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
-        route() </div>
+</div>
+</div>
 <pre dir="ltr"><code class="language-nexelpy" id="code-4">@app.route(route,methods,prefix)</code></pre>
 </div>
 <table>
@@ -125,8 +136,11 @@ if __name__ == "__main__" :
 <h6>Nexelpy-specific ways to register routes are explained in the next section.</h6>
 <div class="nexel-code-block">
 <div class="copy-to-clipboard">
+<span class="code-title">app.add_manual_route()</span>
+<div class="code-actions">
 <img click='[["copyClipboard", "#code-5"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
-        app.add_manual_route() </div>
+</div>
+</div>
 <pre dir="ltr"><code class="language-nexelpy" id="code-5">app.add_manual_route(route,methods,prefix,func)</code></pre>
 </div>
 <table>

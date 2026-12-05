@@ -13,8 +13,10 @@ def parse_params(param_str):
         params[key] = value
     return params
 
+from html import escape
+
 def process_nexelcode(content):
-    pattern = re.compile(r':::nexelcode\{(.*?)\}\n(.*?)\n:::nexelcodeend', re.DOTALL)
+    pattern = re.compile(r'^:::nexelcode\{([^\n}]*)\}[ \t]*\n(.*?)^[ \t]*:::nexelcodeend[ \t]*$', re.MULTILINE | re.DOTALL)
     matches = list(pattern.finditer(content))
     used_ids = {params["id"] for match in matches if (params := parse_params(match.group(1))).get("id")}
     counter = 1
@@ -30,12 +32,23 @@ def process_nexelcode(content):
             counter += 1
         code_lang = params.get("class", "language-nexelpy")
         title = params.get("title", "nexelpy.py")
+        modal = params.get("modal", "").strip()
+        show_result = f'''<button type="button" class="btn btn-sm text-dark bg-primary p-0 px-1" click='["showModal","{modal}"]'>show result</button>''' if modal else ""
+        code = escape(match.group(2).strip())
         return f'''\n\n<div class="nexel-code-block">
-        <div class="copy-to-clipboard">
-        <img src="/static/icon/copy-white.png" data-src-copy="/static/icon/copy-white.png" data-src-copied="/static/icon/check-white.png" click='[["copyClipboard", "#{code_id}"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{{check}}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{{copy}}"]]'>
-        {title} </div>
-        <pre dir="ltr"><code id="{code_id}" class="{code_lang}">{match.group(2).strip()}</code></pre>
-        </div>'''
+            <div class="copy-to-clipboard">
+                <span class="code-title">{escape(title)}</span>
+                <div class="code-actions">
+                    {show_result}
+                    <img src="/static/icon/copy-white.png" data-src-copy="/static/icon/copy-white.png" data-src-copied="/static/icon/check-white.png" click='[["copyClipboard", "#{code_id}"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{{check}}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{{copy}}"]]'>
+                </div>
+            </div>
+            <pre dir="ltr"><code id="{code_id}" class="{code_lang}">{code}</code></pre>
+        </div>\n\n'''
+
+    return pattern.sub(replacer, content)
+
+
 
     return pattern.sub(replacer, content)
 
@@ -67,18 +80,23 @@ def add_section_ids(html):
     return str(soup)
 
 
+
+
+
 def Convert_markdown_files(pathing_obj, processors=None):
-    if processors is None: processors = [process_nexelcode,add_section_ids]
+    if processors is None: processors = [process_nexelcode]
     target_dir = Path(pathing_obj).resolve()
     md_files = list(target_dir.rglob("*.md"))
     for md_file in md_files:
         content = md_file.read_text(encoding="utf-8")
-        for proc in processors:
-            content = proc(content)
-        html = markdown.markdown(content, extensions=["pymdownx.blocks.html", "tables"])
+        for proc in processors: content = proc(content)
+        md = markdown.Markdown(extensions=["pymdownx.blocks.html", "tables"])
+        if "dialog" not in md.block_level_elements: md.block_level_elements.append("dialog")
+        html = md.convert(content)
         html = add_section_ids(html)
         md_file.with_suffix(".html").write_text(html, encoding="utf-8")
         logger.info("Processed: %s", md_file.name)
+
 
 
 from nexelpy import Run,Pathing

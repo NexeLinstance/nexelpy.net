@@ -29,7 +29,7 @@ def view_docs(html, title, prefix, route, description, canonical_url, lang="en")
                 with x.div(Class="col-12 col-lg-3", id="sideBar-div"):
                     x.importPlugin(await sideBar())
                 #contents doc
-                with x.div(Class="col-12 col-lg", dir=text_dir):
+                with x.div(Class="col-12 col-lg-9", dir=text_dir):
                     with x.div(Class="docScroll"):
                         x.importPlugin(await doc_content(html))
 

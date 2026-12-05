@@ -29,12 +29,13 @@ routs = [
 
     {#------------view--------------
     "route": "/quick-reference/view",
-    "title_en": "Route Decorator | NexelPy Quick Reference",
-    "title_fa": "دکوریتور Route | مرجع سریع NexelPy",
-    "desc_en": "Learn how NexelPy's @Route decorator registers routes automatically, and review its route, methods, and prefix parameters.",
-    "desc_fa": "با ثبت خودکار Routeها در NexelPy آشنا شوید و پارامترهای مسیر، متدهای مجاز و پیشوند را در مرجع سریع بررسی کنید.",
+    "title_en": "View Class | NexelPy Quick Reference",
+    "title_fa": "کلاس View | مرجع سریع NexelPy",
+    "desc_en": "Learn how to create views, build HTML elements, set attributes and parents, add CSS and JavaScript, and insert raw HTML with NexelPy.",
+    "desc_fa": "ساخت View، ایجاد المنت‌های HTML، تنظیم ویژگی و والد، افزودن CSS و JavaScript و درج HTML خام در NexelPy را ببینید.",
     "file_base": Pathing(__file__, "./md/quick-reference/view.html")
-    },
+},
+
 
 ]
 

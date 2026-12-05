@@ -9,8 +9,9 @@ with Nextyle(__file__) as y:
             y.select(".token.nexelpy-native-py").color("#c586c0 !important")
             y.select(".token.string").color("#ce9172 !important")
             y.select(".token.nexelpy-powerBlue").color("#569cd6 !important")
-            y.select(".copy-to-clipboard").background_color("rgb(44, 44, 44)").display("flex").flex_direction("row-reverse").align_items("center")\
-                            .justify_content("space-between").padding("10px").color("rgb(189, 189, 189)").border_top_left_radius("15px").border_top_right_radius("15px")
+            y.select(".copy-to-clipboard").background_color("rgb(44, 44, 44)").display("flex").flex_direction("row").align_items("center").justify_content("space-between").gap("10px").padding("10px").color("rgb(189, 189, 189)").border_top_left_radius("15px").border_top_right_radius("15px")
+            y.select(".copy-to-clipboard .code-title").min_width(0)
+            y.select(".copy-to-clipboard .code-actions").display("flex").align_items("center").gap("10px").margin_inline_start("auto")
             y.select(".copy-to-clipboard img").cursor("pointer").width("20px")
             y.select("h1").font_size("2rem").font_weight("bold").margin_bottom("1rem")
             y.select("h2").font_size("1.5rem").font_weight("bold").margin_bottom("0.5rem")
@@ -33,6 +34,7 @@ async def doc_content(html):
     x.script(parent=x.headTag, props="defer", src="/static/lib/prism/prism-core.min.js")
     x.script(parent=x.headTag, props="defer", src="/static/lib/prism/prism-python.min.js")
     x.script(parent=x.headTag, props="defer", src="/static/lib/prism/Prism-costom.js")
+    x.script(parent=x.headTag,props="defer",src="/static/lib/prism/prism-markup.min.js")
     with x.scoping():
         with x.div(Class="card shadow-sm border-0 p-4 bg-white"):
             x.div(text=html)

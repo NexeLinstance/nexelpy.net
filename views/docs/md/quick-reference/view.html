@@ -1,1 +1,283 @@
 <h1>View</h1>
+<section id="section-1">
+<h2>Creating a View</h2>
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<span class="code-title">home.py</span>
+<div class="code-actions">
+<img click='[["copyClipboard", "#code-1"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+</div>
+</div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-1">from nexelpy import Route, View
+
+@Route("/")
+async def home():
+    x = View(__file__, title="NexelPy")
+    return x.RESPONSE()</code></pre>
+</div>
+<ul>
+<li>Create an instance of the <code>View</code> class.</li>
+<li>At the end, return the response by calling <code>x.RESPONSE()</code>.</li>
+<li>The <code>x</code> object gives you access to tools for building a view and adding content to the page.</li>
+</ul>
+</section>
+<section id="section-2">
+<h2>Creating Elements</h2>
+<p>Standard HTML tags are available through their tag names on the <code>View</code> object.</p>
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<span class="code-title">home.py</span>
+<div class="code-actions">
+<img click='[["copyClipboard", "#code-2"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+</div>
+</div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-2">x.h1("This is a heading")
+x.p("This is a paragraph")
+x.button("Click me!")</code></pre>
+</div>
+</section>
+<section id="section-3">
+<h2>Element Parameters</h2>
+<p>All HTML tags use the same parameters.</p>
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<span class="code-title">Elements</span>
+<div class="code-actions">
+<img click='[["copyClipboard", "#code-3"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+</div>
+</div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-3">x.p(text, parent, props, **attributes)</code></pre>
+</div>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>text</code></td>
+<td><code>str</code></td>
+<td>The text inside the element.</td>
+</tr>
+<tr>
+<td><code>parent</code></td>
+<td>View element</td>
+<td>The parent element that this element is added to.</td>
+</tr>
+<tr>
+<td><code>props</code></td>
+<td><code>str</code></td>
+<td>Boolean HTML attributes that do not take a separate value, such as <code>checked</code> and <code>disabled</code>. Separate multiple attributes with spaces.</td>
+</tr>
+<tr>
+<td><code>**attributes</code></td>
+<td>Keyword arguments</td>
+<td>Accepts HTML attributes as key-value pairs. You can add standard or custom attributes.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>If <code>parent</code> is <code>None</code>, the element is added to <code>body</code>. Otherwise, you can pass an element created with the same <code>View</code> instance as the parent.</li>
+<li>Since <code>class</code> is a reserved Python keyword, use <code>Class</code> with a capital <code>C</code> to set the CSS class.</li>
+<li>To use a hyphen in an attribute name, use two underscores (<code>__</code>). This convention applies throughout NexelPy. For example, <code>data__number=24</code> becomes the <code>data-number="24"</code> attribute.</li>
+</ul>
+</section>
+<section id="section-4">
+<h2>Examples</h2>
+<h4>Adding Attributes</h4>
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<span class="code-title">example</span>
+<div class="code-actions">
+<button class="btn btn-sm text-dark bg-primary p-0 px-1" click='["showModal","#view-attributes"]' type="button">show result</button>
+<img click='[["copyClipboard", "#code-4"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+</div>
+</div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-4">x.h1(
+    "This is a heading",
+    id="title",
+    Class="bg-red text-dark",
+    style="width:300px;height:100px",
+    data__number=24
+)</code></pre>
+</div>
+<dialog id="view-attributes">
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<span class="code-title">HTML output</span>
+<div class="code-actions">
+<img click='[["copyClipboard", "#code-5"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+</div>
+</div>
+<pre dir="ltr"><code class="language-html" id="code-5">&lt;h1 id="title" class="bg-red text-dark" style="width:300px;height:100px" data-number="24"&gt;This is a heading&lt;/h1&gt;</code></pre>
+</div>
+</dialog>
+<p><br/></p>
+<h4>Setting a Parent Element</h4>
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<span class="code-title">example</span>
+<div class="code-actions">
+<button class="btn btn-sm text-dark bg-primary p-0 px-1" click='["showModal","#view-set-parent"]' type="button">show result</button>
+<img click='[["copyClipboard", "#code-6"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+</div>
+</div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-6">my_div = x.div(Class="container")
+x.h1("This is a heading", parent=my_div)</code></pre>
+</div>
+<dialog id="view-set-parent">
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<span class="code-title">HTML output</span>
+<div class="code-actions">
+<img click='[["copyClipboard", "#code-7"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+</div>
+</div>
+<pre dir="ltr"><code class="language-html" id="code-7">&lt;div class="container"&gt;
+    &lt;h1&gt;This is a heading&lt;/h1&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</dialog>
+<p><br/></p>
+<h4>Creating Nested Elements with <code>with</code></h4>
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<span class="code-title">example</span>
+<div class="code-actions">
+<button class="btn btn-sm text-dark bg-primary p-0 px-1" click='["showModal","#view-embedded-parent"]' type="button">show result</button>
+<img click='[["copyClipboard", "#code-8"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+</div>
+</div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-8">with x.section(Class="container"):
+    with x.div(Class="row"):
+        with x.div(Class="col-6"):
+            x.p("This is the left column")
+
+        with x.div(Class="col-6"):
+            x.p("This is the right column")</code></pre>
+</div>
+<dialog id="view-embedded-parent">
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<span class="code-title">HTML output</span>
+<div class="code-actions">
+<img click='[["copyClipboard", "#code-9"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+</div>
+</div>
+<pre dir="ltr"><code class="language-html" id="code-9">&lt;section class="container"&gt;
+    &lt;div class="row"&gt;
+        &lt;div class="col-6"&gt;
+            &lt;p&gt;This is the left column&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="col-6"&gt;
+            &lt;p&gt;This is the right column&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+</div>
+</dialog>
+<p><br/></p>
+<h4>Creating Elements in a Loop</h4>
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<span class="code-title">example</span>
+<div class="code-actions">
+<button class="btn btn-sm text-dark bg-primary p-0 px-1" click='["showModal","#element-with-loop"]' type="button">show result</button>
+<img click='[["copyClipboard", "#code-10"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+</div>
+</div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-10">with x.ul():
+    for i in range(1, 11):
+        x.li(f"List item {i}")</code></pre>
+</div>
+<dialog id="element-with-loop">
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<span class="code-title">HTML output</span>
+<div class="code-actions">
+<img click='[["copyClipboard", "#code-11"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+</div>
+</div>
+<pre dir="ltr"><code class="language-html" id="code-11">&lt;ul&gt;
+    &lt;li&gt;List item 1&lt;/li&gt;
+    &lt;li&gt;List item 2&lt;/li&gt;
+    &lt;li&gt;List item 3&lt;/li&gt;
+    &lt;li&gt;List item 4&lt;/li&gt;
+    &lt;li&gt;List item 5&lt;/li&gt;
+    &lt;li&gt;List item 6&lt;/li&gt;
+    &lt;li&gt;List item 7&lt;/li&gt;
+    &lt;li&gt;List item 8&lt;/li&gt;
+    &lt;li&gt;List item 9&lt;/li&gt;
+    &lt;li&gt;List item 10&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+</div>
+</dialog>
+</section>
+<section id="section-5">
+<h2>HTML Document Structure and Adding CSS and JavaScript</h2>
+<p>When you create a <code>View</code> instance, the basic HTML document structure—including the <code>html</code>, <code>head</code>, and <code>body</code> tags—is created automatically. You don’t need to create these tags yourself; just add the elements you need to the document tree.</p>
+<p>The main document elements are available through these properties:</p>
+<ul>
+<li><code>x.htmlTag</code>: the <code>html</code> element</li>
+<li><code>x.headTag</code>: the <code>head</code> element</li>
+<li><code>x.bodyTag</code>: the <code>body</code> element</li>
+</ul>
+<p>You can set <code>parent</code> to add CSS and JavaScript file links or inline code to <code>head</code>:</p>
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<span class="code-title">example</span>
+<div class="code-actions">
+<button class="btn btn-sm text-dark bg-primary p-0 px-1" click='["showModal","#view-link-library"]' type="button">show result</button>
+<img click='[["copyClipboard", "#code-12"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+</div>
+</div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-12">x.link(parent=x.headTag, rel="stylesheet", href="/static/style.css")
+x.script(parent=x.headTag, src="/static/script.js", type="module", props="defer")
+x.style("h1 {color:red;} p {color:blue;}", parent=x.headTag)</code></pre>
+</div>
+<dialog id="view-link-library">
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<span class="code-title">HTML output</span>
+<div class="code-actions">
+<img click='[["copyClipboard", "#code-13"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+</div>
+</div>
+<pre dir="ltr"><code class="language-html" id="code-13">&lt;head&gt;
+    &lt;meta charset="UTF-8"/&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"/&gt;
+    &lt;title&gt;NexelPy&lt;/title&gt;
+    &lt;link rel="stylesheet" href="/static/style.css"/&gt;
+    &lt;script src="/static/script.js" type="module" defer&gt;&lt;/script&gt;
+    &lt;style&gt;
+        h1 {
+            color: red;
+        }
+
+        p {
+            color: blue;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;</code></pre>
+</div>
+</dialog>
+</section>
+<section id="section-6">
+<h2>Inserting Raw HTML</h2>
+<p>Instead of creating elements with the <code>View</code> tools, you can insert regular HTML into the entire view or a specific part of it. This method also accepts a <code>parent</code> argument, so you can add the content to <code>body</code> or another element.</p>
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<span class="code-title">example</span>
+<div class="code-actions">
+<img click='[["copyClipboard", "#code-14"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+</div>
+</div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-14">x.raw_html("""
+    &lt;h1&gt;This is a heading&lt;/h1&gt;
+    &lt;p&gt;This is a paragraph.&lt;/p&gt;
+""")</code></pre>
+</div>
+</section>

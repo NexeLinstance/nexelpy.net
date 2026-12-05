@@ -26,9 +26,8 @@ app = Nexelpy(__file__,mountStatics,secretKey,ignore_watch_dirs)
 |ignore_watch_dirs|list|فهرست پوشه‌هایی که ریلودر نباید تغییرات آن‌ها را بررسی کند.|
 ///
 
-/// html | section
 ## توابع Nexelpy
----
+/// html | section
 ### app.run()
 ###### فراخوانی `run()` باید داخل شرط `if __name__ == "__main__":` قرار بگیرد. این تابع برای اجرای محلی برنامه است و نباید برای اجرای برنامه در محیط پروداکشن استفاده شود.
 :::nexelcode{ title="run()"}
@@ -64,4 +63,4 @@ app.add_manual_route(route,methods,prefix,func)
 |prefix|str|پیشوند رووت.|
 |func|function|تابع ناهمگامی که برای رووت ثبت می‌شود.|
 ///
-`
+

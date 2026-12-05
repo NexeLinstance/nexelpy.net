@@ -10,15 +10,15 @@
                 alias: 'class-name'
             },
             'nexelpy-method': {
-                pattern: /\b(get|post|route|RESPONSE|Route|@|run|home|add_manual_route)\b/,
+                pattern: /\b(get|post|route|RESPONSE|Route|@|run|home|add_manual_route|h1|p|button|div|section|ul|li|link|script)\b/,
                 alias: 'function'
             },
             'nexelpy-var': {
-                pattern: /\b(app|x|__file__|__name__|mountStatics|secretKey|ignore_watch_dirs|host|port|methods|prefix|func|text|parent|props|attributes)\b/,
+                pattern: /\b(app|x|__file__|__name__|mountStatics|secretKey|ignore_watch_dirs|host|port|methods|prefix|func|text|parent|props|attributes|Class|id|style|my_div|data__number|i|headTag|rel|src|href|title)\b/,
                 alias: 'var'
             },
            'nexelpy-native-py': {
-                pattern: /\b(from|import|return|if|pass)\b/,
+                pattern: /\b(from|import|return|if|pass|with|for|in)\b/,
                 alias: 'native'
             },
             // 'nexelpy-perantez': {

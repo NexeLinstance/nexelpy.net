@@ -161,9 +161,7 @@
       "h1": [
         "Nexelpy Class"
       ],
-      "h2": [
-        "Nexelpy Methods"
-      ],
+      "h2": [],
       "h3": [
         "app.run()",
         "@app.route()",
@@ -240,6 +238,147 @@
       "h6": [],
       "p": [
         "Use prefix to group routes. For example, routes for the product section can use the /product prefix. NexelPy combines prefix and route to build the final path. This grouping also helps organize routes in the graphical interface."
+      ],
+      "li": []
+    }
+  },
+  {
+    "title": "View",
+    "url": "/docs/quick-reference/view",
+    "section_id": "section-1",
+    "content": {
+      "h1": [
+        "View"
+      ],
+      "h2": [
+        "Creating a View"
+      ],
+      "h3": [],
+      "h4": [],
+      "h5": [],
+      "h6": [],
+      "p": [],
+      "li": [
+        "Create an instance of the View class.",
+        "At the end, return the response by calling x.RESPONSE() .",
+        "The x object gives you access to tools for building a view and adding content to the page."
+      ]
+    }
+  },
+  {
+    "title": "View",
+    "url": "/docs/quick-reference/view",
+    "section_id": "section-2",
+    "content": {
+      "h1": [
+        "View"
+      ],
+      "h2": [
+        "Creating Elements"
+      ],
+      "h3": [],
+      "h4": [],
+      "h5": [],
+      "h6": [],
+      "p": [
+        "Standard HTML tags are available through their tag names on the View object."
+      ],
+      "li": []
+    }
+  },
+  {
+    "title": "View",
+    "url": "/docs/quick-reference/view",
+    "section_id": "section-3",
+    "content": {
+      "h1": [
+        "View"
+      ],
+      "h2": [
+        "Element Parameters"
+      ],
+      "h3": [],
+      "h4": [],
+      "h5": [],
+      "h6": [],
+      "p": [
+        "All HTML tags use the same parameters."
+      ],
+      "li": [
+        "If parent is None , the element is added to body . Otherwise, you can pass an element created with the same View instance as the parent.",
+        "Since class is a reserved Python keyword, use Class with a capital C to set the CSS class.",
+        "To use a hyphen in an attribute name, use two underscores ( __ ). This convention applies throughout NexelPy. For example, data__number=24 becomes the data-number=\"24\" attribute."
+      ]
+    }
+  },
+  {
+    "title": "View",
+    "url": "/docs/quick-reference/view",
+    "section_id": "section-4",
+    "content": {
+      "h1": [
+        "View"
+      ],
+      "h2": [
+        "Examples"
+      ],
+      "h3": [],
+      "h4": [
+        "Adding Attributes",
+        "Setting a Parent Element",
+        "Creating Nested Elements with with",
+        "Creating Elements in a Loop"
+      ],
+      "h5": [],
+      "h6": [],
+      "p": [],
+      "li": []
+    }
+  },
+  {
+    "title": "View",
+    "url": "/docs/quick-reference/view",
+    "section_id": "section-5",
+    "content": {
+      "h1": [
+        "View"
+      ],
+      "h2": [
+        "HTML Document Structure and Adding CSS and JavaScript"
+      ],
+      "h3": [],
+      "h4": [],
+      "h5": [],
+      "h6": [],
+      "p": [
+        "When you create a View instance, the basic HTML document structure—including the html , head , and body tags—is created automatically. You don’t need to create these tags yourself; just add the elements you need to the document tree.",
+        "The main document elements are available through these properties:",
+        "You can set parent to add CSS and JavaScript file links or inline code to head :"
+      ],
+      "li": [
+        "x.htmlTag : the html element",
+        "x.headTag : the head element",
+        "x.bodyTag : the body element"
+      ]
+    }
+  },
+  {
+    "title": "View",
+    "url": "/docs/quick-reference/view",
+    "section_id": "section-6",
+    "content": {
+      "h1": [
+        "View"
+      ],
+      "h2": [
+        "Inserting Raw HTML"
+      ],
+      "h3": [],
+      "h4": [],
+      "h5": [],
+      "h6": [],
+      "p": [
+        "Instead of creating elements with the View tools, you can insert regular HTML into the entire view or a specific part of it. This method also accepts a parent argument, so you can add the content to body or another element."
       ],
       "li": []
     }

@@ -2,8 +2,11 @@
 <section id="section-1">
 <div class="nexel-code-block">
 <div class="copy-to-clipboard">
+<span class="code-title">home.py</span>
+<div class="code-actions">
 <img click='[["copyClipboard", "#code-1"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
-        home.py </div>
+</div>
+</div>
 <pre dir="ltr"><code class="language-nexelpy" id="code-1">from nexelpy import Route
 
 @Route("/")
@@ -16,8 +19,11 @@ async def home():
 <h6>Use this decorator to define routes in your project modules. When the application starts, NexelPy scans the project’s Python modules and automatically registers routes defined with <code>@Route</code>. The main application file is not scanned; use <code>@app.route()</code> to define routes in that file.</h6>
 <div class="nexel-code-block">
 <div class="copy-to-clipboard">
+<span class="code-title">@Route()</span>
+<div class="code-actions">
 <img click='[["copyClipboard", "#code-2"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
-        @Route() </div>
+</div>
+</div>
 <pre dir="ltr"><code class="language-nexelpy" id="code-2">@Route(route, methods, prefix)</code></pre>
 </div>
 <table>
@@ -56,8 +62,11 @@ async def home():
 <p>Use <code>prefix</code> to group routes. For example, routes for the product section can use the <code>/product</code> prefix. NexelPy combines <code>prefix</code> and <code>route</code> to build the final path. This grouping also helps organize routes in the graphical interface.</p>
 <div class="nexel-code-block">
 <div class="copy-to-clipboard">
+<span class="code-title">product.py</span>
+<div class="code-actions">
 <img click='[["copyClipboard", "#code-3"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
-        product.py </div>
+</div>
+</div>
 <pre dir="ltr"><code class="language-nexelpy" id="code-3">@Route(prefix="/product", route="") # example.com/product
 async def product_home():
     pass

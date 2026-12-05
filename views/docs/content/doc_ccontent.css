@@ -31,13 +31,25 @@
 [data-scoping="wuiys"] .copy-to-clipboard {
     background-color: rgb(44, 44, 44);
     display: flex;
-    flex-direction: row-reverse;
+    flex-direction: row;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
     padding: 10px;
     color: rgb(189, 189, 189);
     border-top-left-radius: 15px;
     border-top-right-radius: 15px;
+}
+
+[data-scoping="wuiys"] .copy-to-clipboard .code-title {
+    min-width: 0;
+}
+
+[data-scoping="wuiys"] .copy-to-clipboard .code-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-inline-start: auto;
 }
 
 [data-scoping="wuiys"] .copy-to-clipboard img {

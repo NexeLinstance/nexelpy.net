@@ -1,83 +1,283 @@
 <h1>View</h1>
 <section id="section-1">
-<h2>ساخت ویو</h2>
+<h2>ساخت یک View</h2>
 <div class="nexel-code-block">
 <div class="copy-to-clipboard">
+<span class="code-title">home.py</span>
+<div class="code-actions">
 <img click='[["copyClipboard", "#code-1"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
-        home.py </div>
-<pre dir="ltr"><code class="language-nexelpy" id="code-1">from nexelpy import Route,View
+</div>
+</div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-1">from nexelpy import Route, View
+
 @Route("/")
 async def home():
-    x = View(__file__)
-    #code...
+    x = View(__file__, title="NexelPy")
     return x.RESPONSE()</code></pre>
 </div>
 <ul>
-<li>از View یک اینستنس بسازید .</li>
-<li>متد ریسپانس رو ریترن کنید .</li>
-<li>دنیایی از ابزار های ساخت وب از طریق آبجکت x در دستان شماست .</li>
+<li>از کلاس <code>View</code> یک نمونه بسازید.</li>
+<li>در پایان، پاسخ را با فراخوانی <code>x.RESPONSE()</code> برگردانید.</li>
+<li>از طریق شیء <code>x</code> به ابزارهای ساخت View و افزودن محتوا به صفحه دسترسی دارید.</li>
 </ul>
 </section>
 <section id="section-2">
-<h2>المنت ها</h2>
-<p>همه ی تگ های رسمی html از طریق نامشون در دسترس هستند.</p>
+<h2>ساخت المنت‌ها</h2>
+<p>تگ‌های استاندارد HTML از طریق نام تگ در شیء <code>View</code> در دسترس هستند.</p>
 <div class="nexel-code-block">
 <div class="copy-to-clipboard">
+<span class="code-title">home.py</span>
+<div class="code-actions">
 <img click='[["copyClipboard", "#code-2"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
-        home.py </div>
-<pre dir="ltr"><code class="language-nexelpy" id="code-2">x.h1("this is title")
-x.p("this is paragraph")
-x.button("click me!")</code></pre>
 </div>
-<h2>ورودی های المنت ها</h2>
-<h6>ورودی های همه ی تگ ها یکسان هستند</h6>
+</div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-2">x.h1("This is a heading")
+x.p("This is a paragraph")
+x.button("Click me!")</code></pre>
+</div>
+</section>
+<section id="section-3">
+<h2>ورودی‌های المنت‌ها</h2>
+<p>ورودی‌های تگ‌های HTML یکسان هستند.</p>
 <div class="nexel-code-block">
 <div class="copy-to-clipboard">
+<span class="code-title">Elements</span>
+<div class="code-actions">
 <img click='[["copyClipboard", "#code-3"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
-        Elements </div>
-<pre dir="ltr"><code class="language-nexelpy" id="code-3">x.p(text,parent,props,**attributes)</code></pre>
+</div>
+</div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-3">x.p(text, parent, props, **attributes)</code></pre>
 </div>
 <table>
 <thead>
 <tr>
 <th>Item</th>
-<th>type</th>
-<th>descript</th>
+<th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>text</td>
-<td>str</td>
-<td>مقدار اینر تکست تگ</td>
+<td><code>text</code></td>
+<td><code>str</code></td>
+<td>متن داخل المنت.</td>
 </tr>
 <tr>
-<td>parent</td>
-<td>View object</td>
-<td>یک آبجکت ساخته شده از یک المنت را به عنوان پرنت میپذیرد</td>
+<td><code>parent</code></td>
+<td>View element</td>
+<td>المنت والدی که این المنت داخل آن ساخته می‌شود.</td>
 </tr>
 <tr>
-<td>props</td>
-<td>str</td>
-<td>اتریبیوت های بدون ولیو در اچ تی ام ال مثل cheked active</td>
+<td><code>props</code></td>
+<td><code>str</code></td>
+<td>ویژگی‌های بولی HTML که مقدار جداگانه ندارند؛ مانند <code>checked</code> و <code>disabled</code>. چند ویژگی را با فاصله از هم جدا کنید.</td>
 </tr>
 <tr>
-<td>attributes</td>
-<td>keyword args</td>
-<td>هر اتریبیوت رسمی و غیر رسمی که در اچ تی ام ال وجود دارد را میتونید به صورا کلید ولیو به المنت اضافه کنید</td>
+<td><code>**attributes</code></td>
+<td>Keyword arguments</td>
+<td>ویژگی‌های HTML را به‌صورت جفت‌های کلید و مقدار می‌پذیرد. می‌توانید ویژگی استاندارد یا سفارشی اضافه کنید؛</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>پرنت در صورت None بودن به بادی اپند میشه</li>
-<li>کلاس یه کلمه رزو شده پاتون است برای نوشتن کلاس از Class با سی بزرگ استفاده کنید.</li>
-<li>برای نوشتن دش در کلید از __ دوتا آندر لاین استفاده کنید این در تمام نکل پای وجود داه نه فقط در ویو data__number=24 ,data__name="nexelpy"</li>
-<li>پراپز به صورت استرینگ ورودی را میگیرد میتونید چند پراپ همزمان با گذاشتن فاصله به تگ اضافه کنید</li>
+<li>اگر <code>parent</code> برابر <code>None</code> باشد، المنت به <code>body</code> اضافه می‌شود. در غیر این صورت، می‌توانید یک المنت ساخته‌شده با همان نمونه‌ی <code>View</code> را به‌عنوان والد بدهید.</li>
+<li>چون <code>class</code> کلمه‌ی رزروشده‌ی Python است، برای تعیین کلاس CSS از <code>Class</code> با حرف C بزرگ استفاده کنید.</li>
+<li>برای نوشتن خط تیره در نام ویژگی‌ها، از دو آندرلاین (<code>__</code>) استفاده کنید. این قاعده در سراسر NexelPy به کار می‌رود؛ برای مثال، <code>data__number=24</code> به ویژگی <code>data-number="24"</code> تبدیل می‌شود.</li>
 </ul>
 </section>
+<section id="section-4">
+<h2>چند مثال</h2>
+<h4>افزودن ویژگی‌ها</h4>
 <div class="nexel-code-block">
 <div class="copy-to-clipboard">
+<span class="code-title">example</span>
+<div class="code-actions">
+<button class="btn btn-sm text-dark bg-primary p-0 px-1" click='["showModal","#view-attributes"]' type="button">show result</button>
 <img click='[["copyClipboard", "#code-4"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
-        example </div>
-<pre dir="ltr"><code class="language-nexelpy" id="code-4">x.h1("this is title",id="title",Class="bg-red text-dark",style="width:300px;height:100px",data__number=24)</code></pre>
 </div>
+</div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-4">x.h1(
+    "This is a heading",
+    id="title",
+    Class="bg-red text-dark",
+    style="width:300px;height:100px",
+    data__number=24
+)</code></pre>
+</div>
+<dialog id="view-attributes">
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<span class="code-title">HTML output</span>
+<div class="code-actions">
+<img click='[["copyClipboard", "#code-5"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+</div>
+</div>
+<pre dir="ltr"><code class="language-html" id="code-5">&lt;h1 id="title" class="bg-red text-dark" style="width:300px;height:100px" data-number="24"&gt;This is a heading&lt;/h1&gt;</code></pre>
+</div>
+</dialog>
+<p><br/></p>
+<h4>تعیین المنت والد</h4>
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<span class="code-title">example</span>
+<div class="code-actions">
+<button class="btn btn-sm text-dark bg-primary p-0 px-1" click='["showModal","#view-set-parent"]' type="button">show result</button>
+<img click='[["copyClipboard", "#code-6"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+</div>
+</div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-6">my_div = x.div(Class="container")
+x.h1("This is a heading", parent=my_div)</code></pre>
+</div>
+<dialog id="view-set-parent">
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<span class="code-title">HTML output</span>
+<div class="code-actions">
+<img click='[["copyClipboard", "#code-7"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+</div>
+</div>
+<pre dir="ltr"><code class="language-html" id="code-7">&lt;div class="container"&gt;
+    &lt;h1&gt;This is a heading&lt;/h1&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</dialog>
+<p><br/></p>
+<h4>ساخت المنت‌های تو در تو با <code>with</code></h4>
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<span class="code-title">example</span>
+<div class="code-actions">
+<button class="btn btn-sm text-dark bg-primary p-0 px-1" click='["showModal","#view-embedded-parent"]' type="button">show result</button>
+<img click='[["copyClipboard", "#code-8"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+</div>
+</div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-8">with x.section(Class="container"):
+    with x.div(Class="row"):
+        with x.div(Class="col-6"):
+            x.p("This is the left column")
+
+        with x.div(Class="col-6"):
+            x.p("This is the right column")</code></pre>
+</div>
+<dialog id="view-embedded-parent">
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<span class="code-title">HTML output</span>
+<div class="code-actions">
+<img click='[["copyClipboard", "#code-9"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+</div>
+</div>
+<pre dir="ltr"><code class="language-html" id="code-9">&lt;section class="container"&gt;
+    &lt;div class="row"&gt;
+        &lt;div class="col-6"&gt;
+            &lt;p&gt;This is the left column&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="col-6"&gt;
+            &lt;p&gt;This is the right column&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+</div>
+</dialog>
+<p><br/></p>
+<h4>ساخت المنت‌ها با حلقه</h4>
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<span class="code-title">example</span>
+<div class="code-actions">
+<button class="btn btn-sm text-dark bg-primary p-0 px-1" click='["showModal","#element-with-loop"]' type="button">show result</button>
+<img click='[["copyClipboard", "#code-10"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+</div>
+</div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-10">with x.ul():
+    for i in range(1, 11):
+        x.li(f"List item {i}")</code></pre>
+</div>
+<dialog id="element-with-loop">
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<span class="code-title">HTML output</span>
+<div class="code-actions">
+<img click='[["copyClipboard", "#code-11"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+</div>
+</div>
+<pre dir="ltr"><code class="language-html" id="code-11">&lt;ul&gt;
+    &lt;li&gt;List item 1&lt;/li&gt;
+    &lt;li&gt;List item 2&lt;/li&gt;
+    &lt;li&gt;List item 3&lt;/li&gt;
+    &lt;li&gt;List item 4&lt;/li&gt;
+    &lt;li&gt;List item 5&lt;/li&gt;
+    &lt;li&gt;List item 6&lt;/li&gt;
+    &lt;li&gt;List item 7&lt;/li&gt;
+    &lt;li&gt;List item 8&lt;/li&gt;
+    &lt;li&gt;List item 9&lt;/li&gt;
+    &lt;li&gt;List item 10&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+</div>
+</dialog>
+</section>
+<section id="section-5">
+<h2>ساختار سند HTML و افزودن فایل‌های CSS و JavaScript</h2>
+<p>هنگام ساخت نمونه‌ی <code>View</code>، ساختار اولیه‌ی سند HTML شامل تگ‌های <code>html</code>، <code>head</code> و <code>body</code> به‌صورت خودکار ایجاد می‌شود. لازم نیست این تگ‌ها را دستی بسازید؛ المنت‌های موردنیازتان را به درخت سند اضافه کنید.</p>
+<p>تگ‌های اصلی سند از طریق ویژگی‌های زیر در دسترس هستند:</p>
+<ul>
+<li><code>x.htmlTag</code>: المنت <code>html</code></li>
+<li><code>x.headTag</code>: المنت <code>head</code></li>
+<li><code>x.bodyTag</code>: المنت <code>body</code></li>
+</ul>
+<p>می‌توانید با تعیین <code>parent</code>، لینک فایل‌های CSS و JavaScript یا کدهای درون‌خطی را به <code>head</code> اضافه کنید:</p>
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<span class="code-title">example</span>
+<div class="code-actions">
+<button class="btn btn-sm text-dark bg-primary p-0 px-1" click='["showModal","#view-link-library"]' type="button">show result</button>
+<img click='[["copyClipboard", "#code-12"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+</div>
+</div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-12">x.link(parent=x.headTag, rel="stylesheet", href="/static/style.css")
+x.script(parent=x.headTag, src="/static/script.js", type="module", props="defer")
+x.style("h1 {color:red;} p {color:blue;}", parent=x.headTag)</code></pre>
+</div>
+<dialog id="view-link-library">
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<span class="code-title">HTML output</span>
+<div class="code-actions">
+<img click='[["copyClipboard", "#code-13"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+</div>
+</div>
+<pre dir="ltr"><code class="language-html" id="code-13">&lt;head&gt;
+    &lt;meta charset="UTF-8"/&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"/&gt;
+    &lt;title&gt;NexelPy&lt;/title&gt;
+    &lt;link rel="stylesheet" href="/static/style.css"/&gt;
+    &lt;script src="/static/script.js" type="module" defer&gt;&lt;/script&gt;
+    &lt;style&gt;
+        h1 {
+            color: red;
+        }
+
+        p {
+            color: blue;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;</code></pre>
+</div>
+</dialog>
+</section>
+<section id="section-6">
+<h2>درج HTML خام</h2>
+<p>به‌جای ساخت المنت‌ها با ابزارهای <code>View</code>، می‌توانید HTML معمولی را در کل View یا بخشی از آن درج کنید. این متد ورودی <code>parent</code> را هم می‌پذیرد تا محتوا را به <code>body</code> یا المنت دیگری اضافه کنید.</p>
+<div class="nexel-code-block">
+<div class="copy-to-clipboard">
+<span class="code-title">example</span>
+<div class="code-actions">
+<img click='[["copyClipboard", "#code-14"],["getAttr", "this", "data-src-copied", "check"],["setAttr", "this", "src", "{check}"],["wait", 700],["getAttr", "this", "data-src-copy", "copy"],["setAttr", "this", "src", "{copy}"]]' data-src-copied="/static/icon/check-white.png" data-src-copy="/static/icon/copy-white.png" src="/static/icon/copy-white.png"/>
+</div>
+</div>
+<pre dir="ltr"><code class="language-nexelpy" id="code-14">x.raw_html("""
+    &lt;h1&gt;This is a heading&lt;/h1&gt;
+    &lt;p&gt;This is a paragraph.&lt;/p&gt;
+""")</code></pre>
+</div>
+</section>

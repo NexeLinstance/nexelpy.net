@@ -26,9 +26,9 @@ app = Nexelpy(__file__,mountStatics,secretKey,ignore_watch_dirs)
 | ignore_watch_dirs | list | Directories that the reloader should not watch for changes. |
 ///
 
-/// html | section
 ## Nexelpy Methods
----
+/// html | section
+
 ### app.run()
 ###### Call `run()` inside an `if __name__ == "__main__":` block. This method is intended for local development and should not be used to run the application in production.
 :::nexelcode{ title="run()"}
