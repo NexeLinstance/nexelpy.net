@@ -1,6 +1,0 @@
-@media (min-width: 992px) {
-    .docScroll {
-        height: calc(100vh);
-        overflow-y: auto;
-    }
-}
