@@ -1,0 +1,119 @@
+@cache
+Widget(lang="en")
+
+
+def ltr(value):
+    bdi(dir="ltr"):"{value}"
+
+
+if lang == "fa":
+    details(Class="mb=1rem", dir="rtl"):
+        summary(Class="neu=3 p=1rem"):
+            span:"مشارکت در "
+            ltr("NexelPy")
+        div(Class="neu-inset=3 p=2rem container=95% br-t=0"):
+            p(Class="mb=1rem"):
+                span:"چیزی ساختی که دیگران هم می‌توانند از آن استفاده کنند؟ یک دکمهٔ قابل تنظیم برای پروژه‌ات؟ یک فرم، نوبار یا کارت محصول که داده را از دیتابیس می‌گیرد؟ شاید یک سیستم احراز هویت، ابزار "
+                ltr("SEO")
+                span:" یا حتی یک اپلیکیشن کامل؟ آن را به یک "
+                ltr("Plugin")
+                span:" تبدیل کن و با جامعهٔ "
+                ltr("NexelPy")
+                span:" به اشتراک بگذار."
+            p(Class="mb=1.5rem"):
+                span:"نوشتن یک "
+                ltr("Plugin")
+                span:" می‌تواند به سادگی نوشتن یک تابع "
+                ltr("Python")
+                span:" باشد. به‌جای ساختن دوبارهٔ یک قابلیت در پروژه‌های مختلف، آن را به "
+                ltr("Plugin")
+                span:" قابل استفادهٔ مجدد تبدیل کن و هر جا لازم داشتی ببر. معماری "
+                ltr("View")
+                span:" در "
+                ltr("NexelPy")
+                span:" طوری طراحی شده که بتوانی پوشهٔ "
+                ltr("Plugin")
+                span:" را بین پروژه‌ها منتقل کنی و همان کد را دوباره استفاده کنی."
+
+            h3(Class="t-color=slate-18 dark:t-color=slate-8 t-size=1.35rem mt=1.5rem mb=0.75rem"):"از یک کامپوننت کوچک تا یک اپلیکیشن کامل"
+            p(Class="mb=1rem"):
+                ltr("Plugin")
+                span:"ها محدود به المان‌های کوچک صفحه نیستند. تقریباً هر قابلیتی را می‌توانی بسته‌بندی کنی:"
+            ul(Class="flex=col gap=0.5rem mb=1.5rem pr=1.25rem"):
+                li:"دکمه‌ها و کامپوننت‌های رابط کاربری با استایل و گزینه‌های قابل تنظیم"
+                li:"فرم‌ها، کارت‌ها، نوبارها، فوترها و بخش‌های کامل صفحه"
+                li:
+                    ltr("View")
+                    span:"های کامل، صفحه‌های کاربردی یا حتی اپلیکیشن‌های مستقل"
+                li:"کامپوننت‌هایی که داده را از دیتابیس می‌گیرند و محتوا می‌سازند"
+                li:"ابزارهای سمت سرور مثل احراز هویت و مدیریت داده"
+                li:
+                    span:"قابلیت‌های سمت کلاینت، از تعامل صفحه تا ابزارهای "
+                    ltr("SEO")
+                li:
+                    span:"ابزارهای امنیتی یا هر قابلیت دیگری که برای پروژه‌های "
+                    ltr("NexelPy")
+                    span:" ساخته‌ای"
+            p(Class="mb=1.5rem"):
+                span:"یک "
+                ltr("Plugin")
+                span:" می‌تواند قابلیت سمت سرور، سمت کلاینت یا هر دو را ارائه بدهد. دامنهٔ آن را خودت انتخاب می‌کنی: از یک تابع کوچک تا مجموعه‌ای از قابلیت‌ها برای یک پروژهٔ بزرگ."
+
+            h3(Class="t-color=slate-18 dark:t-color=slate-8 t-size=1.35rem mt=1.5rem mb=0.75rem"):"از پروژهٔ خودت شروع کن"
+            p(Class="mb=1rem"):
+                ltr("Plugin")
+                span:" لازم نیست از روز اول برای همه ساخته شود. ممکن است آن را برای حل مشکلی در پروژهٔ خودت بسازی. اگر قابل استفادهٔ مجدد بود، همان کد را به پروژه‌های دیگر ببر یا منتشرش کن تا دیگران هم استفاده کنند."
+            p(Class="mb=1.5rem"):
+                span:"هر پروژه می‌تواند فرصتی برای ساختن چیزی قابل اشتراک باشد. و هر "
+                ltr("Plugin")
+                span:" که منتشر می‌کنی می‌تواند نقطهٔ شروع پروژهٔ بعدی یک توسعه‌دهندهٔ دیگر باشد."
+
+            h3(Class="t-color=slate-18 dark:t-color=slate-8 t-size=1.35rem mt=1.5rem mb=0.75rem"):"Plugin خود را منتشر کن"
+            p(Class="mb=1rem"):
+                span:"وقتی "
+                ltr("Plugin")
+                span:" آماده شد، یک نام برایش انتخاب کن و یک "
+                ltr("README")
+                span:" بنویس که توضیح دهد چه کاری انجام می‌دهد، چطور استفاده می‌شود و چه گزینه‌هایی دارد. سپس آن را منتشر کن تا دیگران پیدا کنند و در پروژه‌هایشان استفاده کنند."
+            p(Class="mb=1rem"):
+                b:"یک بار بساز. در پروژه‌هایت دوباره استفاده کن. با جامعه به اشتراک بگذار."
+            p():
+                span:"ایدهٔ بعدی تو می‌تواند به ابزاری تبدیل شود که توسعه‌دهنده‌های دیگر در پروژه‌های "
+                ltr("NexelPy")
+                span:" خود به آن تکیه کنند."
+else:
+    details(Class="mb=1rem"):
+        summary("Contribute to NexelPy", Class="neu=3 p=1rem"):
+        div(Class="neu-inset=3 p=2rem container=95% br-t=0"):
+            p(Class="mb=1rem"):
+                span:"Built something others could use? A configurable button for your project? A form, navbar, or product card that pulls data from a database? Maybe an authentication system, an SEO tool, or even a complete application? Turn it into a plugin and share it with the NexelPy community."
+            p(Class="mb=1.5rem"):
+                span:"Writing a plugin can be as simple as writing a Python function. Instead of rebuilding the same features across different projects, package them as reusable plugins and bring them wherever you need them. NexelPy’s View architecture is designed so you can move a plugin folder between projects and reuse the same code."
+
+            h3(Class="t-color=slate-18 dark:t-color=slate-8 t-size=1.35rem mt=1.5rem mb=0.75rem"):"From a small component to a complete application"
+            p(Class="mb=1rem"):
+                span:"Plugins are not limited to small page elements. You can package almost any feature you build into something reusable, such as:"
+            ul(Class="flex=col gap=0.5rem mb=1.5rem pl=1.25rem"):
+                li:"Buttons and UI components with customizable styles and options"
+                li:"Forms, cards, navbars, footers, and complete page sections"
+                li:"Full views, functional pages, or even standalone applications"
+                li:"Components that fetch data from a database and build content from it"
+                li:"Server-side tools, including authentication and data management"
+                li:"Client-side features, from page interactions to SEO tools"
+                li:"Security tools—or any other capability you have built for NexelPy projects"
+            p(Class="mb=1.5rem"):
+                span:"A plugin can provide server-side functionality, client-side features, or both. You choose its scope: from a small function to a collection of features for a larger project."
+
+            h3(Class="t-color=slate-18 dark:t-color=slate-8 t-size=1.35rem mt=1.5rem mb=0.75rem"):"Start with your own project"
+            p(Class="mb=1rem"):
+                span:"Your plugin does not have to be built for everyone from day one. You might create it to solve a problem in your own project. If it can be reused, take that same code to other projects—or publish it so others can use it too."
+            p(Class="mb=1.5rem"):
+                span:"Every project can become an opportunity to create something shareable. And every plugin you publish could be the starting point for another developer’s next project."
+
+            h3(Class="t-color=slate-18 dark:t-color=slate-8 t-size=1.35rem mt=1.5rem mb=0.75rem"):"Publish your plugin"
+            p(Class="mb=1rem"):
+                span:"When your plugin is ready, choose a name for it on the website and write a README explaining what it does, how to use it, and which options it provides. Then publish it so others can find it and use it in their projects."
+            p(Class="mb=1rem"):
+                b:"Build it once. Reuse it across your projects. Share it with the community."
+            p():
+                span:"Your next idea could become a tool that other developers rely on in their own NexelPy projects."

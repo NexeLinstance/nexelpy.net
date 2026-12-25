@@ -10,9 +10,18 @@
     <loc>/docs</loc>
   </url>
   <url>
-    <loc>/</loc>
+    <loc>/What-is-next</loc>
+  </url>
+  <url>
+    <loc>/What-is-new</loc>
   </url>
   <url>
     <loc>/workspace</loc>
+  </url>
+  <url>
+    <loc>/profile</loc>
+  </url>
+  <url>
+    <loc>/</loc>
   </url>
 </urlset>

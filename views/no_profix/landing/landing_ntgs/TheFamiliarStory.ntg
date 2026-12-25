@@ -1,0 +1,69 @@
+@cache
+Widget(lang="en")
+
+
+
+if lang=="fa":
+    h2(dir="rtl"):"داستان آشنا"
+    p(dir="rtl"):
+        span:"پروژهٔ وب معمولاً یعنی جابه‌جایی مداوم بین "
+        b:"Python"
+        span:"، "
+        b:"HTML"
+        span:"، "
+        b:"CSS"
+        span:" و "
+        b:"JavaScript"
+        span:"؛ و بعد صرف همان‌قدر وقت برای وصل‌کردن این قطعه‌ها به هم. هر لایه قواعد، مراحل ساخت و روش خودش را برای از هم‌گسستن دارد."
+    p(dir="rtl"):
+        b:"NexelPy"
+        span:" این لایه‌ها را در یک جریان کاری مبتنی بر "
+        b:"Python"
+        span:" کنار هم می‌آورد. مسیرها را تعریف کن و ویوهای "
+        b:"HTML"
+        span:" را با "
+        b:"Python"
+        span:" بساز، "
+        b:"CSS"
+        span:" را با "
+        b:"Nextyle"
+        span:" تولید کن و تعامل‌های مرورگر را با "
+        b:"QuickEvent"
+        span:" و دستورهای رویدادمحور توصیف کن. ابزارهای مشترک، ساختار مشترک و درزهای کمتر میان بخش‌های اپ."
+    p(dir="rtl"):
+        span:"نتیجه پروژه‌ای است که برای توسعه‌دهنده‌های "
+        b:"Python"
+        span:" آشناست و در همان حال به زبان وب حرف می‌زند. نزدیک به کد می‌مانی، حلقهٔ بازخورد را کوتاه نگه می‌داری و وقت بیشتری را صرف شکل‌دادن به محصول می‌کنی، نه نگهداری چسب میان زنجیره‌ابزارهای جدا."
+    p(dir="rtl"):"یک پروژه، با ابزارهایی که برای کار با هم طراحی شده‌اند."
+else:
+    h2:"The Familiar Story"
+    p:
+        span:"A web project often means moving between "
+        b:"Python"
+        span:", "
+        b:"HTML"
+        span:", "
+        b:"CSS"
+        span:", and "
+        b:"JavaScript"
+        span:"—then spending just as much time wiring the pieces together. Every layer has its own conventions, its own build steps, and its own way of getting out of sync."
+    p:
+        b:"NexelPy"
+        span:" brings those layers into one "
+        b:"Python"
+        span:"-based workflow. Define routes and build "
+        b:"HTML"
+        span:" views in "
+        b:"Python"
+        span:", generate "
+        b:"CSS"
+        span:" with "
+        b:"Nextyle"
+        span:", and describe browser interactions with "
+        b:"QuickEvent"
+        span:" using event-based commands. Shared tools, shared structure, and fewer seams between the parts of your app."
+    p:
+        span:"The result is a project that feels familiar to "
+        b:"Python"
+        span:" developers while still speaking the language of the web. You stay close to the code, keep the feedback loop short, and spend more time shaping the product instead of maintaining the glue between separate toolchains."
+    p:"One project, with tools designed to work together."

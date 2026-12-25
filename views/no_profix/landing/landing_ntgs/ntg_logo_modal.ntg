@@ -1,0 +1,187 @@
+@cache
+Widget(lang="en")
+
+
+dialog(id="ntg-ntg-logo"):
+    div(Class="bg=slate-2 br=2rem max-h=85vh lg:w=1000px max-lg:w=80vw p=1rem flex=col"):
+        div(Class="p=1.5rem flex=row-between-center neu=3 br=2rem "):
+            img(src=f"/static/logos/h-50/NTG.ntg-50.png",Class="h=35px "):
+            button(Class="btn-neu=3",click=["hideModal","#ntg-ntg-logo"]):"X"
+        if lang=="fa":
+            div(Class="p=2rem neu-inset=3 w=95% mx=auto mt=1rem overflow-y=auto scrollbar=none flex-grow=1 min-h=0",dir="rtl"):
+                h3(Class="t-color=slate-18 t-size=1.8rem mb=1rem"):"NTG؛ تایپوگرافی فشرده که به Python و NexelPy کامپایل می‌شود"
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"نوشتن View با Python قدرتمند است، اما برای صفحه‌های پر از متن و ساختار، تکرار "
+                    b:"x.div(...)"
+                    span:" و "
+                    b:"with"
+                    span:" می‌تواند خسته‌کننده شود. "
+                    b:"NTG"
+                    span:" یا Nexel Typography یک زبان نشانه‌گذاری کوچک و خوانا است: هر فایل "
+                    b:".ntg"
+                    span:" به یک فایل Python و یک تابع ویجت یا پلاگین تبدیل می‌شود؛ بدون اینکه از قدرت View و QuickDesign خارج شوی."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"در NTG هر خط یا یک تگ است یا کد Python خام. تگ‌ها با تورفتگی مثل Python والد و فرزند پیدا می‌کنند، attributeها عیناً به فراخوانی View منتقل می‌شوند و متن‌های دارای "
+                    b:"{{...}}"
+                    span:" به f-string تبدیل می‌شوند. یعنی می‌توانی حلقه، شرط و منطق پایتونی را کنار تگ‌های HTML بنویسی و در نهایت همان View آشنای NexelPy را تحویل بگیری."
+                h4(Class="t-color=slate-18 t-size=1.25rem mt=1.5rem mb=0.75rem"):"چرا NTG را دوست خواهی داشت؟"
+                ul(Class="flex=col gap=0.5rem mb=1.5rem pr=1.25rem"):
+                    li:"سینتکس فشرده و خوانا؛ هر خط یک تگ، بدون پرانتز و withهای تکراری."
+                    li:"ترکیب آزاد تگ‌ها با Python خام برای حلقه، شرط و محاسبه."
+                    li:"ویجت‌های قابل استفادهٔ مجدد با def و امکان برگرداندن یک یا چند المنت."
+                    li:"خروجی Widget سریع یا Plugin کامل با هدر Plugin(...)."
+                    li:"پشتیبانی از جدول با شورت‌کات pipe، کد رنگی و بلوک‌های چندخطی."
+                    li:"ایندکس جستجوی خودکار و دستی با Search و metadata روی تگ‌ها."
+                    li:"کامپایل خودکار با NTG(__file__) در هوک @Run(\"before\")."
+                p(Class="t-size=1.05rem mb=0.75rem"):"یک بخش واقعی با NTG فقط چند خط است:"
+                pre(Class="bg=slate-18 t-color=slate-2 br=1rem p=1.25rem overflow-x=auto mb=1.5rem",dir="ltr"):
+                    code:"""
+                        Widget(lang)
+
+                        section(Class="card p=2rem")
+                            h1:"Hello, {{lang}}"
+                            p:"Welcome to NTG"
+                            button("Read docs", Class="btn=blue-6")
+                    """
+                p(Class="t-size=1.05rem mb=0.75rem"):"و خروجی آن یک ویجت Python است که مستقیم در View استفاده می‌شود:"
+                pre(Class="bg=slate-18 t-color=slate-2 br=1rem p=1.25rem overflow-x=auto mb=1.5rem",dir="ltr"):
+                    code/py:"""
+                        from views.index import index
+
+                        @Route("/")
+                        async def home():
+                            x = View(__file__)
+                            index(x, lang="English")
+                            return x.RESPONSE()
+                    """
+                p(Class="t-size=1.05rem mb=0.75rem"):"ویجت‌های تکراری را با def بساز و المنت‌هایشان را برگردان:"
+                pre(Class="bg=slate-18 t-color=slate-2 br=1rem p=1.25rem overflow-x=auto mb=1.5rem",dir="ltr"):
+                    code:"""
+                        def card(title, body):
+                            DIV=div(Class="bg=surface br=1rem p=1rem")
+                            h2:"{{title}}"
+                            p:"{{body}}"
+                            return DIV
+
+                        card("First", "First body"):
+                            p:"Extra content attached to the returned card"
+                    """
+                p(Class="t-size=1.05rem mb=0.75rem"):"جدول‌ها هم با یک سینتکس کوتاه ساخته می‌شوند:"
+                pre(Class="bg=slate-18 t-color=slate-2 br=1rem p=1.25rem overflow-x=auto mb=1.5rem",dir="ltr"):
+                    code:'''
+                        table:
+                            th:"id | name | age"
+                            tb:"""
+                                1 | Alex | 23
+                                2 | Sara | 34
+                            """
+                    '''
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"برای ساخت همهٔ فایل‌ها در زمان اجرا، کافی است "
+                    b:"NTG(__file__)"
+                    span:" را در یک هوک "
+                    b:"@Run(\"before\")"
+                    span:" صدا بزنی. NTG پوشه‌های پروژه را اسکن می‌کند، هر "
+                    b:".ntg"
+                    span:" را به "
+                    b:".py"
+                    span:" کنار خودش کامپایل می‌کند و فایل "
+                    b:"ntg.css"
+                    span:" را برای رنگ‌های هایلایت کد می‌سازد. با "
+                    b:"Search(\"/docs\")"
+                    span:" و metadataهایی مثل "
+                    b:"{{keyword:\"view plugin\", tags:\"h2 h3\"}}"
+                    span:" هم می‌توانی برای صفحه‌ها ایندکس جستجوی ساختاریافته بسازی."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"نکتهٔ مهم این است که NTG یک فریمورک جدا نیست؛ خروجی آن همان View و Plugin است. یعنی QuickDesign، QuickEvent، Nextyle و Vapi بدون هیچ تغییری کار می‌کنند. NTG فقط لایهٔ نوشتن را کوتاه‌تر و خواناتر می‌کند."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    b:"صفحه را مثل متن بنویس، مثل Python سازمان بده و مثل NexelPy رندر کن."
+        else:
+            div(Class="p=2rem neu-inset=3 w=95% mx=auto mt=1rem overflow-y=auto scrollbar=none flex-grow=1 min-h=0"):
+                h3(Class="t-color=slate-18 t-size=1.8rem mb=1rem"):"NTG — compact typography that compiles to Python and NexelPy"
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"Building a View in Python is powerful, but text-heavy pages can become repetitive with "
+                    b:"x.div(...)"
+                    span:" and "
+                    b:"with"
+                    span:" blocks everywhere. "
+                    b:"NTG"
+                    span:", or Nexel Typography, is a small, readable markup language: every "
+                    b:".ntg"
+                    span:" file compiles to a Python file with a widget or plugin function, without taking away the power of View and QuickDesign."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"In NTG every line is either a tag or raw Python. Indentation defines parent and child just like Python, attributes are copied directly into the View call, and text containing "
+                    b:"{{...}}"
+                    span:" becomes an f-string. That means you can write loops, conditions, and Python logic right beside HTML tags and still get the familiar NexelPy View underneath."
+                h4(Class="t-color=slate-18 t-size=1.25rem mt=1.5rem mb=0.75rem"):"Why you will love NTG"
+                ul(Class="flex=col gap=0.5rem mb=1.5rem pl=1.25rem"):
+                    li:"Compact, readable syntax: one tag per line without repetitive parentheses and with blocks."
+                    li:"Free mixing of tags with raw Python for loops, conditions, and calculations."
+                    li:"Reusable widgets with def and support for returning one or several elements."
+                    li:"Fast Widget output or a full Plugin with the Plugin(...) header."
+                    li:"Pipe-shorthand tables, syntax-highlighted code, and multi-line blocks."
+                    li:"Automatic and manual search indexing with Search and tag metadata."
+                    li:"Automatic compilation through NTG(__file__) in a @Run(\"before\") hook."
+                p(Class="t-size=1.05rem mb=0.75rem"):"A real section in NTG is only a few lines:"
+                pre(Class="bg=slate-18 t-color=slate-2 br=1rem p=1.25rem overflow-x=auto mb=1.5rem"):
+                    code:"""
+                        Widget(lang)
+
+                        section(Class="card p=2rem")
+                            h1:"Hello, {{lang}}"
+                            p:"Welcome to NTG"
+                            button("Read docs", Class="btn=blue-6")
+                    """
+                p(Class="t-size=1.05rem mb=0.75rem"):"Its output is a Python widget you can use directly in a View:"
+                pre(Class="bg=slate-18 t-color=slate-2 br=1rem p=1.25rem overflow-x=auto mb=1.5rem"):
+                    code/py:"""
+                        from views.index import index
+
+                        @Route("/")
+                        async def home():
+                            x = View(__file__)
+                            index(x, lang="English")
+                            return x.RESPONSE()
+                    """
+                p(Class="t-size=1.05rem mb=0.75rem"):"Build reusable widgets with def and return their elements:"
+                pre(Class="bg=slate-18 t-color=slate-2 br=1rem p=1.25rem overflow-x=auto mb=1.5rem"):
+                    code:"""
+                        def card(title, body):
+                            DIV=div(Class="bg=surface br=1rem p=1rem")
+                            h2:"{{title}}"
+                            p:"{{body}}"
+                            return DIV
+
+                        card("First", "First body"):
+                            p:"Extra content attached to the returned card"
+                    """
+                p(Class="t-size=1.05rem mb=0.75rem"):"Tables use a compact pipe syntax:"
+                pre(Class="bg=slate-18 t-color=slate-2 br=1rem p=1.25rem overflow-x=auto mb=1.5rem"):
+                    code:'''
+                        table:
+                            th:"id | name | age"
+                            tb:"""
+                                1 | Alex | 23
+                                2 | Sara | 34
+                            """
+                    '''
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"To build every file at startup, call "
+                    b:"NTG(__file__)"
+                    span:" inside a "
+                    b:"@Run(\"before\")"
+                    span:" hook. NTG scans the project folders, compiles each "
+                    b:".ntg"
+                    span:" into a "
+                    b:".py"
+                    span:" file beside it, and writes "
+                    b:"ntg.css"
+                    span:" for syntax-highlighting colors. With "
+                    b:"Search(\"/docs\")"
+                    span:" and metadata such as "
+                    b:"{{keyword:\"view plugin\", tags:\"h2 h3\"}}"
+                    span:", you can also generate a structured search index for your pages."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"Importantly, NTG is not a separate framework; its output is the same View and Plugin API. QuickDesign, QuickEvent, Nextyle, and Vapi all work unchanged. NTG simply makes the authoring layer shorter and easier to read."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    b:"Write the page like text, organize it like Python, and render it like NexelPy."

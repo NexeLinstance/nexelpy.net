@@ -1,0 +1,162 @@
+@cache
+Widget(lang="en")
+
+
+def ltr(value):
+    bdi(dir="ltr"):"{value}"
+
+
+if lang == "fa":
+    details(Class="mb=1rem", dir="rtl"):
+        summary(Class="neu=3 p=1rem"):
+            span:"چرا به "
+            ltr("NexelPy")
+            span:" اعتماد کنیم؟"
+        div(Class="neu-inset=3 p=2rem container=95% br-t=0"):
+            p(Class="mb=1rem"):
+                span:"انتخاب "
+                ltr("NexelPy")
+                span:" به معنای شروع از صفر نیست. "
+                ltr("NexelPy")
+                span:" روی "
+                ltr("Starlette")
+                span:" و زیرساخت "
+                ltr("ASGI")
+                span:" آن ساخته شده و در کنار آن، ابزارهایی برای تعریف مسیرها، ساخت "
+                ltr("View")
+                span:"، مدیریت فایل‌ها و توسعهٔ پروژه در اختیار می‌گذارد."
+            p(Class="mb=1.5rem"):
+                ltr("Starlette")
+                span:" لایهٔ وب زیرین را فراهم می‌کند و "
+                ltr("NexelPy")
+                span:" جریان کاری و ابزارهای خودش را روی آن می‌سازد. نتیجه این است که هم به زیرساخت "
+                ltr("Starlette")
+                span:" دسترسی داری و هم امکانات اختصاصی "
+                ltr("NexelPy")
+                span:" را در همان پروژه استفاده می‌کنی."
+
+            h3(Class="t-color=slate-18 t-size=1.35rem mt=1.5rem mb=0.75rem"):"حداقل کار در زمان اجرا"
+            p(Class="mb=1rem"):
+                span:"یکی از اهداف اصلی ما عملکرد برنامه است. هر کاری که بتواند از قبل انجام شود، تا حد امکان از مسیر پردازش هر درخواست بیرون می‌آید و به زمان راه‌اندازی برنامه منتقل می‌شود؛ نه اینکه برای هر درخواست دوباره تکرار شود."
+            p(Class="mb=1.5rem"):
+                span:"هستهٔ "
+                ltr("NexelPy")
+                span:" طوری طراحی شده که پردازش غیرضروری در زمان اجرا را کم کند. هدف این است که هزینهٔ خود فریمورک در هر درخواست تا حد ممکن نزدیک به اجرای مستقیم همان برنامه روی "
+                ltr("Starlette")
+                span:" بماند و امکانات "
+                ltr("NexelPy")
+                span:" به کار تکراری در هر درخواست وابسته نباشند."
+
+            h4(Class="t-color=slate-18 t-size=1.15rem mt=1.5rem mb=0.75rem"):"چه چیزهایی قبل از پردازش درخواست‌ها آماده می‌شوند؟"
+            ul(Class="flex=col gap=0.5rem mb=1.5rem pr=1.25rem"):
+                li:
+                    span:"کشف و ثبت خودکار مسیرها: فایل‌های پروژه برای پیدا کردن "
+                    ltr("Route")
+                    span:"ها و هوک‌های چرخهٔ عمر اسکن می‌شوند."
+                li:
+                    span:"تولید خروجی "
+                    ltr("Nextyle")
+                    span:" و "
+                    ltr("Nexcript")
+                    span:": کد "
+                    ltr("CSS")
+                    span:" و "
+                    ltr("JavaScript/TypeScript")
+                    span:" در مرحلهٔ آماده‌سازی پروژه کامپایل می‌شود، نه در هر درخواست."
+                li:"کشف ساختار پروژه و مسیرها: منابع و مسیرهای موردنیاز در زمان راه‌اندازی آماده می‌شوند."
+                li:
+                    span:"ابزارهای "
+                    ltr("QuickDesign")
+                    span:" و "
+                    ltr("NTG")
+                    span:" هم می‌توانند خروجی‌های خود را در همین مرحلهٔ آماده‌سازی بسازند."
+
+            h3(Class="t-color=slate-18 t-size=1.35rem mt=1.5rem mb=0.75rem"):"آزادی در انتخاب معماری"
+            p(Class="mb=1.5rem"):
+                ltr("NexelPy")
+                span:" معماری واحدی را به همهٔ پروژه‌ها تحمیل نمی‌کند. تیم تو می‌تواند ساختار و الگوهای معماری متناسب با اندازه، نیازها و پیچیدگی پروژه را انتخاب کند."
+
+            h3(Class="t-color=slate-18 t-size=1.35rem mt=1.5rem mb=0.75rem"):
+                span:"چرا "
+                ltr("NexelPy")
+                span:"؟"
+            p(Class="mb=1rem"):
+                ltr("NexelPy")
+                span:" ابزارهای بخش‌های مختلف توسعهٔ وب را در یک پروژهٔ "
+                ltr("Python")
+                span:" کنار هم قرار می‌دهد: تعریف "
+                ltr("Route")
+                span:" و ساخت "
+                ltr("View")
+                span:"، تولید "
+                ltr("CSS")
+                span:" با "
+                ltr("Nextyle")
+                span:"، تولید "
+                ltr("JavaScript")
+                span:" و "
+                ltr("TypeScript")
+                span:" با "
+                ltr("Nexcript")
+                span:"، تعامل‌های مرورگر با "
+                ltr("QuickEvent")
+                span:"، استایل "
+                ltr("utility-first")
+                span:" با "
+                ltr("QuickDesign")
+                span:" و نوشتن صفحه‌ها با "
+                ltr("NTG")
+                span:"."
+            p(Class="mb=1rem"):
+                span:"اگر می‌خواهی این ابزارها در یک جریان کاری واحد کنار هم کار کنند و بخش زیادی از توسعه را با "
+                ltr("Python")
+                span:" مدیریت کنی، "
+                ltr("NexelPy")
+                span:" ارزش بررسی دارد. هر ابزار قابلیت‌های مشخص خودش را دارد و جزئیات آن در مستندات آمده است."
+            p():
+                b:"یک پروژه، یک زبان، و ابزارهایی که برای کار با هم طراحی شده‌اند."
+else:
+    details(Class="mb=1rem"):
+        summary("Why Trust NexelPy?", Class="neu=3 p=1rem"):
+        div(Class="neu-inset=3 p=2rem container=95% br-t=0 "):
+            p(Class="mb=1rem"):
+                span:"Choosing NexelPy does not mean starting from scratch. NexelPy is built on "
+                b:"Starlette"
+                span:" and uses its ASGI foundation. On top of it, NexelPy provides tools for defining routes, building views, managing project files, and developing the application."
+            p(Class="mb=1.5rem"):
+                span:"Starlette provides the underlying web layer, while NexelPy builds its own workflow and tools on top of it. That gives you access to Starlette’s infrastructure alongside NexelPy’s own features."
+
+            h3(Class="t-color=slate-18 dark:t-color=slate-8 t-size=1.35rem mt=1.5rem mb=0.75rem"):"Minimal runtime work"
+            p(Class="mb=1rem"):
+                span:"One of our main design concerns is application performance. Wherever possible, work that can be done ahead of time is moved out of the request-handling path and into application startup instead of being repeated for every request."
+            p(Class="mb=1.5rem"):
+                span:"NexelPy’s core is designed to minimize unnecessary runtime processing. The goal is for the framework’s own work during a request to stay as close as possible to running the same application directly on Starlette, without making NexelPy features depend on repeated work for every request."
+
+            h4(Class="t-color=slate-18 dark:t-color=slate-8 t-size=1.15rem mt=1.5rem mb=0.75rem"):"What is prepared before requests are handled?"
+            ul(Class="flex=col gap=0.5rem mb=1.5rem pl=1.25rem"):
+                li:"Automatic route discovery and registration: project files are scanned to find and register routes and lifecycle hooks."
+                li:"Nextyle and Nexcript output generation: CSS and JavaScript/TypeScript are compiled during project preparation, not regenerated for every request."
+                li:"Project structure and path discovery: required resources and paths are prepared at startup, keeping avoidable repeated work out of request handling."
+                li:"QuickDesign and NTG can also generate their outputs during the same preparation phase."
+
+            h3(Class="t-color=slate-18 dark:t-color=slate-8 t-size=1.35rem mt=1.5rem mb=0.75rem"):"Freedom to choose your architecture"
+            p(Class="mb=1.5rem"):
+                span:"NexelPy does not impose a single architecture on every project. Your team can choose the structure and architectural patterns that fit the project’s size, needs, and complexity."
+
+            h3(Class="t-color=slate-18 dark:t-color=slate-8 t-size=1.35rem mt=1.5rem mb=0.75rem"):"Why choose NexelPy?"
+            p(Class="mb=1rem"):
+                span:"NexelPy brings together tools for different parts of web development in one Python project: defining routes and building views, generating CSS with "
+                b:"Nextyle"
+                span:", generating JavaScript and TypeScript with "
+                b:"Nexcript"
+                span:", describing browser interactions with "
+                b:"QuickEvent"
+                span:", utility-first styling with "
+                b:"QuickDesign"
+                span:", and authoring pages with "
+                b:"NTG"
+                span:"."
+            p(Class="mb=1rem"):
+                span:"If you want these tools to work together in one workflow and prefer to manage much of your development through Python, NexelPy is worth exploring. Each tool has a focused set of capabilities, covered in detail in the documentation."
+            p():
+                b:"One project, one language, and tools designed to work together."

@@ -1,0 +1,185 @@
+@cache
+Widget(lang="en")
+
+
+dialog(id="quickevent-logo"):
+    div(Class="bg=slate-2 br=2rem max-h=85vh lg:w=1000px max-lg:w=80vw p=1rem flex=col"):
+        div(Class="p=1.5rem flex=row-between-center neu=3 br=2rem "):
+            img(src=f"/static/logos/h-50/QuickEvent-50.png",Class="h=35px "):
+            button(Class="btn-neu=3",click=["hideModal","#quickevent-logo"]):"X"
+        if lang=="fa":
+            div(Class="p=2rem neu-inset=3 w=95% mx=auto mt=1rem overflow-y=auto scrollbar=none flex-grow=1 min-h=0",dir="rtl"):
+                h3(Class="t-color=slate-18 t-size=1.8rem mb=1rem"):"QuickEvent؛ تعامل‌های مرورگر بدون نوشتن JavaScript دستی"
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"برای هر کلیک، نمایش پیام، باز کردن مودال، ارسال فرم یا تغییر یک کلاس معمولاً باید چند خط JavaScript بنویسی؛ آن هم با انتخابگرها، listenerها و کدهای تکراری که در همهٔ صفحه‌ها پخش می‌شوند. "
+                    b:"QuickEvent"
+                    span:" این رفتارها را به یک سیستم ساده و attribute-driven تبدیل می‌کند: هر تعامل یک لیست از کامندهاست که مستقیم در HTML یا View تعریف می‌شود."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"هر کامند یک آرایه است که با نام آن شروع می‌شود؛ مثلاً "
+                    b:'["setText", "#message", "Hello!"]'
+                    span:". چند کامند را می‌توانی در یک رویداد کنار هم بگذاری، با Expressionهایی مثل "
+                    b:"{{name}}"
+                    span:" مقدارها را محاسبه کنی و با کامندهای flow مثل "
+                    b:"if"
+                    span:"، "
+                    b:"for"
+                    span:"، "
+                    b:"wait"
+                    span:" و "
+                    b:"ajaxSuccess"
+                    span:" منطق واقعی بسازی. نتیجه: تعامل‌های سریع، خوانا و کاملاً قابل‌کنترل، بدون یک فایل JavaScript جداگانه برای هر صفحه."
+                h4(Class="t-color=slate-18 t-size=1.25rem mt=1.5rem mb=0.75rem"):"چرا QuickEvent را دوست خواهی داشت؟"
+                ul(Class="flex=col gap=0.5rem mb=1.5rem pr=1.25rem"):
+                    li:"کامندهای آماده برای متن، HTML، کلاس، استایل، attribute، فرم، JSON و localStorage."
+                    li:"رویدادهای click، dblclick، keyup، change، submit، mouseenter، tick و loadDom."
+                    li:"Expressionها با متغیرهایی مثل this، event، index و scopingSelector."
+                    li:"کامندهای flow برای شرط، حلقه، تأخیر، debounce و اجرای ترتیبی."
+                    li:"Ajax و WebSocket یکپارچه؛ همراه با Vapi برای تزریق HTML سمت سرور."
+                    li:"مودال، دیالوگ، اسپینر، کولپس، آکاردئون، تایمر و انیمیشن‌های آماده."
+                    li:"امنیت داخلی؛ DOMPurify برای HTML عادی و نسخه‌های Trust فقط برای محتوای معتبر سرور."
+                p(Class="t-size=1.05rem mb=0.75rem"):"یک تعامل واقعی در View فقط چند خط است:"
+                pre(Class="bg=slate-18 br=1rem p=1.25rem overflow-x=auto mb=1.5rem",dir="ltr"):
+                    code/py:"""
+                        x.input(id="name", placeholder="Your name")
+                        x.button(
+                            "Greet",
+                            click=[
+                                ["getValue", "#name", "name"],
+                                ["setText", "#greeting", "Hello {name}!"],
+                            ],
+                        )
+                        x.p(id="greeting", text="Waiting...")
+                    """
+                p(Class="t-size=1.05rem mb=0.75rem"):"و یک جستجوی زنده با debounce و Ajax:"
+                pre(Class="bg=slate-18 br=1rem p=1.25rem overflow-x=auto mb=1.5rem",dir="ltr"):
+                    code/py:"""
+                        x.input(
+                            id="search",
+                            keyup=[
+                                ["debounce", 300],
+                                ["getValue", "#search", "q"],
+                                ["ajax", "/api/search", "GET", {"q": "{q}"}],
+                                ["then"],
+                                ["appendHtmlTrust", "#results", "{response.view}"],
+                            ],
+                        )
+                    """
+                p(Class="t-size=1.05rem mb=0.75rem"):"مودال، دیالوگ و اسپینر هم فقط یک کامند هستند:"
+                pre(Class="bg=slate-18 br=1rem p=1.25rem overflow-x=auto mb=1.5rem",dir="ltr"):
+                    code/py:"""
+                        x.button(
+                            "Open",
+                            click=["showModal", "#modal", {}, True, 0, 300, "zoom"],
+                        )
+
+                        with x.dialog(id="modal"):
+                            x.h2("QuickEvent modal")
+                            x.button(
+                                "Close",
+                                click=["hideModal", "#modal", 0, 300, "zoom"],
+                            )
+                    """
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"با "
+                    b:"x.scoping()"
+                    span:" می‌توانی چند کارت تکراری با ساختار یکسان بسازی و با "
+                    b:"{{scopingSelector}}"
+                    span:" تعامل هر کارت را فقط به همان کارت محدود کنی. QuickEvent با "
+                    b:"Vapi"
+                    span:" هم کامل جفت می‌شود: پاسخ HTML آمادهٔ سرور را با "
+                    b:"setHtmlTrust"
+                    span:" یا "
+                    b:"appendHtmlTrust"
+                    span:" مستقیم در صفحه قرار می‌دهد و assetهای لازم را هم به head اضافه می‌کند."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"در حالت توسعه، QuickEvent خطاها و هشدارهای مفیدی برای نام کامند یا آرگومان اشتباه می‌دهد و در تولید ساکت می‌ماند. یعنی همان کد ساده در توسعه قابل دیباگ است و در production بدون سربار اجرا می‌شود."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    b:"رفتار مرورگر را در همان جایی بنویس که صفحه را می‌سازی. بدون JavaScript پراکنده، بدون listener تکراری."
+        else:
+            div(Class="p=2rem neu-inset=3 w=95% mx=auto mt=1rem overflow-y=auto scrollbar=none flex-grow=1 min-h=0"):
+                h3(Class="t-color=slate-18 t-size=1.8rem mb=1rem"):"QuickEvent — browser interactions without hand-written JavaScript"
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"Every click, message update, modal, form submission, or class toggle usually means writing JavaScript with selectors, listeners, and repetitive code spread across pages. "
+                    b:"QuickEvent"
+                    span:" turns those behaviors into a simple, attribute-driven system: each interaction is a list of commands defined directly in HTML or a View."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"Every command is an array starting with its name—for example, "
+                    b:'["setText", "#message", "Hello!"]'
+                    span:". You can place several commands in one event, evaluate expressions such as "
+                    b:"{{name}}"
+                    span:", and build real logic with flow commands like "
+                    b:"if"
+                    span:", "
+                    b:"for"
+                    span:", "
+                    b:"wait"
+                    span:", and "
+                    b:"ajaxSuccess"
+                    span:". The result is fast, readable, fully controllable interaction without a separate JavaScript file for every page."
+                h4(Class="t-color=slate-18 t-size=1.25rem mt=1.5rem mb=0.75rem"):"Why you will love QuickEvent"
+                ul(Class="flex=col gap=0.5rem mb=1.5rem pl=1.25rem"):
+                    li:"Ready-made commands for text, HTML, classes, styles, attributes, forms, JSON, and localStorage."
+                    li:"Events including click, dblclick, keyup, change, submit, mouseenter, tick, and loadDom."
+                    li:"Expressions with identifiers such as this, event, index, and scopingSelector."
+                    li:"Flow commands for conditions, loops, delays, debounce, and ordered execution."
+                    li:"First-class Ajax and WebSocket support, plus Vapi for injecting server-rendered HTML."
+                    li:"Modals, dialogs, spinners, collapse, accordions, timers, and built-in animations."
+                    li:"Built-in safety: DOMPurify for regular HTML and Trust variants only for trusted server content."
+                p(Class="t-size=1.05rem mb=0.75rem"):"A real interaction in a View is only a few lines:"
+                pre(Class="bg=slate-18 br=1rem p=1.25rem overflow-x=auto mb=1.5rem"):
+                    code/py:"""
+                        x.input(id="name", placeholder="Your name")
+                        x.button(
+                            "Greet",
+                            click=[
+                                ["getValue", "#name", "name"],
+                                ["setText", "#greeting", "Hello {name}!"],
+                            ],
+                        )
+                        x.p(id="greeting", text="Waiting...")
+                    """
+                p(Class="t-size=1.05rem mb=0.75rem"):"And a live search with debounce and Ajax:"
+                pre(Class="bg=slate-18 br=1rem p=1.25rem overflow-x=auto mb=1.5rem"):
+                    code/py:"""
+                        x.input(
+                            id="search",
+                            keyup=[
+                                ["debounce", 300],
+                                ["getValue", "#search", "q"],
+                                ["ajax", "/api/search", "GET", {"q": "{q}"}],
+                                ["then"],
+                                ["appendHtmlTrust", "#results", "{response.view}"],
+                            ],
+                        )
+                    """
+                p(Class="t-size=1.05rem mb=0.75rem"):"Modals, dialogs, and spinners are also just commands:"
+                pre(Class="bg=slate-18 br=1rem p=1.25rem overflow-x=auto mb=1.5rem"):
+                    code/py:"""
+                        x.button(
+                            "Open",
+                            click=["showModal", "#modal", {}, True, 0, 300, "zoom"],
+                        )
+
+                        with x.dialog(id="modal"):
+                            x.h2("QuickEvent modal")
+                            x.button(
+                                "Close",
+                                click=["hideModal", "#modal", 0, 300, "zoom"],
+                            )
+                    """
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"With "
+                    b:"x.scoping()"
+                    span:" you can render repeated cards with the same structure and use "
+                    b:"{{scopingSelector}}"
+                    span:" to keep each card's interaction local to that card. QuickEvent also pairs perfectly with "
+                    b:"Vapi"
+                    span:": server-rendered HTML can be inserted with "
+                    b:"setHtmlTrust"
+                    span:" or "
+                    b:"appendHtmlTrust"
+                    span:", and required assets are added to the page head automatically."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"In development, QuickEvent provides helpful errors and warnings for unknown commands or invalid arguments, while staying quiet in production. The same simple code is debuggable during development and runs without overhead in production."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    b:"Write browser behavior where you build the page. No scattered JavaScript and no duplicated listeners."

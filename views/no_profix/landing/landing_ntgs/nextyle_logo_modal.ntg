@@ -1,0 +1,127 @@
+@cache
+Widget(lang="en")
+
+
+dialog(id="nextyle-logo"):
+    div(Class="bg=slate-2 br=2rem max-h=85vh lg:w=1000px max-lg:w=80vw p=1rem flex=col"):
+        div(Class="p=1.5rem flex=row-between-center neu=3 br=2rem "):
+            img(src=f"/static/logos/h-50/Nextyle-50.png",Class="h=35px "):
+            button(Class="btn-neu=3",click=["hideModal","#nextyle-logo"]):"X"
+        if lang=="fa":
+            div(Class="p=2rem neu-inset=3 w=95% mx=auto mt=1rem overflow-y=auto scrollbar=none flex-grow=1 min-h=0",dir="rtl"):
+                h3(Class="t-color=slate-18 t-size=1.8rem mb=1rem"):"Nextyle؛ CSS را مثل Python بنویس"
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"هر پروژهٔ وب در نهایت به دو دنیای جدا می‌رسد: منطق در "
+                    b:"Python"
+                    span:" و استایل در فایل‌های CSS. بین این دو مدام جابه‌جا می‌شوی، نام کلاس‌ها را دستی هماهنگ می‌کنی و برای یک تغییر کوچک باید چند فایل را دنبال کنی. "
+                    b:"Nextyle"
+                    span:" این مرز را برمی‌دارد و به تو اجازه می‌دهد CSS را همان‌جا با Python بسازی."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"در Nextyle هر انتخابگر یک متد است و هر ویژگی CSS یک متد زنجیره‌ای با نام آشنا: "
+                    b:"background_color"
+                    span:"، "
+                    b:"font_size"
+                    span:"، "
+                    b:"margin_top"
+                    span:". فایل CSS خروجی کنار کد Python ساخته می‌شود؛ بدون وابستگی خارجی، بدون مرحلهٔ build جداگانه و بدون جادوی پنهان. استایل‌ها بخشی از همان کدی می‌شوند که می‌شناسی، تست می‌کنی و نسخه‌بندی می‌کنی."
+                h4(Class="t-color=slate-18 t-size=1.25rem mt=1.5rem mb=0.75rem"):"چرا Nextyle را دوست خواهی داشت؟"
+                ul(Class="flex=col gap=0.5rem mb=1.5rem pr=1.25rem"):
+                    li:"یک زبان برای منطق، HTML و CSS؛ دیگر بین فایل‌ها و ابزارها پرش نمی‌کنی."
+                    li:"سینتکس زنجیره‌ای و خوانا؛ انتخابگرها و ویژگی‌ها دقیقاً مثل CSS اما با API پایتونی."
+                    li:"بریک‌پوینت‌های آمادهٔ sm، md، lg، ws، ul و uw برای استایل‌های واکنش‌گرا."
+                    li:"Scoping خودکار برای انتخابگرها و keyframeها تا استایل‌ها با هم تداخل نکنند."
+                    li:"پشتیبانی از @layer، @scope، @container، @font-face، متغیرهای CSS و keyframes."
+                    li:"خروجی استاندارد CSS؛ همان چیزی که مرورگر می‌فهمد و هر توسعه‌دهنده‌ای می‌تواند بخواند."
+                p(Class="t-size=1.05rem mb=0.75rem"):"یک استایل کامل و واکنش‌گرا با Nextyle فقط چند خط است:"
+                pre(Class="bg=slate-18 br=1rem p=1.25rem overflow-x=auto mb=1.5rem",dir="ltr"):
+                    code/py:"""
+                        from nexelpy import Nextyle
+
+                        with Nextyle(__file__) as y:
+                            y.select("body").background_color("black").color("white")
+
+                            y.select(".card").padding("1rem").border_radius("1rem")
+                            y.select(".title").font_size("14px", sm="16px", md="18px", lg="20px")
+                    """
+                p(Class="t-size=1.05rem mb=0.75rem"):"انیمیشن‌ها هم با همان حس ساخته می‌شوند؛ نام keyframe به‌صورت خودکار scoped می‌شود:"
+                pre(Class="bg=slate-18 br=1rem p=1.25rem overflow-x=auto mb=1.5rem",dir="ltr"):
+                    code/py:"""
+                        with y.keyframes("slide") as anim_name:
+                            y.step("0%").transform("translateX(-100%)")
+                            y.step("100%").transform("translateX(0)")
+
+                        y.select(".modal").animation_name(anim_name).animation_duration("0.3s")
+                    """
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"برای پروژه‌های بزرگ‌تر، "
+                    b:"layer_order"
+                    span:" ترتیب اولویت لایه‌ها را مشخص می‌کند، "
+                    b:"font_face"
+                    span:" فونت‌ها را تعریف می‌کند، "
+                    b:"vars"
+                    span:" متغیرهای CSS می‌سازد و "
+                    b:"scoping"
+                    span:" استایل‌ها را از بقیهٔ صفحه جدا نگه می‌دارد. یعنی Nextyle برای یک لندینگ کوچک سبک است و برای یک اپلیکیشن بزرگ هم کم نمی‌آورد."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"نتیجه یک گردش کار منسجم است: منطق، ساختار صفحه و استایل همه از یک زبان بیرون می‌آیند و خروجی، CSS تمیز و قابل‌پیش‌بینی است. دیگر لازم نیست برای فهمیدن ظاهر یک کامپوننت بین چند فایل و چند ابزار بگردی."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    b:"یک زبان، یک پروژه، یک CSS تمیز. Nextyle استایل را دوباره بخشی از کد می‌کند."
+        else:
+            div(Class="p=2rem neu-inset=3 w=95% mx=auto mt=1rem overflow-y=auto scrollbar=none flex-grow=1 min-h=0"):
+                h3(Class="t-color=slate-18 t-size=1.8rem mb=1rem"):"Nextyle — write CSS as Python"
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"Every web project eventually splits into two worlds: logic in "
+                    b:"Python"
+                    span:" and styling in CSS files. You jump between them constantly, keep class names in sync by hand, and chase several files for one small visual change. "
+                    b:"Nextyle"
+                    span:" removes that boundary and lets you build CSS right inside Python."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"In Nextyle every selector is a method and every CSS property is a chainable method with a familiar name: "
+                    b:"background_color"
+                    span:", "
+                    b:"font_size"
+                    span:", "
+                    b:"margin_top"
+                    span:". The generated CSS file sits next to your Python file—no external dependencies, no separate build step, and no hidden magic. Styles become part of the same code you already read, test, and version."
+                h4(Class="t-color=slate-18 t-size=1.25rem mt=1.5rem mb=0.75rem"):"Why you will love Nextyle"
+                ul(Class="flex=col gap=0.5rem mb=1.5rem pl=1.25rem"):
+                    li:"One language for logic, HTML, and CSS—no more jumping between files and tools."
+                    li:"A readable, chainable API where selectors and properties mirror real CSS."
+                    li:"Built-in sm, md, lg, ws, ul, and uw breakpoints for responsive styles."
+                    li:"Automatic scoping for selectors and keyframes so styles never collide."
+                    li:"Support for @layer, @scope, @container, @font-face, CSS variables, and keyframes."
+                    li:"Standard CSS output that browsers understand and any developer can read."
+                p(Class="t-size=1.05rem mb=0.75rem"):"A complete responsive stylesheet with Nextyle is only a few lines:"
+                pre(Class="bg=slate-18 br=1rem p=1.25rem overflow-x=auto mb=1.5rem"):
+                    code/py:"""
+                        from nexelpy import Nextyle
+
+                        with Nextyle(__file__) as y:
+                            y.select("body").background_color("black").color("white")
+
+                            y.select(".card").padding("1rem").border_radius("1rem")
+                            y.select(".title").font_size("14px", sm="16px", md="18px", lg="20px")
+                    """
+                p(Class="t-size=1.05rem mb=0.75rem"):"Animations feel just as natural, with automatically scoped keyframe names:"
+                pre(Class="bg=slate-18 br=1rem p=1.25rem overflow-x=auto mb=1.5rem"):
+                    code/py:"""
+                        with y.keyframes("slide") as anim_name:
+                            y.step("0%").transform("translateX(-100%)")
+                            y.step("100%").transform("translateX(0)")
+
+                        y.select(".modal").animation_name(anim_name).animation_duration("0.3s")
+                    """
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"For larger projects, "
+                    b:"layer_order"
+                    span:" controls cascade priority, "
+                    b:"font_face"
+                    span:" defines fonts, "
+                    b:"vars"
+                    span:" creates CSS variables, and "
+                    b:"scoping"
+                    span:" keeps styles isolated from the rest of the page. Nextyle stays lightweight for a small landing page and still scales to a large application."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"The result is one coherent workflow: logic, page structure, and styling all come from the same language, and the output is clean, predictable CSS. You no longer need to hunt through several files and tools to understand how a component looks."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    b:"One language, one project, one clean stylesheet. Nextyle makes styling part of the code again."

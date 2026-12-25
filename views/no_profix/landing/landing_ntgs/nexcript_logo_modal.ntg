@@ -1,0 +1,125 @@
+@cache
+Widget(lang="en")
+
+
+dialog(id="nexcript-logo"):
+    div(Class="bg=slate-2 br=2rem max-h=85vh lg:w=1000px max-lg:w=80vw p=1rem flex=col"):
+        div(Class="p=1.5rem flex=row-between-center neu=3 br=2rem "):
+            img(src=f"/static/logos/h-50/Nexcript-50.png",Class="h=35px "):
+            button(Class="btn-neu=3",click=["hideModal","#nexcript-logo"]):"X"
+        if lang=="fa":
+            div(Class="p=2rem neu-inset=3 w=95% mx=auto mt=1rem overflow-y=auto scrollbar=none flex-grow=1 min-h=0",dir="rtl"):
+                h3(Class="t-color=slate-18 t-size=1.8rem mb=1rem"):"Nexcript؛ JavaScript و TypeScript را داخل Python بنویس"
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"نوشتن فرانت‌اند معمولاً یعنی یک پروژهٔ جدا برای JavaScript، یک زنجیرهٔ build دیگر، تنظیمات جداگانه برای TypeScript و کلی مسیر که باید بین سرور و مرورگر هماهنگ بماند. "
+                    b:"Nexcript"
+                    span:" این کارها را ساده می‌کند: کد JavaScript یا TypeScript را داخل همان فایل Python می‌نویسی و Nexcript فایل "
+                    b:".js"
+                    span:" نهایی را کنار آن تولید می‌کند."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"نکتهٔ مهم این است که لازم نیست بگویی کدت JavaScript است یا TypeScript. Nexcript زبان را از روی سینتکس تشخیص می‌دهد؛ اگر TypeScript باشد آن را با Node.js به JavaScript تبدیل می‌کند و اگر JavaScript خالص باشد، بدون هیچ وابستگی اضافه‌ای خروجی را می‌سازد. همیشه از "
+                    b:"with Nexcript(__file__) as n:"
+                    span:" استفاده کن تا فایل خروجی نوشته شود."
+                h4(Class="t-color=slate-18 t-size=1.25rem mt=1.5rem mb=0.75rem"):"چرا Nexcript را دوست خواهی داشت؟"
+                ul(Class="flex=col gap=0.5rem mb=1.5rem pr=1.25rem"):
+                    li:"تشخیص خودکار JavaScript و TypeScript؛ بدون تنظیمات دستی و بدون فایل config جداگانه."
+                    li:"مدیریت خودکار importها و url()؛ مسیرهای نسبی به آدرس‌های معتبر پروژه تبدیل می‌شوند."
+                    li:"Scoping اختصاصی برای هر فایل تا متغیرها، توابع و انتخابگرها با هم تداخل نکنند."
+                    li:"خروجی مستقیم کنار فایل Python؛ با اجرای کد، فایل .js به‌روز می‌شود."
+                    li:"یکپارچگی با View؛ با x.scoping() و n.src به‌سادگی اسکریپت را به صفحه وصل می‌کنی."
+                    li:"پیام‌های خطای روشن؛ مثلاً اگر TypeScript نیاز به Node.js 22.6 یا بالاتر داشته باشد، دقیقاً می‌دانی مشکل چیست."
+                p(Class="t-size=1.05rem mb=0.75rem"):"یک اسکریپت ساده با Nexcript فقط چند خط است:"
+                pre(Class="bg=slate-18 br=1rem p=1.25rem overflow-x=auto mb=1.5rem",dir="ltr"):
+                    code/py:"""
+                        from nexelpy import Nexcript
+
+                        with Nexcript(__file__) as n:
+                            n.add_script('''
+                                const button = scoping("#save");
+                                button.addEventListener("click", () => {
+                                    console.log("Saved!");
+                                });
+                            ''')
+                    """
+                p(Class="t-size=1.05rem mb=0.75rem"):"Nexcript همان کد را با scoping و مسیرهای اصلاح‌شده به JavaScript استاندارد تبدیل می‌کند:"
+                pre(Class="bg=slate-18 br=1rem p=1.25rem overflow-x=auto mb=1.5rem",dir="ltr"):
+                    code/js:"""
+                        const button = document.querySelector('#save');
+                        button.addEventListener("click", () => {
+                            console.log("Saved!");
+                        });
+                    """
+                p(Class="t-size=1.05rem mb=0.75rem"):"و در View، فایل تولیدشده را با آدرس خودش لینک می‌کنی:"
+                pre(Class="bg=slate-18 br=1rem p=1.25rem overflow-x=auto mb=1.5rem",dir="ltr"):
+                    code/py:"""
+                        with x.scoping():
+                            x.button("Save", id="save")
+
+                        x.script(src=n.src, type="module")
+                    """
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"برای TypeScript هم همین ساختار را داری؛ کافی است type annotation یا interface بنویسی و Nexcript خودش تشخیص می‌دهد. تنها پیش‌نیاز تبدیل TypeScript، نصب "
+                    b:"Node.js 22.6+"
+                    span:" است. برای JavaScript خالص حتی به Node.js هم نیازی نیست."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"Nexcript مرز میان Python و JavaScript را کم‌رنگ می‌کند: منطق سرور، ساختار HTML و رفتار مرورگر در یک پروژه و با یک گردش کار کنار هم می‌مانند. کد کمتر پخش‌وپلا می‌شود، مسیرها خودکار درست می‌شوند و رفتار هر بخش قابل‌پیش‌بینی‌تر است."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    b:"JavaScript را همان‌جا بنویس که پروژه‌ات را می‌سازی. ساده، خودکار و بدون اصطکاک."
+        else:
+            div(Class="p=2rem neu-inset=3 w=95% mx=auto mt=1rem overflow-y=auto scrollbar=none flex-grow=1 min-h=0"):
+                h3(Class="t-color=slate-18 t-size=1.8rem mb=1rem"):"Nexcript — write JavaScript and TypeScript inside Python"
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"Frontend work usually means a separate JavaScript project, another build pipeline, dedicated TypeScript configuration, and a pile of paths that must stay in sync between the server and the browser. "
+                    b:"Nexcript"
+                    span:" simplifies that: you write JavaScript or TypeScript inside the same Python file, and Nexcript generates the final "
+                    b:".js"
+                    span:" file next to it."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"The best part is that you do not have to declare whether the code is JavaScript or TypeScript. Nexcript detects the language from the syntax; TypeScript is transpiled to JavaScript using Node.js, while plain JavaScript is emitted with no extra dependency. Always use "
+                    b:"with Nexcript(__file__) as n:"
+                    span:" so the output file is written."
+                h4(Class="t-color=slate-18 t-size=1.25rem mt=1.5rem mb=0.75rem"):"Why you will love Nexcript"
+                ul(Class="flex=col gap=0.5rem mb=1.5rem pl=1.25rem"):
+                    li:"Automatic JavaScript and TypeScript detection—no manual configuration or separate config file."
+                    li:"Automatic import and url() resolution, turning relative paths into valid project URLs."
+                    li:"Per-file scoping so variables, functions, and selectors never collide with other scripts."
+                    li:"Direct output beside the Python file; running the code updates the generated .js file."
+                    li:"Clean View integration: connect the script with x.scoping() and n.src."
+                    li:"Clear error messages, including an explicit Node.js 22.6+ requirement for TypeScript."
+                p(Class="t-size=1.05rem mb=0.75rem"):"A simple Nexcript file is only a few lines:"
+                pre(Class="bg=slate-18 br=1rem p=1.25rem overflow-x=auto mb=1.5rem"):
+                    code/py:"""
+                        from nexelpy import Nexcript
+
+                        with Nexcript(__file__) as n:
+                            n.add_script('''
+                                const button = scoping("#save");
+                                button.addEventListener("click", () => {
+                                    console.log("Saved!");
+                                });
+                            ''')
+                    """
+                p(Class="t-size=1.05rem mb=0.75rem"):"Nexcript transforms that code into standard JavaScript with scoping and paths resolved:"
+                pre(Class="bg=slate-18 br=1rem p=1.25rem overflow-x=auto mb=1.5rem"):
+                    code/js:"""
+                        const button = document.querySelector('#save');
+                        button.addEventListener("click", () => {
+                            console.log("Saved!");
+                        });
+                    """
+                p(Class="t-size=1.05rem mb=0.75rem"):"Then link the generated file from a View using its own URL:"
+                pre(Class="bg=slate-18 br=1rem p=1.25rem overflow-x=auto mb=1.5rem"):
+                    code/py:"""
+                        with x.scoping():
+                            x.button("Save", id="save")
+
+                        x.script(src=n.src, type="module")
+                    """
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"TypeScript works through the same workflow: add type annotations or interfaces and Nexcript detects them automatically. The only requirement for TypeScript transpilation is "
+                    b:"Node.js 22.6+"
+                    span:". Plain JavaScript needs no Node.js at all."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"Nexcript makes the boundary between Python and JavaScript less visible: server logic, HTML structure, and browser behavior stay in one project with one workflow. Less scattered code, automatically correct paths, and more predictable behavior in every part of the app."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    b:"Write JavaScript where you build your project. Simple, automatic, and friction-free."

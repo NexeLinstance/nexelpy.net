@@ -1,0 +1,93 @@
+@cache
+Widget(lang="en")
+
+
+dialog(id="view-logo"):
+    div(Class="bg=slate-2 bg=bg br=2rem max-h=85vh lg:w=1000px max-lg:w=80vw p=1rem flex=col"):
+        div(Class="p=1.5rem flex=row-between-center neu=3 br=2rem "):
+            img(src= f"/static/logos/h-50/View-50.png",Class="h=35px "):
+            button(Class="btn-neu=3",click=["hideModal","#view-logo"]):"X"
+        if lang=="fa":
+            div(Class="p=2rem neu-inset=3 w=95% mx=auto mt=1rem overflow-y=auto scrollbar=none flex-grow=1 min-h=0",dir="rtl"):
+                h3(Class="t-size=1.8rem mb=1rem"):"View؛ جایی که HTML دوباره شبیه کد می‌شود"
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"اگر از تکرار تگ‌های "
+                    b:"HTML"
+                    span:"، چسباندن رشته‌ها و پرش مداوم بین فایل‌های قالب خسته شده‌ای، "
+                    b:"View"
+                    span:" همان نفس تازه است. View یک سازندهٔ HTML در دل "
+                    b:"Python"
+                    span:" است: هر تگ یک متد، هر فرزند یک بلوک "
+                    b:"with"
+                    span:" و هر صفحه یک تابع Python که می‌توانی بخوانی، تست کنی و نسخه‌بندی کنی."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"با "
+                    b:"View"
+                    span:" دیگر HTML را «تولید» نمی‌کنی؛ آن را می‌نویسی. ساختار درختی صفحه دقیقاً مثل کد Python پیش چشمت است. کامپوننت بساز، حلقه بزن، شرط بگذار، داده را از دیتابیس به تگ‌ها برسان و در نهایت یک پاسخ HTML تمیز تحویل بده؛ بدون قالب جدا، بدون context processor و بدون جادوی پنهان."
+                h4(Class="t-size=1.25rem mt=1.5rem mb=0.75rem"):"چرا برنامه‌نویس‌ها عاشق View می‌شوند؟"
+                ul(Class="flex=col gap=0.5rem mb=1.5rem pr=1.25rem"):
+                    li:"ساختار درختی با with؛ همان‌قدر خوانا که HTML و همان‌قدر قدرتمند که Python."
+                    li:"کامپوننت‌های قابل استفادهٔ مجدد؛ هر بخش صفحه را به یک تابع یا Widget تبدیل کن."
+                    li:"کنترل کامل روی attributeها؛ Class، id، data-* و هر چیزی که HTML می‌فهمد."
+                    li:"یکپارچگی با QuickDesign و QuickEvent؛ طراحی و تعامل از همان اکوسیستم."
+                    li:"قابل تست و قابل دیباگ؛ چون صفحه فقط یک تابع Python است."
+                p(Class="t-size=1.05rem mb=0.75rem"):"یک صفحهٔ واقعی با View فقط چند خط کد است:"
+                pre(Class="bg=slate-18 br=1rem p=1.25rem overflow-x=auto mb=1.5rem",dir="ltr"):
+                    code/py:"""
+                        from nexelpy import View
+
+                        x = View(__file__)
+
+                        with x.div(Class="container=sm p=2rem"):
+                            x.h1("Hello, NexelPy")
+                            x.p("HTML, without leaving Python.")
+                            x.a("Read the docs", href="/docs")
+
+                        return x.RESPONSE()
+                    """
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"View برای صفحه‌های ساده هم سبک است و برای اپلیکیشن‌های بزرگ هم قابل گسترش. وقتی ساختار صفحه از دل کد Python بیرون می‌آید، دیگر لازم نیست بین ذهن برنامه‌نویس و DOM رفت‌وبرگشت کنی؛ هر دو یک زبان دارند."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    b:"یک فایل، یک تابع، یک صفحه. ساده، صریح و کاملاً مال خودت."
+        else:
+            div(Class="p=2rem neu-inset=3 w=95% mx=auto mt=1rem overflow-y=auto scrollbar=none flex-grow=1 min-h=0"):
+                h3(Class="t-size=1.8rem mb=1rem"):"View — where HTML starts feeling like code again"
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"If you are tired of repeating HTML tags, stitching strings together, and jumping between template files, "
+                    b:"View"
+                    span:" is the breath of fresh air. View is an HTML builder that lives inside "
+                    b:"Python"
+                    span:": every tag is a method, every child is a "
+                    b:"with"
+                    span:" block, and every page is a Python function you can read, test, and version."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"With "
+                    b:"View"
+                    span:" you do not generate HTML from the outside; you write it directly. The page tree is right in front of you, shaped like Python code. Build components, loop over data, add conditions, pass database records into tags, and return a clean HTML response—without a separate template layer, context processors, or hidden magic."
+                h4(Class="t-size=1.25rem mt=1.5rem mb=0.75rem"):"Why developers fall in love with View"
+                ul(Class="flex=col gap=0.5rem mb=1.5rem pl=1.25rem"):
+                    li:"A tree-shaped with syntax that is as readable as HTML and as powerful as Python."
+                    li:"Reusable components: turn any part of a page into a function or Widget."
+                    li:"Full control over attributes: Class, id, data-* and everything HTML understands."
+                    li:"First-class integration with QuickDesign and QuickEvent for styling and interaction."
+                    li:"Easy to test and debug because a page is just a Python function."
+                p(Class="t-size=1.05rem mb=0.75rem"):"A real page with View is only a few lines of code:"
+                pre(Class="bg=slate-18 br=1rem p=1.25rem overflow-x=auto mb=1.5rem"):
+                    code/py:"""
+                        from nexelpy import View
+
+                        x = View(__file__)
+
+                        with x.div(Class="container=sm p=2rem"):
+                            x.h1("Hello, NexelPy")
+                            x.p("HTML, without leaving Python.")
+                            x.a("Read the docs", href="/docs")
+
+                        return x.RESPONSE()
+                    """
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"View stays light for a small page and scales cleanly to a large application. When the page structure comes from Python, you no longer have to translate back and forth between your mental model and the DOM; both speak the same language."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    b:"One file, one function, one page. Simple, explicit, and entirely yours."
+
+     

@@ -1,0 +1,145 @@
+@cache
+Widget(lang="en")
+
+
+dialog(id="quickdesign-logo"):
+    div(Class="bg=slate-2 br=2rem max-h=85vh lg:w=1000px max-lg:w=80vw p=1rem flex=col"):
+        div(Class="p=1.5rem flex=row-between-center neu=3 br=2rem "):
+            img(src=f"/static/logos/h-50/QuickDesign-50.png",Class="h=35px "):
+            button(Class="btn-neu=3",click=["hideModal","#quickdesign-logo"]):"X"
+        if lang=="fa":
+            div(Class="p=2rem neu-inset=3 w=95% mx=auto mt=1rem overflow-y=auto scrollbar=none flex-grow=1 min-h=0",dir="rtl"):
+                h3(Class="t-color=slate-18 t-size=1.8rem mb=1rem"):"QuickDesign؛ CSS کاربردی، مستقیم داخل کلاس‌ها"
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"نوشتن CSS برای هر صفحه معمولاً یعنی ساختن ده‌ها نام کلاس، جابه‌جایی مداوم بین فایل HTML و stylesheet و نگهداری قوانینی که شاید دیگر هیچ‌جا استفاده نشوند. "
+                    b:"QuickDesign"
+                    span:" این کار را به یک سیستم utility-first تبدیل می‌کند: ظاهر را مستقیم با کلاس‌های کوتاه و خوانا می‌نویسی و QuickDesign فقط CSS همان کلاس‌هایی را می‌سازد که واقعاً در پروژه استفاده کرده‌ای."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"قلب QuickDesign یک الگوی ساده است: "
+                    b:"utility=value"
+                    span:". مثلاً "
+                    b:"bg=blue-6 p=1rem br=0.75rem"
+                    span:" یعنی پس‌زمینهٔ آبی، فاصلهٔ داخلی و گوشه‌های گرد. رنگ‌ها از یک پالت ۲۰ درجه‌ای می‌آیند، اندازه‌ها هر مقدار CSS معتبری را می‌پذیرند و برای مقدارهای چندبخشی از "
+                    b:"|"
+                    span:" استفاده می‌کنی. در نهایت یک فایل CSS استاندارد و سبک تحویل می‌گیری؛ بدون کلاس‌های بی‌استفاده و بدون تنظیمات پیچیده."
+                h4(Class="t-color=slate-18 t-size=1.25rem mt=1.5rem mb=0.75rem"):"چرا QuickDesign را دوست خواهی داشت؟"
+                ul(Class="flex=col gap=0.5rem mb=1.5rem pr=1.25rem"):
+                    li:"خروجی فقط بر اساس کلاس‌های واقعاً استفاده‌شده؛ CSS نهایی سبک و بدون زباله می‌ماند."
+                    li:"سینتکس کوتاه utility=value با پالت رنگ، فاصله، فلکس، گرید، تایپوگرافی، سایه، فرم و دکمه."
+                    li:"واریانت‌های واکنش‌گرا و حالت‌ها: hover، focus، active، dark و بریک‌پوینت‌های sm تا uw."
+                    li:"تم روشن و تاریک با توکن‌های معنایی مثل bg، fg، surface، muted، line و primary."
+                    li:"Preflight داخلی برای reset منطقی؛ قابل خاموش‌کردن با preflight=False."
+                    li:"متغیرها و ماکروها با @ و @@ برای ساخت سریع‌تر و یکدست‌تر."
+                    li:"بدون وابستگی خارجی و بدون مرحلهٔ build جداگانه؛ فقط Python و یک هوک @Run."
+                p(Class="t-size=1.05rem mb=0.75rem"):"راه‌اندازی QuickDesign در پروژه فقط چند خط است:"
+                pre(Class="bg=slate-18 br=1rem p=1.25rem overflow-x=auto mb=1.5rem",dir="ltr"):
+                    code/py:"""
+                        from nexelpy import QuickDesign, Run
+
+                        @Run("before")
+                        def build_styles():
+                            QuickDesign(__file__)
+                    """
+                p(Class="t-size=1.05rem mb=0.75rem"):"بعد از آن، ظاهر صفحه را مستقیم در View می‌نویسی:"
+                pre(Class="bg=slate-18 br=1rem p=1.25rem overflow-x=auto mb=1.5rem",dir="ltr"):
+                    code/py:"""
+                        with x.div(Class="container=lg p=2rem"):
+                            with x.div(Class="bg=surface border=line br=1rem p=1.5rem sh=slate-8"):
+                                x.h1("Hello, NexelPy", Class="t-color=fg t-size=2rem")
+                                x.p(
+                                    "Styled with QuickDesign.",
+                                    Class="t-color=muted mt=0.5rem",
+                                )
+                                x.button(
+                                    "Get started",
+                                    Class="btn=blue-6 mt=1rem hover:bg=blue-8",
+                                )
+                    """
+                p(Class="t-size=1.05rem mb=0.75rem"):"واریانت‌ها و تم تاریک هم بخشی از همان سینتکس‌اند:"
+                pre(Class="bg=slate-18 br=1rem p=1.25rem overflow-x=auto mb=1.5rem",dir="ltr"):
+                    code/py:"""
+                        x.div(
+                            "Responsive card",
+                            Class="w=100% md:w=50% bg=surface p=1rem dark:bg=slate-18",
+                        )
+                    """
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"برای پروژه‌های بزرگ‌تر، "
+                    b:"__QD__"
+                    span:" متغیرها و ماکروها را در هر فایل پروژه تعریف می‌کند، "
+                    b:"__QEdark__"
+                    span:" رنگ‌های تم تاریک را بازنویسی می‌کند و "
+                    b:"response-scale"
+                    span:" اندازهٔ اجزای یک بخش را در بریک‌پوینت‌های مختلف مقیاس می‌دهد. یعنی QuickDesign هم برای یک صفحهٔ کوچک سریع است و هم برای یک طراحی بزرگ قابل کنترل."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"نتیجه یک زبان طراحی منسجم است: همهٔ بخش‌های رابط از همان پالت، فاصله‌ها، واریانت‌ها و توکن‌های تم استفاده می‌کنند. تغییر یک رنگ یا فاصله در سراسر پروژه ساده می‌شود و دیگر لازم نیست برای هر کامپوننت یک stylesheet جداگانه بسازی."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    b:"استایل را همان‌جا بنویس که صفحه را می‌سازی. سریع، تمیز و کاملاً واکنش‌گرا."
+        else:
+            div(Class="p=2rem neu-inset=3 w=95% mx=auto mt=1rem overflow-y=auto scrollbar=none flex-grow=1 min-h=0"):
+                h3(Class="t-color=slate-18 t-size=1.8rem mb=1rem"):"QuickDesign — utility CSS, right in your classes"
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"Styling a page usually means inventing dozens of class names, jumping between HTML and stylesheets, and maintaining rules that may no longer be used anywhere. "
+                    b:"QuickDesign"
+                    span:" turns that into a utility-first system: you describe the look directly with short, readable classes, and QuickDesign generates CSS only for the classes your project actually uses."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"At the heart of QuickDesign is one simple pattern: "
+                    b:"utility=value"
+                    span:". For example, "
+                    b:"bg=blue-6 p=1rem br=0.75rem"
+                    span:" means a blue background, inner spacing, and rounded corners. Colors come from a 20-step palette, sizes accept any valid CSS value, and multi-part values use "
+                    b:"|"
+                    span:" as a separator. The result is a standard, lightweight CSS file—no unused classes and no complicated configuration."
+                h4(Class="t-color=slate-18 t-size=1.25rem mt=1.5rem mb=0.75rem"):"Why you will love QuickDesign"
+                ul(Class="flex=col gap=0.5rem mb=1.5rem pl=1.25rem"):
+                    li:"Output is generated only for classes actually used, so the final CSS stays small and clean."
+                    li:"A compact utility=value syntax covering colors, spacing, flex, grid, typography, shadows, forms, and buttons."
+                    li:"Responsive variants and states: hover, focus, active, dark, and breakpoints from sm through uw."
+                    li:"Light and dark themes through semantic tokens such as bg, fg, surface, muted, line, and primary."
+                    li:"A built-in preflight reset that can be disabled with preflight=False."
+                    li:"Variables and macros with @ and @@ for faster, more consistent styling."
+                    li:"No external dependencies and no separate build pipeline—just Python and a @Run hook."
+                p(Class="t-size=1.05rem mb=0.75rem"):"Setting up QuickDesign in a project takes only a few lines:"
+                pre(Class="bg=slate-18 br=1rem p=1.25rem overflow-x=auto mb=1.5rem"):
+                    code/py:"""
+                        from nexelpy import QuickDesign, Run
+
+                        @Run("before")
+                        def build_styles():
+                            QuickDesign(__file__)
+                    """
+                p(Class="t-size=1.05rem mb=0.75rem"):"Then describe the look directly in your View:"
+                pre(Class="bg=slate-18 br=1rem p=1.25rem overflow-x=auto mb=1.5rem"):
+                    code/py:"""
+                        with x.div(Class="container=lg p=2rem"):
+                            with x.div(Class="bg=surface border=line br=1rem p=1.5rem sh=slate-8"):
+                                x.h1("Hello, NexelPy", Class="t-color=fg t-size=2rem")
+                                x.p(
+                                    "Styled with QuickDesign.",
+                                    Class="t-color=muted mt=0.5rem",
+                                )
+                                x.button(
+                                    "Get started",
+                                    Class="btn=blue-6 mt=1rem hover:bg=blue-8",
+                                )
+                    """
+                p(Class="t-size=1.05rem mb=0.75rem"):"Responsive variants and dark mode use the same syntax:"
+                pre(Class="bg=slate-18 br=1rem p=1.25rem overflow-x=auto mb=1.5rem"):
+                    code/py:"""
+                        x.div(
+                            "Responsive card",
+                            Class="w=100% md:w=50% bg=surface p=1rem dark:bg=slate-18",
+                        )
+                    """
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"For larger projects, "
+                    b:"__QD__"
+                    span:" defines variables and macros in any project file, "
+                    b:"__QEdark__"
+                    span:" overrides dark-theme colors, and "
+                    b:"response-scale"
+                    span:" scales the size of a section across breakpoints. QuickDesign stays fast for a small page and remains controllable for a large design system."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    span:"The outcome is one coherent design language: every part of the interface uses the same palette, spacing, variants, and theme tokens. Changing one color or spacing value across the project becomes simple, and you no longer need a separate stylesheet for every component."
+                p(Class="t-size=1.05rem mb=1rem"):
+                    b:"Write styles where you build the page. Fast, clean, and fully responsive."
